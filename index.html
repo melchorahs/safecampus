@@ -187,6 +187,35 @@
   #toast { position:fixed; bottom:24px; left:50%; background:var(--ink); color:var(--on-ink); padding:13px 22px; border-radius:999px; font-size:.86rem; font-weight:600; display:flex; align-items:center; gap:10px; transform:translate(-50%,100px); opacity:0; transition:transform .3s,opacity .3s; z-index:200; max-width:90vw; }
   #toast.show { transform:translate(-50%,0); opacity:1; }
 
+  /* Report tracking */
+  .track-block { margin-top:28px; padding-top:22px; border-top:1px solid var(--line); }
+  .track-heading { font-size:1rem; font-weight:700; letter-spacing:-.01em; }
+  .track-hint { font-size:.8rem; color:var(--muted); margin-top:4px; }
+  .track-line { font-size:.9rem; margin-top:6px; }
+  .track-row { display:flex; gap:10px; margin-top:12px; }
+  .track-row input { flex:1; min-width:0; text-transform:uppercase; }
+  .track-panel { margin-top:14px; padding:14px 16px; border:1px solid var(--line); border-radius:14px; background:var(--paper); }
+  .track-panel[hidden] { display:none; }
+  .track-new { margin-top:20px; background:var(--accent-soft); border-color:transparent; }
+  .track-code-row { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-top:8px; }
+  .track-code { font-size:1.4rem; letter-spacing:.08em; }
+  .qr-note { margin:-8px 0 18px; padding:10px 14px; border-radius:12px; background:var(--accent-soft); color:var(--ink); font-size:.82rem; }
+  .qr-note[hidden] { display:none; }
+  .track-timeline { margin:8px 0 0 18px; font-size:.8rem; color:var(--muted); }
+  .insights-card[hidden] { display:none; }
+  .insights-sub { font-size:.78rem; color:var(--text-secondary); margin-bottom:8px; }
+  .insights-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin:12px 0 18px; }
+  .insight { border:1px solid var(--line); border-radius:14px; padding:12px; }
+  .insight-num { font-size:1.35rem; font-weight:700; }
+  .insight-lbl { font-size:.72rem; color:var(--muted); margin-top:2px; }
+  .insights-card h5 { font-size:.8rem; font-weight:700; margin-top:14px; }
+  .insight-empty { font-size:.78rem; color:var(--muted); margin-top:8px; }
+  .history-list { margin:6px 0 0 18px; font-size:.78rem; color:var(--muted); }
+  .history-details { width:100%; font-size:.78rem; color:var(--muted); }
+  .admin-actions-more { margin-top:8px; }
+  .admin-actions .admin-input[type="text"] { flex:1 1 150px; min-width:0; padding:8px 10px; font-size:.8rem; }
+  @media (max-width:520px) { .insights-grid { grid-template-columns:1fr; } }
+
   html[data-theme="dark"] { color-scheme:dark; --bg:#0e1014; --paper:#171a21; --ink:#f2f3f5; --muted:#9aa1ad; --faint:#6f7683; --line:#262a33; --fill:#20242d; --fill-2:#2a2f3a; --hover:#1d2129; --line-2:#363c49; --accent:#8da2ff; --accent-soft:#1d2540; --red-100:#3a1d20; --amber-100:#3a2b12; --emerald-100:#16301f; --red-ink:#ff8a8f; --green-ink:#5fd49b; --amber-ink:#f4b84a; --red-hover:#48252a; --on-ink:#111418; --text-primary:#f2f3f5; --text-secondary:#b4bac5; --text-muted:#6f7683; --border:#262a33; --navy-900:#f2f3f5; --navy-800:#f2f3f5; --navy-600:#8da2ff; --gold-500:#8da2ff; --gold-400:#8da2ff; }
   html[data-theme="dark"] .brand-logo { background:#fff; }
   html[data-theme="dark"] .card { box-shadow:none; }
@@ -494,6 +523,8 @@
         <p>Fill in details to alert school maintenance. (Works offline & low-data!)</p>
       </div>
 
+      <p id="qrLocationNote" class="qr-note" hidden role="status"></p>
+
       <form id="hazardForm">
         <div class="form-group">
           <label>Reporter Name / Section</label>
@@ -588,6 +619,25 @@
           <button type="button" class="sms-btn" id="btnSMSFallback">No internet? Send by SMS</button>
         </div>
       </form>
+
+      <div id="newCodePanel" class="track-panel track-new" hidden role="status">
+        <p class="track-line" id="newCodeTitle"></p>
+        <div class="track-code-row">
+          <strong class="track-code" id="newCodeValue"></strong>
+          <button type="button" class="btn btn-outline" id="btnCopyCode">Copy code</button>
+        </div>
+        <p class="track-hint">Keep this code. Enter it under "Track your report" to see its status.</p>
+      </div>
+
+      <div class="track-block" id="trackBlock">
+        <h4 class="track-heading">Track your report</h4>
+        <p class="track-hint">Enter the code you got after submitting.</p>
+        <div class="track-row">
+          <input type="text" id="trackCodeInput" placeholder="SC-XXXXXX" autocomplete="off" autocapitalize="characters" maxlength="12" aria-label="Tracking code" />
+          <button type="button" class="btn btn-primary" id="btnTrack">Check status</button>
+        </div>
+        <div id="trackOutput" class="track-panel" hidden aria-live="polite"></div>
+      </div>
     </section>
 
     <!-- RIGHT PANEL: DASHBOARD & LIVE FEED -->
@@ -619,6 +669,26 @@
         <p style="font-size:0.78rem; color:var(--text-secondary); margin-bottom:8px;">Live distribution of logged hazards across MAHS campus.</p>
         <div class="chart-bars" id="categoryChartBars"></div>
       </div>
+
+      <div class="analytics-card insights-card" id="insightsCard" hidden>
+        <h4 style="font-size:0.9rem; color:var(--navy-800); margin-bottom:2px;">Insights for staff</h4>
+        <p class="insights-sub" id="insightsSub">Based on the latest reports loaded on this page.</p>
+        <div class="insights-grid">
+          <div class="insight"><div class="insight-num" id="insOverdue">0</div><div class="insight-lbl" id="insOverdueLbl">Not resolved after 7 days</div></div>
+          <div class="insight"><div class="insight-num" id="insUnassigned">0</div><div class="insight-lbl">Open, not assigned</div></div>
+          <div class="insight"><div class="insight-num" id="insAvg">—</div><div class="insight-lbl" id="insAvgLbl">Average time to resolve</div></div>
+        </div>
+        <h5>Most reported buildings and areas</h5>
+        <div class="chart-bars" id="hotspotBars"></div>
+        <h5>Places reported more than once</h5>
+        <div class="insight-list" id="repeatList"></div>
+      </div>
+      <datalist id="assigneeList">
+        <option value="SDRRM Coordinator"></option>
+        <option value="Maintenance"></option>
+        <option value="School Head"></option>
+        <option value="Property Custodian"></option>
+      </datalist>
 
       <div class="toolbar" style="margin-top:20px;">
         <div class="search-box">
@@ -668,6 +738,13 @@
         <button class="btn btn-primary" id="btnPublishBroadcast" type="button" style="font-size:0.75rem; flex:1;">Push Broadcast</button>
         <button class="btn btn-outline" id="btnClearBroadcast" type="button" style="font-size:0.75rem; color:var(--red-500); border-color:var(--red-500);">Remove Banner</button>
       </div>
+    </div>
+
+    <div id="adminToolsSection" style="display:none; margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--border);">
+      <label style="font-size:0.75rem; font-weight:800;">🔐 Protect older reports</label>
+      <p style="font-size:0.72rem; color:var(--text-secondary); margin-bottom:6px;">Reports sent before this update still keep the reporter's name and email in the public database. This moves them to private storage that only admins can read. It is safe to run more than once.</p>
+      <button class="btn btn-outline" id="btnMoveContacts" type="button" style="font-size:0.75rem;">Move old reporter details</button>
+      <p id="moveContactsStatus" style="font-size:0.72rem; color:var(--text-secondary); margin-top:6px;" role="status"></p>
     </div>
 
     <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:20px;">
@@ -755,6 +832,11 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
     query,
     orderBy,
     limit,
+    where,
+    getDocs,
+    arrayUnion,
+    writeBatch,
+    deleteField,
     serverTimestamp
   } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
   import {
@@ -817,6 +899,8 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
   let isAdmin = false;
   let currentPhotoBase64 = null;
   let dataSaverActive = false;
+  let contactsById = {};          // admin only: private reporter name/email, kept in memory (never in localStorage)
+  let stopContactsListener = null;
 
   function saveState() {
     localStorage.setItem('mahs_safecampus_db', JSON.stringify(reports));
@@ -930,19 +1014,23 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
   const btnExportCSV = document.getElementById('btnExportCSV');
   if (btnExportCSV) {
     btnExportCSV.addEventListener('click', () => {
+      if (!isAdmin) {
+        showToast('🔒 Sign in as admin to export reports.');
+        return;
+      }
       if (!reports || reports.length === 0) {
         showToast('⚠️ No hazard report data available to export.');
         return;
       }
 
-      const headers = ['Report ID', 'Reporter', 'Email', 'Category', 'Building', 'Location', 'Date Observed', 'Severity', 'Status', 'Timestamp', 'Description'];
+      const headers = ['Report ID', 'Reporter', 'Email', 'Category', 'Building', 'Location', 'Date Observed', 'Severity', 'Status', 'Timestamp', 'Description', 'Tracking Code', 'Assigned To', 'Resolved At'];
       const csvRows = [headers.join(',')];
 
       reports.forEach(r => {
         const row = [
           r.id || '',
-          `"${(r.reporter || '').replace(/"/g, '""')}"`,
-          `"${(r.email || '').replace(/"/g, '""')}"`,
+          `"${(contactFor(r).reporter || '').replace(/"/g, '""')}"`,
+          `"${(contactFor(r).email || '').replace(/"/g, '""')}"`,
           `"${(r.category || '').replace(/"/g, '""')}"`,
           `"${(r.building || '').replace(/"/g, '""')}"`,
           `"${(r.location || '').replace(/"/g, '""')}"`,
@@ -950,7 +1038,10 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
           `"${(r.severity || '').replace(/"/g, '""')}"`,
           `"${(r.status || '').replace(/"/g, '""')}"`,
           `"${(r.timestamp || '').replace(/"/g, '""')}"`,
-          `"${(r.description || '').replace(/"/g, '""')}"`
+          `"${(r.description || '').replace(/"/g, '""')}"`,
+          `"${(r.trackingCode || '').replace(/"/g, '""')}"`,
+          `"${String(r.assignedTo || '').replace(/"/g, '""')}"`,
+          `"${toMillis(r.resolvedAt) ? new Date(toMillis(r.resolvedAt)).toISOString() : ''}"`
         ];
         csvRows.push(row.join(','));
       });
@@ -964,6 +1055,96 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
       link.click();
       document.body.removeChild(link);
       showToast('📊 Hazard reports successfully exported to Excel CSV!');
+    });
+  }
+
+  // PRIVATE CONTACT DETAILS
+  // The reporter's name and email are saved in "reportContacts", which only admins can read.
+  // The public report (what the live feed and tracking lookup read) never carries them.
+  function contactFor(r) {
+    const c = contactsById[r.id] || {};
+    // Reports still on this device (offline queue) or older, not-yet-moved reports carry the details themselves.
+    return { reporter: c.reporter || r.reporter || '', email: c.email || r.email || '' };
+  }
+
+  // Writes the report and its private contact together, so both exist or neither does.
+  async function saveReportWithContact(report) {
+    // A report queued before this update can carry a photo too big to ever send: shrink it, or drop it rather than lose the report.
+    if (report.photo && report.photo.length > PHOTO_MAX_CHARS) {
+      let smaller = null;
+      try { smaller = await shrinkPhoto(report.photo); } catch (e) { console.warn('Queued photo too large to send, sending the report without it:', e); }
+      report = { ...report, photo: smaller };
+    }
+    const { id: localId, reporter, email, ...publicData } = report;
+    const reportRef = doc(collection(db, 'hazardReports'));
+    const name = String(reporter || '').trim();
+    const mail = String(email || '').trim();
+    const batch = writeBatch(db);
+    batch.set(reportRef, { ...publicData, clientId: localId, createdAt: serverTimestamp() });
+    if (mail || (name && name !== 'Anonymous')) {
+      batch.set(doc(db, 'reportContacts', reportRef.id), { reporter: name, email: mail, createdAt: serverTimestamp() });
+    }
+    await batch.commit();
+    return reportRef.id;
+  }
+
+  function startContactsListener() {
+    if (!db) return;
+    if (stopContactsListener) stopContactsListener();
+    stopContactsListener = onSnapshot(
+      query(collection(db, 'reportContacts'), orderBy('createdAt', 'desc'), limit(200)),
+      (snap) => {
+        const map = {};
+        snap.docs.forEach(d => { map[d.id] = d.data(); });
+        contactsById = map;
+        renderFeed();
+      },
+      (err) => console.warn('Could not read private contact details:', err)
+    );
+  }
+
+  function stopContacts() {
+    if (stopContactsListener) { stopContactsListener(); stopContactsListener = null; }
+    contactsById = {};
+  }
+
+  // PHOTOS: shrink before saving. A phone photo can be several MB, but a Firestore document is capped at
+  // about 1 MB, so the report would silently fail to send. Scale to 1280px and re-encode as JPEG.
+  const PHOTO_MAX_EDGE = 1280;
+  const PHOTO_MAX_CHARS = 450000; // size of the saved text; well under the ~1 MB document limit
+  function shrinkPhoto(source) { // source: a File from the picker, or a photo already saved as a data: URL
+    return new Promise((resolve, reject) => {
+      const fromUrl = typeof source === 'string';
+      const url = fromUrl ? source : URL.createObjectURL(source);
+      const done = () => { if (!fromUrl) URL.revokeObjectURL(url); };
+      const img = new Image();
+      img.onload = () => {
+        try {
+          let scale = Math.min(1, PHOTO_MAX_EDGE / Math.max(img.naturalWidth, img.naturalHeight));
+          let quality = 0.78;
+          let result = '';
+          for (let attempt = 0; attempt < 6; attempt++) {
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+            canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff'; // JPEG has no transparency
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            result = canvas.toDataURL('image/jpeg', quality);
+            if (result.length <= PHOTO_MAX_CHARS) break;
+            scale *= 0.8;
+            quality = Math.max(0.5, quality - 0.08);
+          }
+          done();
+          if (result.length <= PHOTO_MAX_CHARS) resolve(result); else reject(new Error('too-big'));
+        } catch (err) {
+          done();
+          reject(err);
+        }
+      };
+      img.onerror = () => { done(); reject(new Error('not-an-image')); };
+      img.src = url;
     });
   }
 
@@ -981,12 +1162,8 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
     try {
       for (const report of offlineReports) {
         try {
-          const { id: localId, ...data } = report; // never store the local id as the doc's "id"
-          await addDoc(collection(db, 'hazardReports'), {
-            ...data,
-            clientId: localId,
-            createdAt: serverTimestamp()
-          });
+          const localId = report.id; // never store the local id as the doc's "id"
+          await saveReportWithContact(report);
           reports = reports.filter(r => r.id !== localId);
           saveState();
           syncedCount++;
@@ -1033,6 +1210,7 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
     show('adminLoginFields', !isAdmin);
     show('btnVerifyAdmin', !isAdmin, 'inline-flex');
     show('adminBroadcastSection', isAdmin);
+    show('adminToolsSection', isAdmin);
     show('btnAdminLogout', isAdmin, 'inline-flex');
     const title = document.getElementById('adminModalTitle');
     const desc = document.getElementById('adminModalDesc');
@@ -1057,8 +1235,10 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
     if (user) {
       isAdmin = true;
       showToast(`🔓 Signed in as ${user.email}`);
+      startContactsListener();
     } else {
       isAdmin = false;
+      stopContacts();
     }
     updateAdminBtnUI();
     renderFeed();
@@ -1169,16 +1349,20 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
       if (e.target.id !== 'btnRemovePhoto') photoInput.click();
     });
 
-    photoInput.addEventListener('change', (e) => {
+    photoInput.addEventListener('change', async (e) => {
       const file = e.target.files[0];
-      if (file) {
-        const reader = new FileReader();
-        reader.onload = (evt) => {
-          currentPhotoBase64 = evt.target.result;
-          if(photoPreviewImg) photoPreviewImg.src = currentPhotoBase64;
-          if(photoPreviewContainer) photoPreviewContainer.style.display = 'block';
-        };
-        reader.readAsDataURL(file);
+      if (!file) return;
+      try {
+        currentPhotoBase64 = await shrinkPhoto(file);
+        if (photoPreviewImg) photoPreviewImg.src = currentPhotoBase64;
+        if (photoPreviewContainer) photoPreviewContainer.style.display = 'block';
+      } catch (err) {
+        console.warn('Photo could not be prepared:', err);
+        currentPhotoBase64 = null;
+        photoInput.value = '';
+        if (photoPreviewContainer) photoPreviewContainer.style.display = 'none';
+        if (photoPreviewImg) photoPreviewImg.src = '';
+        showToast('⚠️ That photo could not be used. Try a different one.');
       }
     });
   }
@@ -1230,7 +1414,13 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
       hazard_title: `${reportData.category} Hazard (${reportData.building})`,
       location: `${reportData.location}, ${reportData.building}`,
       severity: reportData.severity,
-      description: reportData.description
+      description: reportData.description,
+      // Only the reporter's own email gets the code (not the fallback address used for anonymous High-severity alerts).
+      tracking_code: reportData.email ? (reportData.trackingCode || '') : '',
+      tracking_line: (reportData.email && reportData.trackingCode)
+        ? `Your tracking code: ${reportData.trackingCode}. Enter it under "Track your report" on the SafeCampus site to see the status.`
+        : '',
+      site_link: window.location.origin + window.location.pathname
     };
 
     emailjs.send("service_rx8gg0i", "template_x5ayago", templateParams)
@@ -1240,6 +1430,112 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
       .catch((err) => {
         console.error("EmailJS alert failed:", err);
       });
+  }
+
+  // REPORT TRACKING
+  const TRACK_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // no I, O, 0, 1: easy to read aloud
+  function generateTrackingCode() {
+    const bytes = new Uint8Array(6);
+    window.crypto.getRandomValues(bytes);
+    let code = '';
+    for (let i = 0; i < bytes.length; i++) code += TRACK_ALPHABET[bytes[i] % TRACK_ALPHABET.length];
+    return 'SC-' + code;
+  }
+
+  function normalizeTrackingCode(raw) {
+    const c = String(raw || '').toUpperCase().replace(/[\s_]+/g, '');
+    if (/^SC-[A-HJ-NP-Z2-9]{6}$/.test(c)) return c;
+    if (/^SC[A-HJ-NP-Z2-9]{6}$/.test(c)) return 'SC-' + c.slice(2);
+    if (/^[A-HJ-NP-Z2-9]{6}$/.test(c)) return 'SC-' + c;
+    return null;
+  }
+
+  function showTrackingCode(code, sent) {
+    const panel = document.getElementById('newCodePanel');
+    const title = document.getElementById('newCodeTitle');
+    const value = document.getElementById('newCodeValue');
+    if (!panel || !title || !value || !code) return;
+    title.textContent = sent
+      ? 'Report submitted. Your tracking code:'
+      : 'Saved on this device. It sends when you are back online. Your tracking code:';
+    value.textContent = code;
+    panel.hidden = false;
+    panel.scrollIntoView({ block: 'nearest' });
+  }
+
+  const TRACK_NOTES = {
+    'Open': 'Received. Waiting for staff to review it.',
+    'In Progress': 'Staff are working on it.',
+    'Resolved': 'Staff marked this hazard as resolved.'
+  };
+
+  function renderTrackResult(r) {
+    const savedOnDeviceOnly = String(r.id || '').startsWith('loc_');
+    const status = r.status || 'Open';
+    const summary = `<strong>${escapeHtml(r.category || 'General')}</strong> — ${escapeHtml(r.location || 'N/A')} (${escapeHtml(r.building || 'N/A')})`;
+    const filed = r.timestamp ? `<p class="track-hint">Filed ${escapeHtml(r.timestamp)}</p>` : '';
+
+    if (savedOnDeviceOnly) {
+      return `<p class="track-line">${summary}</p>
+        <p class="track-line"><span class="badge-tag bg-open">Not sent yet</span></p>
+        <p class="track-hint">Saved on this device. It has not reached the school yet. It sends automatically when you are online.</p>${filed}`;
+    }
+
+    const badge = status === 'In Progress'
+      ? '<span class="bg-in-progress-animated"><span class="pulse-indicator"></span> IN PROGRESS</span>'
+      : `<span class="badge-tag ${status === 'Resolved' ? 'bg-resolved' : 'bg-open'}">${escapeHtml(status)}</span>`;
+    const assigned = r.assignedTo ? `<p class="track-hint">Assigned to ${escapeHtml(r.assignedTo)}</p>` : '';
+    const note = r.adminNote ? `<p class="track-line"><strong>Staff note:</strong> ${escapeHtml(r.adminNote)}</p>` : '';
+    const steps = (Array.isArray(r.history) ? r.history : []).filter(h => h && h.type === 'status');
+    const timeline = steps.length
+      ? '<ul class="track-timeline">' + steps.map(h => `<li>${escapeHtml(formatWhen(h.at))} — ${escapeHtml(h.to || '')}</li>`).join('') + '</ul>'
+      : filed;
+    return `<p class="track-line">${summary}</p>
+      <p class="track-line">${badge}</p>
+      <p class="track-hint">${escapeHtml(TRACK_NOTES[status] || '')}</p>${assigned}${note}${timeline}`;
+  }
+
+  async function checkTrackingCode() {
+    const input = document.getElementById('trackCodeInput');
+    const out = document.getElementById('trackOutput');
+    if (!input || !out) return;
+    const show = (html) => { out.innerHTML = html; out.hidden = false; };
+
+    const code = normalizeTrackingCode(input.value);
+    if (!code) {
+      show('<p class="track-line">Enter a code like <strong>SC-AB3K7M</strong>.</p>');
+      return;
+    }
+    input.value = code;
+
+    // Reports already on this device or in the live list come first (also finds reports not sent yet).
+    let found = reports.find(r => r.trackingCode === code) || null;
+
+    if (!found) {
+      if (!db || !navigator.onLine) {
+        show('<p class="track-line">You are offline. Connect to the internet to check this code.</p>');
+        return;
+      }
+      show('<p class="track-hint">Checking…</p>');
+      try {
+        const snap = await getDocs(query(
+          collection(db, 'hazardReports'),
+          where('trackingCode', '==', code),
+          limit(1)
+        ));
+        if (!snap.empty) found = { ...snap.docs[0].data(), id: snap.docs[0].id };
+      } catch (err) {
+        console.warn('Tracking lookup failed:', err);
+        show('<p class="track-line">Could not check right now. Try again in a moment.</p>');
+        return;
+      }
+    }
+
+    if (!found) {
+      show('<p class="track-line">No report found for this code. Check the code, or wait until a report saved offline has been sent.</p>');
+      return;
+    }
+    show(renderTrackResult(found));
   }
 
   // FORM SUBMIT HANDLER
@@ -1287,20 +1583,15 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
           ' • ' +
           now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }),
         photo: currentPhotoBase64,
-        adminNote: null
+        adminNote: null,
+        trackingCode: generateTrackingCode(),
+        history: [{ type: 'status', to: 'Open', at: new Date(currentTimestamp).toISOString() }]
       };
 
       let firestoreSaved = false;
       if (db && navigator.onLine) {
         try {
-          const reportsRef = collection(db, 'hazardReports');
-          const { id: localId, ...reportData } = newReport;
-          const docRef = await addDoc(reportsRef, {
-            ...reportData,
-            clientId: localId,
-            createdAt: serverTimestamp()
-          });
-          newReport.id = docRef.id;
+          newReport.id = await saveReportWithContact(newReport);
           firestoreSaved = true;
         } catch (error) {
           console.warn('Firestore submission failed, falling back to local state:', error);
@@ -1338,6 +1629,7 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
       if (photoPreviewContainer) photoPreviewContainer.style.display = 'none';
       if (photoPreviewImg) photoPreviewImg.src = '';
 
+      showTrackingCode(newReport.trackingCode, firestoreSaved);
       showToast(firestoreSaved ? '🚀 Report submitted!' : '💾 Report saved locally!');
     });
   }
@@ -1348,23 +1640,218 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
       alert("Unauthorized action.");
       return;
     }
+    const entry = makeHistoryEntry('status', newStatus);
+    const resolvedNow = newStatus === 'Resolved';
     if (db && navigator.onLine && !reportId.startsWith('loc_')) {
+      const reportRef = doc(db, "hazardReports", reportId);
       try {
-        await updateDoc(doc(db, "hazardReports", reportId), { status: newStatus });
+        await updateDoc(reportRef, {
+          status: newStatus,
+          resolvedAt: resolvedNow ? serverTimestamp() : null,
+          history: arrayUnion(entry)
+        });
       } catch (error) {
-        console.warn('Firestore status update failed, updating locally:', error);
+        console.warn('Firestore status update with history failed, retrying status only:', error);
+        try {
+          await updateDoc(reportRef, { status: newStatus });
+        } catch (error2) {
+          console.warn('Firestore status update failed, updating locally:', error2);
+        }
       }
     }
 
     const report = reports.find(r => r.id === reportId);
     if (report) {
       report.status = newStatus;
+      report.resolvedAt = resolvedNow ? Date.now() : null;
+      report.history = [...(Array.isArray(report.history) ? report.history : []), entry];
       saveState();
       renderFeed();
     }
 
     showToast(`Status updated to ${newStatus}`);
   };
+
+  // HISTORY, ASSIGNMENT, NOTES, INSIGHTS
+  const OVERDUE_DAYS = 7; // a report still not resolved after this many days counts as overdue
+
+  function toMillis(v) {
+    if (!v) return null;
+    if (typeof v === 'number') return v;
+    if (typeof v.toMillis === 'function') return v.toMillis();
+    if (typeof v.toDate === 'function') return v.toDate().getTime();
+    if (typeof v === 'string') { const t = Date.parse(v); return isNaN(t) ? null : t; }
+    return null;
+  }
+
+  function makeHistoryEntry(type, value) {
+    return { type, to: value, at: new Date().toISOString() };
+  }
+
+  function formatWhen(iso) {
+    const t = Date.parse(iso);
+    if (isNaN(t)) return '';
+    return new Date(t).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+  }
+
+  function formatDuration(ms) {
+    if (ms == null) return '—';
+    const min = ms / 60000;
+    if (min < 60) return Math.max(1, Math.round(min)) + ' min';
+    const hours = min / 60;
+    if (hours < 48) return (Math.round(hours * 10) / 10) + ' hours';
+    return (Math.round((hours / 24) * 10) / 10) + ' days';
+  }
+
+  function renderHistoryList(r) {
+    const items = Array.isArray(r.history) ? r.history : [];
+    if (!items.length) return '<p class="track-hint">No history recorded for this report.</p>';
+    return '<ul class="history-list">' + items.map(h => {
+      const label = h && h.type === 'assigned' ? 'Assigned to ' + (h.to || '') : 'Status: ' + ((h && h.to) || '');
+      return `<li>${escapeHtml(formatWhen(h && h.at))} — ${escapeHtml(label)}</li>`;
+    }).join('') + '</ul>';
+  }
+
+  window.updateReportAssignment = async function(reportId, value) {
+    if (!isAdmin) {
+      alert("Unauthorized action.");
+      return;
+    }
+    const assignedTo = String(value || '').trim().slice(0, 40);
+    const report = reports.find(r => r.id === reportId);
+    if (!report || (report.assignedTo || '') === assignedTo) return;
+    const entry = makeHistoryEntry('assigned', assignedTo || 'Unassigned');
+
+    if (!String(reportId).startsWith('loc_')) {
+      if (!db || !navigator.onLine) {
+        showToast('You are offline. The assignment was not saved.');
+        renderFeed();
+        return;
+      }
+      try {
+        await updateDoc(doc(db, 'hazardReports', reportId), { assignedTo, history: arrayUnion(entry) });
+      } catch (error) {
+        console.warn('Assignment update failed:', error);
+        showToast('Could not save the assignment. Try again.');
+        renderFeed();
+        return;
+      }
+    }
+    report.assignedTo = assignedTo;
+    report.history = [...(Array.isArray(report.history) ? report.history : []), entry];
+    saveState();
+    renderFeed();
+    showToast(assignedTo ? `Assigned to ${assignedTo}` : 'Assignment cleared');
+  };
+
+  window.updateReportNote = async function(reportId, value) {
+    if (!isAdmin) {
+      alert("Unauthorized action.");
+      return;
+    }
+    const note = String(value || '').trim().slice(0, 200);
+    const report = reports.find(r => r.id === reportId);
+    if (!report || (report.adminNote || '') === note) return;
+
+    if (!String(reportId).startsWith('loc_')) {
+      if (!db || !navigator.onLine) {
+        showToast('You are offline. The note was not saved.');
+        renderFeed();
+        return;
+      }
+      try {
+        await updateDoc(doc(db, 'hazardReports', reportId), { adminNote: note });
+      } catch (error) {
+        console.warn('Note update failed:', error);
+        showToast('Could not save the note. Try again.');
+        renderFeed();
+        return;
+      }
+    }
+    report.adminNote = note;
+    saveState();
+    renderFeed();
+    showToast(note ? 'Note saved' : 'Note cleared');
+  };
+
+  function computeInsights(list, nowMs, overdueDays) {
+    const DAY = 86400000;
+    let overdue = 0, unassigned = 0, resolvedTimed = 0, resolveTotal = 0;
+    const buildings = {};
+    const places = {};
+    (Array.isArray(list) ? list : []).forEach(r => {
+      const status = r.status || 'Open';
+      const created = toMillis(r.createdAt);
+      if (status !== 'Resolved') {
+        if (created && nowMs - created > overdueDays * DAY) overdue++;
+        if (!String(r.assignedTo || '').trim()) unassigned++;
+      } else {
+        const resolved = toMillis(r.resolvedAt);
+        if (created && resolved && resolved >= created) {
+          resolvedTimed++;
+          resolveTotal += resolved - created;
+        }
+      }
+      const building = String(r.building || '').trim() || 'Not specified';
+      const bKey = building.toLowerCase();
+      if (!buildings[bKey]) buildings[bKey] = { name: building, count: 0 };
+      buildings[bKey].count++;
+
+      const loc = String(r.location || '').trim();
+      if (loc) {
+        const pKey = (bKey + '|' + loc.toLowerCase());
+        if (!places[pKey]) places[pKey] = { building, location: loc, count: 0 };
+        places[pKey].count++;
+      }
+    });
+    const byCountThenName = (a, b) => b.count - a.count || String(a.name || a.location).localeCompare(String(b.name || b.location));
+    return {
+      total: Array.isArray(list) ? list.length : 0,
+      overdue,
+      unassigned,
+      resolvedTimed,
+      avgResolveMs: resolvedTimed ? resolveTotal / resolvedTimed : null,
+      hotspots: Object.values(buildings).sort(byCountThenName).slice(0, 5),
+      repeats: Object.values(places).filter(p => p.count >= 2).sort(byCountThenName).slice(0, 5)
+    };
+  }
+
+  function renderInsights() {
+    const card = document.getElementById('insightsCard');
+    if (!card) return;
+    if (!isAdmin) { card.hidden = true; return; }
+    card.hidden = false;
+
+    const ins = computeInsights(reports, Date.now(), OVERDUE_DAYS);
+    const setText = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
+    setText('insightsSub', `Based on the latest ${ins.total} report${ins.total === 1 ? '' : 's'} loaded on this page.`);
+    setText('insOverdue', ins.overdue);
+    setText('insOverdueLbl', `Not resolved after ${OVERDUE_DAYS} days`);
+    setText('insUnassigned', ins.unassigned);
+    setText('insAvg', formatDuration(ins.avgResolveMs));
+    setText('insAvgLbl', ins.resolvedTimed
+      ? `Average time to resolve (${ins.resolvedTimed} resolved report${ins.resolvedTimed === 1 ? '' : 's'})`
+      : 'Average time to resolve (no timed resolutions yet)');
+
+    const bars = document.getElementById('hotspotBars');
+    if (bars) {
+      const max = Math.max(...ins.hotspots.map(h => h.count), 1);
+      bars.innerHTML = ins.hotspots.length ? ins.hotspots.map(h => `
+        <div class="chart-row">
+          <div class="chart-label">${escapeHtml(h.name)}</div>
+          <div class="chart-track"><div class="chart-fill" style="width: ${Math.round((h.count / max) * 100)}%;"></div></div>
+          <div class="chart-val">${h.count}</div>
+        </div>`).join('') : '<p class="insight-empty">No reports yet.</p>';
+    }
+
+    const rep = document.getElementById('repeatList');
+    if (rep) {
+      rep.innerHTML = ins.repeats.length
+        ? '<ul class="history-list">' + ins.repeats.map(p =>
+            `<li>${escapeHtml(p.location)} (${escapeHtml(p.building)}) — ${p.count} reports</li>`).join('') + '</ul>'
+        : '<p class="insight-empty">No place has been reported more than once yet.</p>';
+    }
+  }
 
   // DELETE REPORT
   window.deleteReport = async function(reportId) {
@@ -1376,6 +1863,7 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
       if (db && navigator.onLine && !reportId.startsWith('loc_')) {
         try {
           await deleteDoc(doc(db, "hazardReports", reportId));
+          try { await deleteDoc(doc(db, 'reportContacts', reportId)); } catch (e2) { /* a report with no contact has nothing to delete */ }
         } catch (error) {
           console.warn('Firestore delete failed:', error);
         }
@@ -1414,6 +1902,9 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
     }
 
     renderCategoryChartBars();
+    renderInsights();
+    const exportBtn = document.getElementById('btnExportCSV');
+    if (exportBtn) exportBtn.style.display = isAdmin ? '' : 'none';
 
     const container = document.getElementById('reportsList');
     if (!container) return;
@@ -1452,10 +1943,13 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
       const safeLocation = escapeHtml(r.location || 'N/A');
       const safeBuilding = escapeHtml(r.building || 'N/A');
       const safeDescription = escapeHtml(r.description || '');
-      const safeReporter = escapeHtml(r.reporter || 'Anonymous');
-      const safeEmail = escapeHtml(r.email || '');
+      const contact = isAdmin ? contactFor(r) : { reporter: '', email: '' };
+      const safeReporter = escapeHtml(contact.reporter || 'Anonymous');
+      const safeEmail = escapeHtml(contact.email || '');
       const safeTimestamp = escapeHtml(r.timestamp || 'Just now');
       const safeSeverity = escapeHtml(r.severity || 'Medium');
+      const safeAssigned = escapeHtml(r.assignedTo || '');
+      const safeNote = escapeHtml(r.adminNote || '');
 
       // FIX 5: SEVERITY BADGE CLASS MAPPING MATCH (.bg-med)
       const sevKey = safeSeverity === 'Medium' ? 'med' : safeSeverity.toLowerCase();
@@ -1479,7 +1973,8 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
           <div class="report-body">${safeDescription}</div>
           ${safePhoto ? `<img src="${safePhoto}" class="report-photo-thumb" alt="Hazard evidence" />` : ''}
           <div class="report-meta">
-            <span>👤 ${safeReporter} ${safeEmail ? `(${safeEmail})` : ''}</span>
+            <span>${isAdmin ? `👤 ${safeReporter} ${safeEmail ? `(${safeEmail})` : ''}` : '👤 Reporter hidden'}</span>
+            ${safeAssigned ? `<span>Assigned to ${safeAssigned}</span>` : ''}
             <span>🕒 ${safeTimestamp}</span>
           </div>
 
@@ -1492,6 +1987,13 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
                 <option value="Resolved" ${r.status === 'Resolved' ? 'selected' : ''}>Resolved</option>
               </select>
               <button type="button" class="btn-delete-report" onclick="deleteReport('${r.id}')">🗑 Delete</button>
+            </div>
+            <div class="admin-actions admin-actions-more">
+              <label>Assign to</label>
+              <input type="text" class="admin-input" list="assigneeList" maxlength="40" value="${safeAssigned}" placeholder="Office or person" onchange="updateReportAssignment('${r.id}', this.value)" />
+              <label>Note for the reporter</label>
+              <input type="text" class="admin-input" maxlength="200" value="${safeNote}" placeholder="Shown when they track this report" onchange="updateReportNote('${r.id}', this.value)" />
+              <details class="history-details"><summary>History</summary>${renderHistoryList(r)}</details>
             </div>
           ` : ''}
         </div>
@@ -1595,6 +2097,93 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
 
   initFirestoreListener();
   renderFeed();
+
+  // ONE-TIME TOOL (admin): move name/email of older reports into private storage
+  const btnMoveContacts = document.getElementById('btnMoveContacts');
+  const moveContactsStatus = document.getElementById('moveContactsStatus');
+  if (btnMoveContacts) {
+    btnMoveContacts.addEventListener('click', async () => {
+      const say = (t) => { if (moveContactsStatus) moveContactsStatus.textContent = t; };
+      if (!isAdmin || !db) { showToast('🔒 Sign in as admin first.'); return; }
+      if (!navigator.onLine) { say('You are offline. Connect to the internet and try again.'); return; }
+      if (!confirm('Move reporter names and emails of older reports into private storage and remove them from the public reports?')) return;
+      btnMoveContacts.disabled = true;
+      say('Working…');
+      let moved = 0, failed = 0;
+      try {
+        const snap = await getDocs(collection(db, 'hazardReports'));
+        const todo = snap.docs.filter(d => { const x = d.data(); return x.reporter !== undefined || x.email !== undefined; });
+        for (let i = 0; i < todo.length; i += 200) { // 2 writes per report, so 200 stays under the 500-write batch limit
+          const chunk = todo.slice(i, i + 200);
+          const batch = writeBatch(db);
+          chunk.forEach(d => {
+            const x = d.data();
+            const name = String(x.reporter || '').trim();
+            const mail = String(x.email || '').trim();
+            if (mail || (name && name !== 'Anonymous')) {
+              batch.set(doc(db, 'reportContacts', d.id), { reporter: name, email: mail, createdAt: x.createdAt || serverTimestamp() });
+            }
+            batch.update(d.ref, { reporter: deleteField(), email: deleteField() });
+          });
+          try { await batch.commit(); moved += chunk.length; } catch (err) { failed += chunk.length; console.warn('Move batch failed:', err); }
+        }
+        say(todo.length === 0 ? 'Nothing to move. All reports are already protected.'
+          : `Moved ${moved} report${moved === 1 ? '' : 's'}.` + (failed ? ` ${failed} could not be moved. Check your Firestore rules and try again.` : ''));
+      } catch (err) {
+        console.warn('Move contacts failed:', err);
+        say('Could not read the reports. Check your connection and Firestore rules.');
+      } finally {
+        btnMoveContacts.disabled = false;
+      }
+    });
+  }
+
+  // REPORT TRACKING: buttons
+  const btnTrack = document.getElementById('btnTrack');
+  const trackInput = document.getElementById('trackCodeInput');
+  if (btnTrack) btnTrack.addEventListener('click', checkTrackingCode);
+  if (trackInput) {
+    trackInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); checkTrackingCode(); }
+    });
+  }
+  const btnCopyCode = document.getElementById('btnCopyCode');
+  if (btnCopyCode) {
+    btnCopyCode.addEventListener('click', async () => {
+      const code = (document.getElementById('newCodeValue') || {}).textContent || '';
+      try {
+        await navigator.clipboard.writeText(code);
+        showToast('Tracking code copied');
+      } catch (err) {
+        showToast('Could not copy. Press and hold the code to copy it.');
+      }
+    });
+  }
+
+  // LOCATION QR CODES: a scanned code opens the site with ?building=...&location=... and fills those two fields
+  (function applyQrLocation() {
+    let params;
+    try { params = new URLSearchParams(window.location.search); } catch (err) { return; }
+    const clean = (v) => String(v || '').replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80);
+    const qrBuilding = clean(params.get('building'));
+    const qrPlace = clean(params.get('location'));
+    if (!qrBuilding && !qrPlace) return;
+
+    const buildingField = document.getElementById('buildingZone');
+    const placeField = document.getElementById('location');
+    const note = document.getElementById('qrLocationNote');
+    if (qrBuilding && buildingField) buildingField.value = qrBuilding;
+    if (qrPlace && placeField) placeField.value = qrPlace;
+
+    if (note) {
+      note.textContent = 'Location filled in from the QR code: ' + [qrBuilding, qrPlace].filter(Boolean).join(' — ') + '. Change it if the hazard is somewhere else.';
+      note.hidden = false;
+      const form = document.getElementById('hazardForm');
+      if (form) form.addEventListener('reset', () => { note.hidden = true; });
+    }
+    const card = document.getElementById('reportCard');
+    if (card) setTimeout(() => card.scrollIntoView({ block: 'start' }), 300);
+  })();
 </script>
 
 <script>
