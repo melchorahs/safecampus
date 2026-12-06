@@ -707,7 +707,7 @@
 
       <div class="toolbar" style="margin-top:20px;">
         <div class="search-box">
-          <input type="text" id="searchInput" placeholder="Search location, building or keyword" />
+          <input type="text" id="searchInput" name="siteSearch" autocomplete="off" spellcheck="false" aria-label="Search reports" data-lpignore="true" data-1p-ignore data-form-type="other" placeholder="Search location, building or keyword" />
         </div>
         <div class="filter-pills" id="filterPills">
           <div class="filter-pill active" data-filter="All">All</div>
@@ -733,16 +733,18 @@
     <p id="adminModalDesc" style="font-size:0.8rem; color:var(--text-secondary); margin-bottom:12px;">Authenticate with admin credentials to update report status or send emergency broadcasts.</p>
 
     <!-- Shown only while signed OUT -->
+    <form id="adminLoginForm" autocomplete="on" novalidate>
     <div id="adminLoginFields">
       <div class="form-group">
         <label>Admin Email</label>
-        <input type="email" id="adminEmail" placeholder="admin@mahs.edu.ph" />
+        <input type="email" id="adminEmail" name="username" autocomplete="username" placeholder="admin@mahs.edu.ph" />
       </div>
       <div class="form-group">
         <label>Password</label>
-        <input type="password" id="adminPasscode" placeholder="Enter admin password" />
+        <input type="password" id="adminPasscode" name="password" autocomplete="current-password" placeholder="Enter admin password" />
       </div>
     </div>
+    </form>
 
     <!-- Shown only while signed IN as admin -->
     <div id="adminBroadcastSection" style="display:none; margin-top: 8px; padding-top: 14px; border-top: 1px dashed var(--border);">
@@ -1392,6 +1394,12 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
       alert('Authentication failed: ' + err.message);
     }
   });
+
+  const adminLoginForm = document.getElementById('adminLoginForm');
+  if (adminLoginForm) {
+    adminLoginForm.addEventListener('submit', (e) => { e.preventDefault(); btnVerifyAdmin.click(); });
+    adminLoginForm.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); btnVerifyAdmin.click(); } });
+  }
 
   // DATA SAVER
   const btnToggleDataSaver = document.getElementById('btnToggleDataSaver');
