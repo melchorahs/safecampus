@@ -213,6 +213,17 @@
   .history-list { margin:6px 0 0 18px; font-size:.78rem; color:var(--muted); }
   .history-details { width:100%; font-size:.78rem; color:var(--muted); }
   .admin-actions-more { margin-top:8px; }
+  .confirm-row { display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; margin:10px 0 0; font-size:.78rem; color:var(--muted); }
+  .confirm-count { font-weight:600; color:var(--ink); }
+  .confirm-done { font-weight:600; }
+  .confirm-hot { padding:8px 10px; border-radius:var(--radius-md); background:var(--red-100); color:var(--red-ink); }
+  .confirm-hot .confirm-count { color:inherit; }
+  .btn-confirm { padding:6px 12px; font-size:.78rem; }
+  .similar-box { margin:-4px 0 16px; padding:12px; border:1px solid var(--line); border-left:4px solid var(--accent-fill); border-radius:var(--radius-md); background:var(--paper); font-size:.8rem; }
+  .similar-box[hidden] { display:none; }
+  .similar-sub { display:block; color:var(--muted); margin:2px 0 6px; }
+  .similar-item { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding:8px 0; border-top:1px solid var(--line-2); }
+  .similar-text span { color:var(--muted); }
   .admin-actions .admin-input[type="text"] { flex:1 1 150px; min-width:0; padding:8px 10px; font-size:.8rem; }
   @media (max-width:520px) { .insights-grid { grid-template-columns:1fr; } }
 
@@ -573,6 +584,8 @@
           </div>
         </div>
 
+        <div class="similar-box" id="similarReports" role="status" aria-live="polite" hidden></div>
+
         <div class="form-group">
           <label>Date Observed</label>
           <input type="date" id="dateObserved" required />
@@ -682,6 +695,8 @@
         <div class="chart-bars" id="hotspotBars"></div>
         <h5>Places reported more than once</h5>
         <div class="insight-list" id="repeatList"></div>
+        <h5>Most confirmed open reports</h5>
+        <div class="insight-list" id="confirmedList"></div>
       </div>
       <datalist id="assigneeList">
         <option value="SDRRM Coordinator"></option>
@@ -835,6 +850,7 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
     where,
     getDocs,
     arrayUnion,
+    increment,
     writeBatch,
     deleteField,
     serverTimestamp
@@ -1023,7 +1039,7 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
         return;
       }
 
-      const headers = ['Report ID', 'Reporter', 'Email', 'Category', 'Building', 'Location', 'Date Observed', 'Severity', 'Status', 'Timestamp', 'Description', 'Tracking Code', 'Assigned To', 'Resolved At'];
+      const headers = ['Report ID', 'Reporter', 'Email', 'Category', 'Building', 'Location', 'Date Observed', 'Severity', 'Status', 'Timestamp', 'Description', 'Tracking Code', 'Assigned To', 'Resolved At', 'Confirmations'];
       const csvRows = [headers.join(',')];
 
       reports.forEach(r => {
@@ -1041,7 +1057,8 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
           `"${(r.description || '').replace(/"/g, '""')}"`,
           `"${(r.trackingCode || '').replace(/"/g, '""')}"`,
           `"${String(r.assignedTo || '').replace(/"/g, '""')}"`,
-          `"${toMillis(r.resolvedAt) ? new Date(toMillis(r.resolvedAt)).toISOString() : ''}"`
+          `"${toMillis(r.resolvedAt) ? new Date(toMillis(r.resolvedAt)).toISOString() : ''}"`,
+          String(confirmCountOf(r))
         ];
         csvRows.push(row.join(','));
       });
@@ -1147,6 +1164,97 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
       img.src = url;
     });
   }
+
+  // "I ALSO SEE THIS": a student confirms an existing report instead of filing a duplicate.
+  // The count is a plain number on the public report (no names). This device remembers what it already
+  // reported or confirmed so the button is offered once per report per device. That is a convenience, not
+  // protection against someone scripting the database, so treat the count as indicative.
+  const CONFIRM_ALERT_AT = 3; // staff see a highlight once this many people confirm
+  const CONFIRM_KEY = 'mahs_confirmed_ids';
+  const confirming = new Set();
+
+  function deviceMarks() {
+    try {
+      const m = JSON.parse(localStorage.getItem(CONFIRM_KEY) || '{}');
+      return (m && typeof m === 'object' && !Array.isArray(m)) ? m : {};
+    } catch (e) { return {}; }
+  }
+  function markDevice(id, how) {
+    if (!id) return;
+    try {
+      const m = deviceMarks();
+      m[id] = how;
+      const ids = Object.keys(m);
+      if (ids.length > 500) delete m[ids[0]]; // keep the list short: drop the oldest
+      localStorage.setItem(CONFIRM_KEY, JSON.stringify(m));
+    } catch (e) { /* storage blocked: the button simply stays available */ }
+  }
+  function deviceMark(r) {
+    const m = deviceMarks();
+    return m[r.id] || (r.clientId && m[r.clientId]) || '';
+  }
+  function confirmCountOf(r) {
+    const n = Number(r && r.confirmCount);
+    return Number.isFinite(n) && n > 0 ? Math.floor(n) : 0;
+  }
+
+  // Same place if every word of the shorter text appears in the longer one ("room 12" matches
+  // "Room 12, 3rd floor", but "room 1" does NOT match "room 12").
+  function placeTokens(s) { return String(s || '').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean); }
+  function samePlace(a, b) {
+    const x = placeTokens(a), y = placeTokens(b);
+    if (!x.length || !y.length) return false;
+    const small = x.length <= y.length ? x : y;
+    const big = x.length <= y.length ? y : x;
+    return small.every(t => big.includes(t));
+  }
+  function similarOpenReports(list, building, location) {
+    if (!placeTokens(building).length || !placeTokens(location).length) return [];
+    return (Array.isArray(list) ? list : []).filter(r =>
+      r && r.id && !String(r.id).startsWith('loc_') && (r.status || 'Open') !== 'Resolved' &&
+      samePlace(r.building, building) && samePlace(r.location, location)
+    ).slice(0, 3);
+  }
+
+  function renderSimilarReports() {
+    const box = document.getElementById('similarReports');
+    if (!box) return;
+    const b = document.getElementById('buildingZone');
+    const l = document.getElementById('location');
+    const found = similarOpenReports(reports, b && b.value, l && l.value).filter(r => !deviceMark(r));
+    if (!found.length) { box.hidden = true; box.innerHTML = ''; return; }
+    box.hidden = false;
+    box.innerHTML = '<strong>Already reported here?</strong>'
+      + '<span class="similar-sub">If one of these is your hazard, tap "I also see this" instead of filing it again.</span>'
+      + found.map(r => {
+        const desc = String(r.description || '');
+        return `<div class="similar-item">
+          <div class="similar-text"><b>${escapeHtml(r.category || 'General')}</b> — ${escapeHtml(r.location || '')} (${escapeHtml(r.building || '')})<br><span>${escapeHtml(desc.slice(0, 90))}${desc.length > 90 ? '…' : ''}</span></div>
+          <button type="button" class="btn btn-outline btn-confirm" onclick="confirmReport('${r.id}')">👀 I also see this</button>
+        </div>`;
+      }).join('');
+  }
+
+  window.confirmReport = async function(reportId) {
+    const r = reports.find(x => x.id === reportId);
+    if (!r || String(reportId).startsWith('loc_')) return;
+    if (deviceMark(r) || confirming.has(reportId)) return;
+    if ((r.status || 'Open') === 'Resolved') { showToast('This report is already resolved.'); return; }
+    if (!db || !navigator.onLine) { showToast('📶 Connect to the internet to add your confirmation.'); return; }
+    confirming.add(reportId);
+    try {
+      await updateDoc(doc(db, 'hazardReports', reportId), { confirmCount: increment(1) });
+      markDevice(reportId, 'confirmed');
+      showToast('✅ Thanks! Your confirmation was added.');
+    } catch (err) {
+      console.warn('Confirmation failed:', err);
+      showToast('⚠️ Could not add your confirmation. Please try again.');
+    } finally {
+      confirming.delete(reportId);
+      renderSimilarReports();
+      renderFeed();
+    }
+  };
 
   // FIX 2: OFFLINE SYNC ON RECONNECTION
   let isSyncing = false;
@@ -1592,6 +1700,8 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
       if (db && navigator.onLine) {
         try {
           newReport.id = await saveReportWithContact(newReport);
+          markDevice(newReport.id, 'reported');
+          renderFeed(); // the feed may already have drawn this report while it was saving
           firestoreSaved = true;
         } catch (error) {
           console.warn('Firestore submission failed, falling back to local state:', error);
@@ -1599,6 +1709,7 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
       }
 
       if (!firestoreSaved) {
+        markDevice(newReport.id, 'reported'); // after it syncs, the saved copy remembers this id as clientId
         reports.unshift(newReport);
         saveState();
         renderFeed();
@@ -1629,6 +1740,7 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
       if (photoPreviewContainer) photoPreviewContainer.style.display = 'none';
       if (photoPreviewImg) photoPreviewImg.src = '';
 
+      renderSimilarReports();
       showTrackingCode(newReport.trackingCode, firestoreSaved);
       showToast(firestoreSaved ? '🚀 Report submitted!' : '💾 Report saved locally!');
     });
@@ -1779,8 +1891,10 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
     let overdue = 0, unassigned = 0, resolvedTimed = 0, resolveTotal = 0;
     const buildings = {};
     const places = {};
+    const confirmed = [];
     (Array.isArray(list) ? list : []).forEach(r => {
       const status = r.status || 'Open';
+      if (status !== 'Resolved' && confirmCountOf(r) > 0) confirmed.push({ category: r.category || 'General', building: r.building || '', location: r.location || '', count: confirmCountOf(r) });
       const created = toMillis(r.createdAt);
       if (status !== 'Resolved') {
         if (created && nowMs - created > overdueDays * DAY) overdue++;
@@ -1812,7 +1926,8 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
       resolvedTimed,
       avgResolveMs: resolvedTimed ? resolveTotal / resolvedTimed : null,
       hotspots: Object.values(buildings).sort(byCountThenName).slice(0, 5),
-      repeats: Object.values(places).filter(p => p.count >= 2).sort(byCountThenName).slice(0, 5)
+      repeats: Object.values(places).filter(p => p.count >= 2).sort(byCountThenName).slice(0, 5),
+      topConfirmed: confirmed.sort((a, b) => b.count - a.count || String(a.location).localeCompare(String(b.location))).slice(0, 3)
     };
   }
 
@@ -1850,6 +1965,14 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
         ? '<ul class="history-list">' + ins.repeats.map(p =>
             `<li>${escapeHtml(p.location)} (${escapeHtml(p.building)}) — ${p.count} reports</li>`).join('') + '</ul>'
         : '<p class="insight-empty">No place has been reported more than once yet.</p>';
+    }
+
+    const conf = document.getElementById('confirmedList');
+    if (conf) {
+      conf.innerHTML = ins.topConfirmed.length
+        ? '<ul class="history-list">' + ins.topConfirmed.map(c =>
+            `<li>${escapeHtml(c.category)} at ${escapeHtml(c.location)} (${escapeHtml(c.building)}) — ${c.count === 1 ? '1 person also sees it' : c.count + ' people also see it'}</li>`).join('') + '</ul>'
+        : '<p class="insight-empty">No open report has been confirmed by others yet.</p>';
     }
   }
 
@@ -1959,6 +2082,19 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
         ? r.photo
         : null;
 
+      const confirmN = confirmCountOf(r);
+      const mark = deviceMark(r);
+      const canConfirm = !isAdmin && r.status !== 'Resolved' && !String(r.id).startsWith('loc_') && !mark;
+      const confirmHot = isAdmin && confirmN >= CONFIRM_ALERT_AT && r.status !== 'Resolved';
+      const confirmHtml = (canConfirm || mark || confirmN > 0) ? `
+          <div class="confirm-row ${confirmHot ? 'confirm-hot' : ''}">
+            ${confirmN > 0 ? `<span class="confirm-count">👀 ${confirmN} ${confirmN === 1 ? 'person also sees' : 'people also see'} this</span>` : ''}
+            ${confirmHot ? '<span>Several people confirmed this: check it soon.</span>' : ''}
+            ${canConfirm ? `<button type="button" class="btn btn-outline btn-confirm" onclick="confirmReport('${r.id}')">👀 I also see this</button>` : ''}
+            ${!isAdmin && mark === 'confirmed' ? '<span class="confirm-done">✓ You confirmed this</span>' : ''}
+            ${!isAdmin && mark === 'reported' ? '<span class="confirm-done">You reported this</span>' : ''}
+          </div>` : '';
+
       return `
         <div class="report-card sev-${safeSeverity} ${isInProgress ? 'status-in-progress' : ''}">
           <div class="report-top">
@@ -1972,6 +2108,7 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
           </div>
           <div class="report-body">${safeDescription}</div>
           ${safePhoto ? `<img src="${safePhoto}" class="report-photo-thumb" alt="Hazard evidence" />` : ''}
+          ${confirmHtml}
           <div class="report-meta">
             <span>${isAdmin ? `👤 ${safeReporter} ${safeEmail ? `(${safeEmail})` : ''}` : '👤 Reporter hidden'}</span>
             ${safeAssigned ? `<span>Assigned to ${safeAssigned}</span>` : ''}
@@ -2087,6 +2224,7 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
 
         saveState();
         renderFeed();
+        renderSimilarReports();
       },
       (error) => {
         console.warn('Firestore listener issue. Falling back to local cache:', error);
@@ -2097,6 +2235,13 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
 
   initFirestoreListener();
   renderFeed();
+
+  // Duplicate hint: refresh shortly after the student stops typing the building or room
+  let similarTimer = null;
+  ['buildingZone', 'location'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('input', () => { clearTimeout(similarTimer); similarTimer = setTimeout(renderSimilarReports, 250); });
+  });
 
   // ONE-TIME TOOL (admin): move name/email of older reports into private storage
   const btnMoveContacts = document.getElementById('btnMoveContacts');
@@ -2174,6 +2319,7 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
     const note = document.getElementById('qrLocationNote');
     if (qrBuilding && buildingField) buildingField.value = qrBuilding;
     if (qrPlace && placeField) placeField.value = qrPlace;
+    if (typeof renderSimilarReports === 'function') renderSimilarReports();
 
     if (note) {
       note.textContent = 'Location filled in from the QR code: ' + [qrBuilding, qrPlace].filter(Boolean).join(' — ') + '. Change it if the hazard is somewhere else.';
