@@ -197,6 +197,13 @@
   .track-panel { margin-top:14px; padding:14px 16px; border:1px solid var(--line); border-radius:14px; background:var(--paper); }
   .track-panel[hidden] { display:none; }
   .track-new { margin-top:20px; background:var(--accent-soft); border-color:transparent; }
+  .safety-box { margin-top:14px; padding:12px 14px; border:1px solid var(--line); border-radius:12px; background:var(--paper); }
+  .safety-box h5 { font-size:.85rem; font-weight:800; margin:0 0 6px; }
+  .safety-box ul { margin:6px 0 0 18px; padding:0; font-size:.84rem; line-height:1.45; }
+  .safety-box li { margin:4px 0; }
+  .safety-urgent { font-size:.84rem; font-weight:700; color:var(--red-500); margin:0 0 6px; }
+  .safety-call { font-size:.8rem; margin-top:10px; }
+  .safety-call a { color:inherit; font-weight:700; }
   .track-code-row { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-top:8px; }
   .track-code { font-size:1.4rem; letter-spacing:.08em; }
   .qr-note { margin:-8px 0 18px; padding:10px 14px; border-radius:12px; background:var(--accent-soft); color:var(--ink); font-size:.82rem; }
@@ -210,6 +217,79 @@
   .insight-lbl { font-size:.72rem; color:var(--muted); margin-top:2px; }
   .insights-card h5 { font-size:.8rem; font-weight:700; margin-top:14px; }
   .insight-empty { font-size:.78rem; color:var(--muted); margin-top:8px; }
+  .feed-more { text-align:center; margin:16px 0 4px; }
+  .feed-more[hidden] { display:none; }
+  .feed-more button[hidden] { display:none; }
+  .feed-more p { font-size:.8rem; color:var(--muted); margin:0 0 10px; }
+  .privacy-note { margin:12px 0 0; padding:10px 12px; border-radius:12px; background:var(--fill); color:var(--ink); font-size:.78rem; line-height:1.5; }
+  .privacy-note strong { font-weight:800; }
+  .lang-btn { font:inherit; font-size:.75rem; font-weight:700; border:1px solid var(--line); background:var(--fill); color:var(--ink); border-radius:999px; padding:4px 10px; cursor:pointer; }
+  .lang-btn:hover { background:var(--hover); }
+  .grid-layout > * { min-width:0; }
+  .hp-field { position:absolute; left:-9999px; top:auto; width:1px; height:1px; overflow:hidden; }
+  .monthly-row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:8px; }
+  .monthly-row select { padding:8px 10px; border:1px solid var(--line-2); border-radius:12px; background:var(--paper); font-size:.82rem; color:var(--ink); }
+
+  /* MONTHLY SUMMARY: a preview on screen, an A4 page when printed / saved as PDF */
+  .mr-overlay { position:fixed; inset:0; z-index:9998; background:#d9dce3; overflow:auto; padding-bottom:40px; }
+  .mr-overlay[hidden] { display:none; }
+  .mr-toolbar { position:sticky; top:0; z-index:2; display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; padding:10px 16px; background:#111418; color:#fff; font-size:.82rem; }
+  .mr-actions { display:flex; flex-wrap:wrap; gap:8px; }
+  .mr-sheet { background:#fff; color:#111418; width:min(794px, calc(100% - 24px)); margin:16px auto; padding:36px 40px; box-shadow:0 6px 30px rgba(15,23,42,.18); font-size:12px; line-height:1.45; }
+  .mr-head { display:flex; gap:14px; align-items:center; border-bottom:2px solid #1a34b0; padding-bottom:12px; }
+  .mr-logo { width:54px; height:54px; border-radius:50%; object-fit:cover; flex-shrink:0; }
+  .mr-school { font-size:11px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:#5b6270; }
+  .mr-title { font-size:20px; font-weight:800; line-height:1.2; margin:2px 0; }
+  .mr-meta { font-size:10.5px; color:#5b6270; }
+  .mr-tiles { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin:14px 0 6px; }
+  .mr-tile { border:1px solid #d3d7de; border-radius:10px; padding:9px 11px; break-inside:avoid; }
+  .mr-num { font-size:22px; font-weight:800; line-height:1.1; }
+  .mr-lbl { font-size:10.5px; font-weight:700; color:#111418; margin-top:2px; }
+  .mr-sub { font-size:10px; color:#5b6270; }
+  .mr-h2 { font-size:13px; font-weight:800; margin:18px 0 6px; padding-bottom:3px; border-bottom:1px solid #d3d7de; break-after:avoid; }
+  .mr-h3 { font-size:11px; font-weight:700; margin:10px 0 4px; color:#111418; break-after:avoid; }
+  .mr-p { margin:4px 0; }
+  .mr-note { font-size:10.5px; color:#5b6270; margin:4px 0; }
+  .mr-note-warn { color:#9a5b00; background:#fff3dc; border:1px solid #e8930c; border-radius:8px; padding:6px 9px; }
+  .mr-empty { color:#5b6270; font-style:italic; margin:6px 0; }
+  .mr-cols { display:grid; grid-template-columns:1fr 1fr; gap:6px 24px; }
+  .mr-cols > div { min-width:0; break-inside:avoid; }
+  .mr-bar { display:flex; align-items:center; gap:8px; margin:3px 0; }
+  .mr-bar-l { flex:0 0 38%; font-size:11px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .mr-bar-t { flex:1; height:9px; background:#eef0f4; border-radius:5px; overflow:hidden; }
+  .mr-bar-f { display:block; height:100%; background:#1a34b0; border-radius:5px; }
+  .mr-bar-f.sev-h { background:#e5484d; } .mr-bar-f.sev-m { background:#e8930c; } .mr-bar-f.sev-l { background:#2f9e6b; }
+  .mr-bar-v { flex:0 0 58px; text-align:right; font-size:11px; font-weight:700; }
+  .mr-table { width:100%; border-collapse:collapse; margin-top:4px; }
+  .mr-table th { text-align:left; font-size:9.5px; text-transform:uppercase; letter-spacing:.04em; color:#5b6270; border-bottom:1px solid #111418; padding:4px 6px; }
+  .mr-table td { font-size:10.5px; padding:5px 6px; border-bottom:1px solid #e8eaee; vertical-align:top; }
+  .mr-table tr { break-inside:avoid; }
+  .mr-desc { font-size:9.5px; color:#5b6270; }
+  .mr-sev { display:inline-block; padding:1px 7px; border-radius:999px; font-size:9.5px; font-weight:700; background:#eef0f4; }
+  .mr-sev.sev-h { background:#fdecec; color:#c4262b; } .mr-sev.sev-m { background:#fff3dc; color:#9a5b00; } .mr-sev.sev-l { background:#e4f5ec; color:#1a7f4b; }
+  .mr-warn { color:#c4262b; font-weight:700; }
+  .mr-sign { display:grid; grid-template-columns:repeat(3, 1fr); gap:28px; margin-top:34px; break-inside:avoid; }
+  .mr-line { border-bottom:1px solid #111418; height:30px; margin-bottom:4px; }
+  .mr-sign small { color:#5b6270; }
+  .mr-foot { margin-top:18px; padding-top:8px; border-top:1px solid #d3d7de; font-size:9.5px; color:#5b6270; }
+  @media (max-width:600px) {
+    .mr-sheet { padding:18px 16px; } .mr-tiles { grid-template-columns:1fr 1fr; } .mr-cols { grid-template-columns:1fr; }
+    /* on a phone each table row becomes a small card, so nothing runs off the side */
+    .mr-table thead { display:none; }
+    .mr-table, .mr-table tbody, .mr-table tr, .mr-table td { display:block; width:100%; }
+    .mr-table tr { padding:6px 0; border-bottom:1px solid #d3d7de; }
+    .mr-table td { border:0; padding:1px 0; }
+    .mr-table td::before { content:attr(data-l) ': '; font-weight:700; color:#5b6270; }
+  }
+  @page { size:A4; margin:14mm; }
+  @media print {
+    body.mr-open > *:not(#monthlyOverlay) { display:none !important; }
+    body.mr-open { background:#fff !important; }
+    body.mr-open #monthlyOverlay { position:static; overflow:visible; background:#fff; padding:0; }
+    .mr-toolbar { display:none !important; }
+    .mr-sheet { box-shadow:none; margin:0; width:auto; padding:0; }
+    .mr-sheet, .mr-sheet * { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  }
   .history-list { margin:6px 0 0 18px; font-size:.78rem; color:var(--muted); }
   .history-details { width:100%; font-size:.78rem; color:var(--muted); }
   .admin-actions-more { margin-top:8px; }
@@ -219,6 +299,16 @@
   .confirm-hot { padding:8px 10px; border-radius:var(--radius-md); background:var(--red-100); color:var(--red-ink); }
   .confirm-hot .confirm-count { color:inherit; }
   .btn-confirm { padding:6px 12px; font-size:.78rem; }
+  .btn-proof { padding:6px 12px; font-size:.78rem; }
+  .proof-row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; width:100%; }
+  .ba-pair { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:4px; }
+  .ba-pair figure { margin:0; min-width:0; }
+  .ba-pair .report-photo-thumb { aspect-ratio:4 / 3; max-height:240px; margin-top:0; } /* equal frames so the two photos compare */
+  .ba-pair figcaption { font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); margin-top:4px; }
+  .ba-pair .ba-after figcaption { color:var(--green-ink); }
+  .ba-missing { display:flex; align-items:center; justify-content:center; min-height:96px; padding:8px; border:1px dashed var(--line); border-radius:16px; font-size:.78rem; color:var(--muted); text-align:center; }
+  .track-panel .ba-pair { margin:10px 0 4px; }
+  body.data-saver-mode .ba-pair { display:none !important; }
   .similar-box { margin:-4px 0 16px; padding:12px; border:1px solid var(--line); border-left:4px solid var(--accent-fill); border-radius:var(--radius-md); background:var(--paper); font-size:.8rem; }
   .similar-box[hidden] { display:none; }
   .similar-sub { display:block; color:var(--muted); margin:2px 0 6px; }
@@ -453,6 +543,7 @@
     <span id="advisoryText">Melchora Aquino High School SafeCampus Active — Keep campus pathways clear.</span>
   </div>
   <div style="display:flex; align-items:center; gap:10px;">
+    <button type="button" class="lang-btn" id="btnLang" data-no-i18n lang="fil" aria-label="Change language / Palitan ang wika">🌐 Filipino</button>
     <span class="network-badge net-online" id="netBadge">🟢 Online</span>
     <span style="font-size:0.75rem; opacity:0.8;">Tandang Sora, QC</span>
   </div>
@@ -559,6 +650,7 @@
               <span>Submit anonymously</span>
             </label>
           </div>
+          <p class="privacy-note" id="privacyNote">&#128274; <strong>Your privacy:</strong> your name and email are optional. Only authorized school staff can see them. The photo and description you send are shown on the public feed, so please do not photograph people's faces and do not write phone numbers or other personal details.</p>
         </div>
 
         <div class="form-group">
@@ -627,6 +719,11 @@
           <textarea id="description" rows="3" placeholder="Describe the specific risk or hazard..." required></textarea>
         </div>
 
+        <div class="hp-field" aria-hidden="true" data-no-i18n>
+          <label for="hpWebsite">Leave this field empty</label>
+          <input type="text" id="hpWebsite" name="mahs_company_site" tabindex="-1" autocomplete="off" />
+        </div>
+
         <div class="submit-btn-row">
           <button type="submit" class="submit-btn" id="submitBtn">Submit report</button>
           <button type="button" class="sms-btn" id="btnSMSFallback">No internet? Send by SMS</button>
@@ -640,6 +737,13 @@
           <button type="button" class="btn btn-outline" id="btnCopyCode">Copy code</button>
         </div>
         <p class="track-hint">Keep this code. Enter it under "Track your report" to see its status.</p>
+        <div class="safety-box" id="safetyBox" hidden>
+          <h5>While you wait, stay safe</h5>
+          <p class="safety-urgent" id="safetyUrgent" hidden>You marked this High severity. Do not wait for staff to read the report: tell a teacher now.</p>
+          <ul id="safetyList"></ul>
+          <p class="safety-call">If someone is hurt or in danger, tell a teacher now. Call the <a href="tel:09171237233">DRRM Hotline 0917-123-7233</a> or <a href="tel:122">QC Emergency 122</a>. Clinic: Local 102.</p>
+          <p class="track-hint">Basic safety tips. They do not replace your teachers' instructions or the school's emergency plan.</p>
+        </div>
       </div>
 
       <div class="track-block" id="trackBlock">
@@ -697,6 +801,13 @@
         <div class="insight-list" id="repeatList"></div>
         <h5>Most confirmed open reports</h5>
         <div class="insight-list" id="confirmedList"></div>
+        <h5>Monthly summary</h5>
+        <p class="insights-sub">A report for the School Head and SDRRM Coordinator: what was reported and fixed in a month, and what still needs attention.</p>
+        <div class="monthly-row">
+          <select id="mrMonth" aria-label="Month"><option value="0">January</option><option value="1">February</option><option value="2">March</option><option value="3">April</option><option value="4">May</option><option value="5">June</option><option value="6">July</option><option value="7">August</option><option value="8">September</option><option value="9">October</option><option value="10">November</option><option value="11">December</option></select>
+          <select id="mrYear" aria-label="Year"></select>
+          <button class="btn btn-export" id="btnMonthly" type="button">📄 Create monthly summary</button>
+        </div>
       </div>
       <datalist id="assigneeList">
         <option value="SDRRM Coordinator"></option>
@@ -704,6 +815,7 @@
         <option value="School Head"></option>
         <option value="Property Custodian"></option>
       </datalist>
+      <input type="file" id="afterPhotoInput" accept="image/*" style="display:none;" />
 
       <div class="toolbar" style="margin-top:20px;">
         <div class="search-box">
@@ -721,10 +833,26 @@
       </div>
 
       <div class="reports-feed" id="reportsList"></div>
+      <div class="feed-more" id="feedMore" hidden>
+        <p id="feedMoreInfo" role="status"></p>
+        <button type="button" class="btn btn-outline" id="btnMoreReports">Show older reports</button>
+      </div>
     </section>
 
   </div>
 </main>
+
+<!-- MONTHLY SUMMARY PREVIEW (staff only; printed as an A4 page) -->
+<div class="mr-overlay" id="monthlyOverlay" hidden role="dialog" aria-modal="true" aria-label="Monthly summary">
+  <div class="mr-toolbar">
+    <span id="mrStatus">Preparing…</span>
+    <span class="mr-actions">
+      <button type="button" class="btn btn-export" id="mrPrint" disabled>🖨️ Save as PDF / Print</button>
+      <button type="button" class="btn btn-outline" id="mrClose" style="background:#fff;">Close</button>
+    </span>
+  </div>
+  <div class="mr-sheet" id="mrSheet"></div>
+</div>
 
 <!-- ADMIN AUTH MODAL -->
 <div class="modal-overlay" id="adminModal">
@@ -785,6 +913,11 @@
     <button class="menu-x" id="btnMenuClose" type="button" aria-label="Close menu">&#10005;</button>
   </div>
   <div class="menu-body">
+    <div class="menu-sec" data-no-i18n>Language / Wika</div>
+    <div class="seg" role="group" aria-label="Language / Wika" data-no-i18n>
+      <button type="button" data-lang="en" lang="en">English</button>
+      <button type="button" data-lang="fil" lang="fil">Filipino</button>
+    </div>
     <div class="menu-sec">Theme</div>
     <div class="seg" role="group" aria-label="Theme">
       <button type="button" data-set="theme" data-val="light">&#9728;&#65039; Light</button>
@@ -849,6 +982,7 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
     query,
     orderBy,
     limit,
+    startAfter,
     where,
     getDocs,
     arrayUnion,
@@ -878,6 +1012,16 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
   const db = getFirestore(app);
   const auth = getAuth(app);
 
+  // FIREBASE APP CHECK (the real spam defence). It stays OFF while the key below is empty, and the site works as before.
+  // To turn it on: Firebase console > App Check > register this web app with reCAPTCHA v3, paste the SITE key between
+  // the quotes, upload the site, watch the App Check numbers for a few days, and only then press "Enforce" for Firestore.
+  const APP_CHECK_SITE_KEY = '';
+  if (APP_CHECK_SITE_KEY) {
+    import('https://www.gstatic.com/firebasejs/12.19.0/firebase-app-check.js').then((m) => {
+      m.initializeAppCheck(app, { provider: new m.ReCaptchaV3Provider(APP_CHECK_SITE_KEY), isTokenAutoRefreshEnabled: true });
+    }).catch((err) => console.warn('App Check could not start (the site still works):', err));
+  }
+
   window.firebaseDB = db;
   window.firebaseAuth = auth;
 
@@ -892,12 +1036,24 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
       .replace(/'/g, '&#039;');
   }
 
+  // Photos and document ids come from the database, so they are checked before they go into the page.
+  // Only real image data or an https link passes, and what comes back is safe to put inside src="...".
+  function safeImageSrc(v) {
+    if (typeof v !== 'string' || v.length > 1000000) return null;
+    if (/^data:image\/(jpeg|jpg|png|webp|gif|bmp|avif);base64,[A-Za-z0-9+\/=]+$/.test(v)) return v;
+    if (/^https:\/\/[^\s"'<>`\\]+$/.test(v)) return escapeHtml(v);
+    return null;
+  }
+  // Report ids are put inside button handlers. A real id is letters, digits, _ or -; anything else is ignored.
+  const SAFE_ID = /^[A-Za-z0-9_-]{1,64}$/;
+  let monthlyRun = 0, monthlyOldTitle = null; // monthly summary preview state
+
   // Drop duplicate/polluted entries left in the cache by the old sync bug.
   // Real offline reports always have a numeric createdAt; copies of server reports don't.
   function cleanLocalCache(list) {
     const seen = new Set();
     return (Array.isArray(list) ? list : []).filter(r => {
-      if (!r || !r.id) return false;
+      if (!r || !r.id || !SAFE_ID.test(String(r.id))) return false;
       if (String(r.id).startsWith('loc_') && typeof r.createdAt !== 'number') return false;
       if (seen.has(r.id)) return false;
       seen.add(r.id);
@@ -905,6 +1061,13 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
     });
   }
   let reports = [];
+  const FEED_STEP = 50;           // reports added to the live feed each time "Show older reports" is tapped
+  const FEED_MAX = 300;           // the live feed stops growing here (every report still reaches Export CSV and the monthly summary)
+  let feedLimit = FEED_STEP;
+  let feedHasMore = false;        // true when the database returned a full page, so older reports probably exist
+  let feedLoadingMore = false;
+  let feedGeneration = 0;
+  let stopFeedListener = null;
   try {
     reports = cleanLocalCache(JSON.parse(localStorage.getItem('mahs_safecampus_db')));
   } catch (e) {
@@ -921,7 +1084,18 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
   let stopContactsListener = null;
 
   function saveState() {
-    localStorage.setItem('mahs_safecampus_db', JSON.stringify(reports));
+    const store = (list) => {
+      try { localStorage.setItem('mahs_safecampus_db', JSON.stringify(list)); return true; } catch (e) { return false; }
+    };
+    if (store(reports)) return true;
+    const slim = reports.map(r => {
+      if (!r || !r.id || String(r.id).startsWith('loc_')) return r; // not sent yet: this device holds the only copy
+      const { photo, resolvedPhoto, ...rest } = r;                   // already on the server: photos reload from there
+      return rest;
+    });
+    if (store(slim)) return true;
+    console.warn('Could not keep a copy of the reports on this device (storage full).');
+    return false;
   }
 
   // Auto-set default date field to today
@@ -1028,52 +1202,133 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
     });
   }
 
-  // CSV EXPORT
+  // CSV EXPORT: reads EVERY report from the database (in pages), not only the ones on screen.
+  const CSV_PAGE = 50;     // reports per read (photos make each one large)
+  const CSV_MAX = 5000;    // safety stop
+  // A cell that starts with = + - @ would be run as a formula by Excel. A leading ' keeps it as plain text.
+  function csvText(v) {
+    let s = (v === undefined || v === null) ? '' : String(v);
+    if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+    return '"' + s.replace(/"/g, '""') + '"';
+  }
+  async function fetchEveryReport(onProgress) {
+    const col = collection(db, 'hazardReports');
+    const all = [];
+    let last = null;
+    while (all.length < CSV_MAX) {
+      const parts = [orderBy('createdAt', 'desc')];
+      if (last) parts.push(startAfter(last));
+      parts.push(limit(CSV_PAGE));
+      const snap = await getDocs(query(col, ...parts));
+      snap.docs.forEach(d => all.push({ ...d.data(), id: d.id }));
+      if (onProgress) onProgress(all.length);
+      if (snap.docs.length < CSV_PAGE) break;
+      last = snap.docs[snap.docs.length - 1];
+    }
+    return all;
+  }
+  async function fetchEveryContact() {
+    const col = collection(db, 'reportContacts');
+    const map = {};
+    let last = null;
+    for (let page = 0; page < 100; page++) {
+      const parts = [orderBy('createdAt', 'desc')];
+      if (last) parts.push(startAfter(last));
+      parts.push(limit(500));
+      const snap = await getDocs(query(col, ...parts));
+      snap.docs.forEach(d => { map[d.id] = d.data(); });
+      if (snap.docs.length < 500) break;
+      last = snap.docs[snap.docs.length - 1];
+    }
+    return map;
+  }
+
   const btnExportCSV = document.getElementById('btnExportCSV');
   if (btnExportCSV) {
-    btnExportCSV.addEventListener('click', () => {
+    btnExportCSV.addEventListener('click', async () => {
       if (!isAdmin) {
         showToast('🔒 Sign in as admin to export reports.');
         return;
       }
-      if (!reports || reports.length === 0) {
-        showToast('⚠️ No hazard report data available to export.');
-        return;
+      if (btnExportCSV.disabled) return;
+      const originalLabel = btnExportCSV.innerHTML;
+      btnExportCSV.disabled = true;
+      let list = null;
+      let contacts = contactsById;
+      let partial = '';
+      try {
+        if (db && navigator.onLine) {
+          try {
+            btnExportCSV.textContent = '📊 Reading reports…';
+            const fetched = await fetchEveryReport(n => { btnExportCSV.textContent = `📊 Reading… ${n}`; });
+            const seen = new Set();
+            list = fetched.filter(r => {              // same rule as the live feed: one copy of each submission
+              const key = r.clientId || r.id;
+              if (seen.has(key)) return false;
+              seen.add(key);
+              return true;
+            });
+            if (fetched.length >= CSV_MAX) partial = ` Stopped at the first ${CSV_MAX} reports.`;
+            try {
+              contacts = Object.assign({}, contactsById, await fetchEveryContact());
+            } catch (err) {
+              console.warn('Could not read every private contact:', err);
+              partial += ' Some names and emails may be missing.';
+            }
+          } catch (err) {
+            console.warn('Full export failed, using the reports on this page:', err);
+            list = null;
+          }
+        }
+        const fullExport = !!list;
+        if (!list) list = reports.slice();            // offline or unreachable: only what this page has
+        if (list.length === 0) {
+          showToast('⚠️ No hazard report data available to export.');
+          return;
+        }
+
+        const contactOf = (r) => { const c = contacts[r.id] || {}; return { reporter: c.reporter || r.reporter || '', email: c.email || r.email || '' }; };
+        const headers = ['Report ID', 'Reporter', 'Email', 'Category', 'Building', 'Location', 'Date Observed', 'Severity', 'Status', 'Timestamp', 'Description', 'Tracking Code', 'Assigned To', 'Resolved At', 'Confirmations'];
+        const csvRows = [headers.join(',')];
+        list.forEach(r => {
+          const c = contactOf(r);
+          const id = String(r.id || '');
+          const resolvedMs = toMillis(r.resolvedAt);
+          csvRows.push([
+            /^[A-Za-z0-9_][A-Za-z0-9_-]{0,63}$/.test(id) ? id : csvText(id),
+            csvText(c.reporter),
+            csvText(c.email),
+            csvText(r.category),
+            csvText(r.building),
+            csvText(r.location),
+            csvText(r.date),
+            csvText(r.severity),
+            csvText(r.status),
+            csvText(r.timestamp),
+            csvText(r.description),
+            csvText(r.trackingCode),
+            csvText(r.assignedTo),
+            csvText(resolvedMs ? new Date(resolvedMs).toISOString() : ''),
+            String(confirmCountOf(r))
+          ].join(','));
+        });
+
+        // The leading \ufeff lets Excel read names such as "Peña" correctly.
+        const csvBlob = new Blob(['\ufeff' + csvRows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const downloadUrl = URL.createObjectURL(csvBlob);
+        const link = document.createElement('a');
+        link.setAttribute('href', downloadUrl);
+        link.setAttribute('download', `MAHS_SafeCampus_Hazard_Reports_${new Date().toISOString().slice(0, 10)}.csv`);
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showToast(fullExport
+          ? `📊 Exported all ${list.length} report${list.length === 1 ? '' : 's'} to Excel CSV.${partial}`
+          : `⚠️ Could not reach the database. Exported only the ${list.length} report${list.length === 1 ? '' : 's'} on this page.`);
+      } finally {
+        btnExportCSV.disabled = false;
+        btnExportCSV.innerHTML = originalLabel;
       }
-
-      const headers = ['Report ID', 'Reporter', 'Email', 'Category', 'Building', 'Location', 'Date Observed', 'Severity', 'Status', 'Timestamp', 'Description', 'Tracking Code', 'Assigned To', 'Resolved At', 'Confirmations'];
-      const csvRows = [headers.join(',')];
-
-      reports.forEach(r => {
-        const row = [
-          r.id || '',
-          `"${(contactFor(r).reporter || '').replace(/"/g, '""')}"`,
-          `"${(contactFor(r).email || '').replace(/"/g, '""')}"`,
-          `"${(r.category || '').replace(/"/g, '""')}"`,
-          `"${(r.building || '').replace(/"/g, '""')}"`,
-          `"${(r.location || '').replace(/"/g, '""')}"`,
-          `"${(r.date || '').replace(/"/g, '""')}"`,
-          `"${(r.severity || '').replace(/"/g, '""')}"`,
-          `"${(r.status || '').replace(/"/g, '""')}"`,
-          `"${(r.timestamp || '').replace(/"/g, '""')}"`,
-          `"${(r.description || '').replace(/"/g, '""')}"`,
-          `"${(r.trackingCode || '').replace(/"/g, '""')}"`,
-          `"${String(r.assignedTo || '').replace(/"/g, '""')}"`,
-          `"${toMillis(r.resolvedAt) ? new Date(toMillis(r.resolvedAt)).toISOString() : ''}"`,
-          String(confirmCountOf(r))
-        ];
-        csvRows.push(row.join(','));
-      });
-
-      const csvBlob = new Blob([csvRows.join('\n')], { type: 'text/csv;charset=utf-8;' });
-      const downloadUrl = URL.createObjectURL(csvBlob);
-      const link = document.createElement('a');
-      link.setAttribute('href', downloadUrl);
-      link.setAttribute('download', `MAHS_SafeCampus_Hazard_Reports_${new Date().toISOString().slice(0, 10)}.csv`);
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      showToast('📊 Hazard reports successfully exported to Excel CSV!');
     });
   }
 
@@ -1111,7 +1366,7 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
     if (!db) return;
     if (stopContactsListener) stopContactsListener();
     stopContactsListener = onSnapshot(
-      query(collection(db, 'reportContacts'), orderBy('createdAt', 'desc'), limit(200)),
+      query(collection(db, 'reportContacts'), orderBy('createdAt', 'desc'), limit(Math.max(200, feedLimit))),
       (snap) => {
         const map = {};
         snap.docs.forEach(d => { map[d.id] = d.data(); });
@@ -1131,7 +1386,7 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
   // about 1 MB, so the report would silently fail to send. Scale to 1280px and re-encode as JPEG.
   const PHOTO_MAX_EDGE = 1280;
   const PHOTO_MAX_CHARS = 450000; // size of the saved text; well under the ~1 MB document limit
-  function shrinkPhoto(source) { // source: a File from the picker, or a photo already saved as a data: URL
+  function shrinkPhoto(source, maxChars = PHOTO_MAX_CHARS) { // source: a File from the picker, or a photo already saved as a data: URL
     return new Promise((resolve, reject) => {
       const fromUrl = typeof source === 'string';
       const url = fromUrl ? source : URL.createObjectURL(source);
@@ -1151,12 +1406,12 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
             ctx.fillRect(0, 0, canvas.width, canvas.height);
             ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
             result = canvas.toDataURL('image/jpeg', quality);
-            if (result.length <= PHOTO_MAX_CHARS) break;
+            if (result.length <= maxChars) break;
             scale *= 0.8;
             quality = Math.max(0.5, quality - 0.08);
           }
           done();
-          if (result.length <= PHOTO_MAX_CHARS) resolve(result); else reject(new Error('too-big'));
+          if (result.length <= maxChars) resolve(result); else reject(new Error('too-big'));
         } catch (err) {
           done();
           reject(err);
@@ -1566,7 +1821,54 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
     return null;
   }
 
-  function showTrackingCode(code, sent) {
+  // "STAY SAFE WHILE YOU WAIT": basic steps for the kind of hazard that was just reported, shown after it is sent.
+  const SAFETY_TIPS = {
+    'Electrical': [
+      'Stay away from the exposed wire, sparking socket or wet area near it. Do not touch it.',
+      'Keep other students away and tell a teacher right now.',
+      'If someone gets a shock, do not touch them until the power is off. Get a teacher or call the DRRM Hotline.'
+    ],
+    'Structural': [
+      'Stay away from cracked, leaning or loose parts, and do not stand under them.',
+      'Keep others away and tell a teacher right now.',
+      'If you hear cracking or see pieces falling, leave the room and go to the open assembly area.'
+    ],
+    'Slip/Fall': [
+      'Keep away from the wet, broken or uneven spot. If it is safe, put a bag or chair near it so others can see it.',
+      'Tell a teacher or the janitor so it can be cleaned or fixed.',
+      'If someone fell and has neck, back or head pain, do not move them. Call a teacher and the clinic (Local 102).'
+    ],
+    'Fire Safety': [
+      'If you see fire or smoke, leave right away by the nearest exit and go to the assembly area. Do not go back for your things.',
+      'Warn the people near you and tell a teacher. Stay low if there is smoke.',
+      'Call QC Emergency 122 or the DRRM Hotline once you are safe. Do not try to put out a big fire yourself.'
+    ],
+    'Sanitation': [
+      'Avoid touching spills, waste, standing water or leaking pipes. Wash your hands with soap afterwards.',
+      'Keep others away and tell a teacher or the janitor.',
+      'If anyone feels sick after contact, tell a teacher and go to the clinic (Local 102).'
+    ],
+    'Security': [
+      'Do not confront anyone. Move to a place where teachers or staff are.',
+      'Tell a teacher or the guard right now.',
+      'If you or someone else is in danger, call QC Emergency 122 now.'
+    ]
+  };
+
+  function renderSafetyTips(category, severity) {
+    const box = document.getElementById('safetyBox');
+    const list = document.getElementById('safetyList');
+    const urgent = document.getElementById('safetyUrgent');
+    if (!box || !list) return;
+    list.textContent = '';
+    const tips = Object.prototype.hasOwnProperty.call(SAFETY_TIPS, category) ? SAFETY_TIPS[category] : null;
+    if (!tips) { box.hidden = true; return; }
+    tips.forEach(t => { const li = document.createElement('li'); li.textContent = t; list.appendChild(li); });
+    if (urgent) urgent.hidden = severity !== 'High';
+    box.hidden = false;
+  }
+
+  function showTrackingCode(code, sent, category, severity) {
     const panel = document.getElementById('newCodePanel');
     const title = document.getElementById('newCodeTitle');
     const value = document.getElementById('newCodeValue');
@@ -1575,6 +1877,7 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
       ? 'Report submitted. Your tracking code:'
       : 'Saved on this device. It sends when you are back online. Your tracking code:';
     value.textContent = code;
+    renderSafetyTips(category, severity);
     panel.hidden = false;
     panel.scrollIntoView({ block: 'nearest' });
   }
@@ -1606,9 +1909,11 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
     const timeline = steps.length
       ? '<ul class="track-timeline">' + steps.map(h => `<li>${escapeHtml(formatWhen(h.at))} — ${escapeHtml(h.to || '')}</li>`).join('') + '</ul>'
       : filed;
+    const afterImg = status === 'Resolved' ? safeImageSrc(r.resolvedPhoto) : null;
+    const proof = afterImg ? proofPairHtml(safeImageSrc(r.photo), afterImg) : '';
     return `<p class="track-line">${summary}</p>
       <p class="track-line">${badge}</p>
-      <p class="track-hint">${escapeHtml(TRACK_NOTES[status] || '')}</p>${assigned}${note}${timeline}`;
+      <p class="track-hint">${escapeHtml(TRACK_NOTES[status] || '')}</p>${assigned}${note}${proof}${timeline}`;
   }
 
   async function checkTrackingCode() {
@@ -1654,6 +1959,31 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
     show(renderTrackResult(found));
   }
 
+  // SPAM PROTECTION on the form. This slows careless or automated misuse; it is not a lock. Staff are exempt.
+  // A hidden trap field catches simple bots, there is a short wait between reports, and a cap per hour on this device.
+  const SPAM_MIN_GAP_MS = 15000;
+  const SPAM_MAX_PER_HOUR = 10;
+  const SENT_KEY = 'sc-sent';
+  function readSent() { // times (ms) of reports this device sent in the last hour
+    try {
+      const list = JSON.parse(localStorage.getItem(SENT_KEY) || '[]');
+      const now = Date.now();
+      return Array.isArray(list) ? list.filter(t => typeof t === 'number' && t > now - 3600000 && t <= now + 60000) : [];
+    } catch (e) { return []; }
+  }
+  function recordSent() {
+    try { const list = readSent(); list.push(Date.now()); localStorage.setItem(SENT_KEY, JSON.stringify(list.slice(-50))); } catch (e) { /* storage blocked: no limit applies */ }
+  }
+  function spamBlockMessage() { // '' when this report may go, otherwise what to tell the student
+    if (isAdmin) return '';
+    const sent = readSent();
+    if (sent.length >= SPAM_MAX_PER_HOUR) return 'This phone has sent many reports in the last hour. Please try again later, or tell a teacher.';
+    const last = sent.length ? Math.max(...sent) : 0;
+    const waitMs = last ? SPAM_MIN_GAP_MS - (Date.now() - last) : 0;
+    if (waitMs > 0) { const s = Math.ceil(waitMs / 1000); return `Please wait ${s} second${s === 1 ? '' : 's'} before sending another report.`; }
+    return '';
+  }
+
   // FORM SUBMIT HANDLER
   const hazardForm = document.getElementById('hazardForm');
   if (hazardForm) {
@@ -1678,6 +2008,14 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
         }
         return;
       }
+
+      const trap = document.getElementById('hpWebsite');
+      if (trap && trap.value.trim() !== '') { // only a bot fills a field no person can see
+        showToast('We could not send this report. Please reload the page and try again, or tell a teacher.');
+        return;
+      }
+      const blocked = spamBlockMessage();
+      if (blocked) { showToast(blocked); return; } // the form stays filled in
 
       const now = new Date();
       const currentTimestamp = Date.now(); // FIX 6: FIXED ANCHOR TIMESTAMP
@@ -1717,11 +2055,18 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
       }
 
       if (!firestoreSaved) {
-        markDevice(newReport.id, 'reported'); // after it syncs, the saved copy remembers this id as clientId
         reports.unshift(newReport);
-        saveState();
+        if (!saveState()) {
+          reports = reports.filter(r => r.id !== newReport.id);
+          renderFeed();
+          showToast('Not enough space on this phone to keep the report. Remove the photo or connect to the internet, then try again.');
+          return; // the form is left filled in so nothing has to be typed again
+        }
+        markDevice(newReport.id, 'reported'); // after it syncs, the saved copy remembers this id as clientId
         renderFeed();
       }
+
+      recordSent();
 
       if (newReport.email || newReport.severity === "High") {
         sendEmailConfirmation(newReport);
@@ -1749,9 +2094,49 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
       if (photoPreviewImg) photoPreviewImg.src = '';
 
       renderSimilarReports();
-      showTrackingCode(newReport.trackingCode, firestoreSaved);
+      showTrackingCode(newReport.trackingCode, firestoreSaved, newReport.category, newReport.severity);
       showToast(firestoreSaved ? '🚀 Report submitted!' : '💾 Report saved locally!');
     });
+  }
+
+  // STATUS EMAIL: tell the reporter when their report first reaches In Progress or Resolved.
+  // It needs a second EmailJS template (SafeCampus_StatusEmail_Template.html). Paste that template's ID between the
+  // quotes below. While it is empty no status emails are sent and everything else works as before.
+  const STATUS_EMAIL_TEMPLATE_ID = '';
+  const STATUS_EMAIL_TEXT = {
+    'In Progress': { title: 'Your hazard report is being worked on', message: 'Staff have started working on the hazard you reported.' },
+    'Resolved': { title: 'Your hazard report has been resolved', message: 'Staff have marked the hazard you reported as resolved. Thank you for helping keep the campus safe.' }
+  };
+
+  // Returns 'sent', 'failed', or 'skipped' (feature off, no email address, or a status that gets no email).
+  async function sendStatusEmail(report, newStatus) {
+    const text = STATUS_EMAIL_TEXT[newStatus];
+    if (!STATUS_EMAIL_TEMPLATE_ID || !text || typeof emailjs === 'undefined') return 'skipped';
+    const contact = contactFor(report);
+    const to = String(contact.email || '').trim();
+    if (!to) return 'skipped';
+    const note = String(report.adminNote || '').trim();
+    const params = {
+      to_email: to,
+      name: String(contact.reporter || '').trim() || 'Student / Staff',
+      status: newStatus,
+      status_title: text.title,
+      status_message: text.message,
+      hazard_title: `${report.category} Hazard (${report.building})`,
+      location: `${report.location}, ${report.building}`,
+      note_line: note ? `Staff note: ${note}` : '',
+      tracking_line: report.trackingCode
+        ? `Your tracking code: ${report.trackingCode}. Enter it under "Track your report" on the SafeCampus site to see the details.`
+        : '',
+      site_link: window.location.origin + window.location.pathname
+    };
+    try {
+      await emailjs.send("service_rx8gg0i", STATUS_EMAIL_TEMPLATE_ID, params);
+      return 'sent';
+    } catch (err) {
+      console.error('Status email failed:', err);
+      return 'failed';
+    }
   }
 
   // UPDATE REPORT STATUS
@@ -1762,18 +2147,27 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
     }
     const entry = makeHistoryEntry('status', newStatus);
     const resolvedNow = newStatus === 'Resolved';
+    const before = reports.find(r => r.id === reportId);
+    const dropProof = !resolvedNow && !!(before && before.resolvedPhoto); // a fix that was undone must not keep its "after" photo
+    // The reporter is told the first time a report reaches a status, so flipping the dropdown back and forth does not send repeats.
+    const firstTimeAtStatus = !!before && before.status !== newStatus &&
+      !(Array.isArray(before.history) && before.history.some(h => h && h.type === 'status' && h.to === newStatus));
+    let savedOnline = false;
     if (db && navigator.onLine && !reportId.startsWith('loc_')) {
       const reportRef = doc(db, "hazardReports", reportId);
       try {
         await updateDoc(reportRef, {
           status: newStatus,
           resolvedAt: resolvedNow ? serverTimestamp() : null,
-          history: arrayUnion(entry)
+          history: arrayUnion(entry),
+          ...(dropProof ? { resolvedPhoto: deleteField() } : {})
         });
+        savedOnline = true;
       } catch (error) {
         console.warn('Firestore status update with history failed, retrying status only:', error);
         try {
           await updateDoc(reportRef, { status: newStatus });
+          savedOnline = true;
         } catch (error2) {
           console.warn('Firestore status update failed, updating locally:', error2);
         }
@@ -1784,12 +2178,146 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
     if (report) {
       report.status = newStatus;
       report.resolvedAt = resolvedNow ? Date.now() : null;
+      if (!resolvedNow) delete report.resolvedPhoto;
       report.history = [...(Array.isArray(report.history) ? report.history : []), entry];
       saveState();
       renderFeed();
     }
 
     showToast(`Status updated to ${newStatus}`);
+
+    if (savedOnline && report && firstTimeAtStatus) {
+      const mail = await sendStatusEmail(report, newStatus);
+      if (mail === 'sent') showToast(`Status updated to ${newStatus}. The reporter was emailed.`);
+      else if (mail === 'failed') showToast(`Status updated to ${newStatus}. The email to the reporter could not be sent.`);
+    }
+  };
+
+  // BEFORE / AFTER: when a report is Resolved, the admin can attach a photo of the fixed place.
+  // It is stored on the report next to the original photo and shown beside it, on the card and in "Track your report".
+  const AFTER_PHOTO_MAX_CHARS = 350000;  // saved text size of the "after" photo
+  const AFTER_PHOTO_MIN_CHARS = 100000;  // below this much spare room in the document, a usable photo cannot fit
+
+  function proofPairHtml(before, after) {
+    return `<div class="ba-pair">
+      <figure>${before ? `<img src="${before}" class="report-photo-thumb" alt="The hazard before the fix" />` : '<div class="ba-missing">No photo was sent with the report</div>'}<figcaption>Before</figcaption></figure>
+      <figure class="ba-after"><img src="${after}" class="report-photo-thumb" alt="The same place after the fix" /><figcaption>After the fix</figcaption></figure>
+    </div>`;
+  }
+
+  function proofRowHtml(id, hasAfter) {
+    return `<div class="proof-row"><label>Proof of fix</label>
+      <button type="button" class="btn btn-outline btn-proof" onclick="pickAfterPhoto('${id}')">${hasAfter ? '📷 Replace "after" photo' : '📷 Add "after" photo'}</button>
+      ${hasAfter ? `<button type="button" class="btn btn-outline btn-proof" onclick="removeAfterPhoto('${id}')">Remove</button>` : ''}
+    </div>`;
+  }
+
+  // A report is one Firestore document (about 1 MB at most) that already holds the first photo and the text,
+  // so the "after" photo is only given the room that is left.
+  function afterPhotoRoom(report) {
+    const { resolvedPhoto, ...rest } = report;
+    return Math.min(AFTER_PHOTO_MAX_CHARS, 950000 - JSON.stringify(rest).length);
+  }
+
+  let afterPhotoTarget = null;
+  window.pickAfterPhoto = function(reportId) {
+    if (!isAdmin) {
+      alert("Unauthorized action.");
+      return;
+    }
+    const input = document.getElementById('afterPhotoInput');
+    if (!input) return;
+    afterPhotoTarget = reportId;
+    input.value = '';
+    input.click();
+  };
+
+  const afterPhotoInput = document.getElementById('afterPhotoInput');
+  if (afterPhotoInput) {
+    afterPhotoInput.addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      const id = afterPhotoTarget;
+      e.target.value = '';
+      afterPhotoTarget = null;
+      if (file && id) await setAfterPhoto(id, file);
+    });
+  }
+
+  async function setAfterPhoto(reportId, file) {
+    if (!isAdmin) {
+      alert("Unauthorized action.");
+      return;
+    }
+    const report = reports.find(r => r.id === reportId);
+    if (!report) return;
+    if (report.status !== 'Resolved') {
+      showToast('Mark the report Resolved first.');
+      return;
+    }
+    if (String(reportId).startsWith('loc_') || !db || !navigator.onLine) {
+      showToast('You are offline. The photo was not saved.');
+      return;
+    }
+    const room = afterPhotoRoom(report);
+    if (room < AFTER_PHOTO_MIN_CHARS) {
+      showToast('This report already holds a large photo, so there is no room for a second one.');
+      return;
+    }
+    let photo;
+    showToast('Preparing the photo…');
+    try {
+      photo = await shrinkPhoto(file, room);
+    } catch (err) {
+      console.warn('After photo could not be prepared:', err);
+      showToast('⚠️ That photo could not be used. Try a different one.');
+      return;
+    }
+    const entry = makeHistoryEntry('proof', report.resolvedPhoto ? 'replaced' : 'added');
+    try {
+      await updateDoc(doc(db, 'hazardReports', reportId), { resolvedPhoto: photo, history: arrayUnion(entry) });
+    } catch (error) {
+      console.warn('After photo update failed:', error);
+      showToast('Could not save the photo. Try again.');
+      return;
+    }
+    const now = reports.find(r => r.id === reportId); // the list may have been refreshed while the photo was prepared
+    if (now) {
+      now.resolvedPhoto = photo;
+      now.history = [...(Array.isArray(now.history) ? now.history : []), entry];
+      saveState();
+      renderFeed();
+    }
+    showToast(entry.to === 'replaced' ? 'Proof photo replaced' : 'Proof photo added');
+  }
+
+  window.removeAfterPhoto = async function(reportId) {
+    if (!isAdmin) {
+      alert("Unauthorized action.");
+      return;
+    }
+    const report = reports.find(r => r.id === reportId);
+    if (!report || !report.resolvedPhoto) return;
+    if (!confirm('Remove the "after" photo from this report?')) return;
+    if (String(reportId).startsWith('loc_') || !db || !navigator.onLine) {
+      showToast('You are offline. The photo was not removed.');
+      return;
+    }
+    const entry = makeHistoryEntry('proof', 'removed');
+    try {
+      await updateDoc(doc(db, 'hazardReports', reportId), { resolvedPhoto: deleteField(), history: arrayUnion(entry) });
+    } catch (error) {
+      console.warn('After photo removal failed:', error);
+      showToast('Could not remove the photo. Try again.');
+      return;
+    }
+    const now = reports.find(r => r.id === reportId);
+    if (now) {
+      delete now.resolvedPhoto;
+      now.history = [...(Array.isArray(now.history) ? now.history : []), entry];
+      saveState();
+      renderFeed();
+    }
+    showToast('Proof photo removed');
   };
 
   // HISTORY, ASSIGNMENT, NOTES, INSIGHTS
@@ -1827,7 +2355,9 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
     const items = Array.isArray(r.history) ? r.history : [];
     if (!items.length) return '<p class="track-hint">No history recorded for this report.</p>';
     return '<ul class="history-list">' + items.map(h => {
-      const label = h && h.type === 'assigned' ? 'Assigned to ' + (h.to || '') : 'Status: ' + ((h && h.to) || '');
+      const label = h && h.type === 'assigned' ? 'Assigned to ' + (h.to || '')
+        : h && h.type === 'proof' ? 'After photo ' + (h.to === 'removed' ? 'removed' : h.to === 'replaced' ? 'replaced' : 'added')
+        : 'Status: ' + ((h && h.to) || '');
       return `<li>${escapeHtml(formatWhen(h && h.at))} — ${escapeHtml(label)}</li>`;
     }).join('') + '</ul>';
   }
@@ -1942,7 +2472,7 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
   function renderInsights() {
     const card = document.getElementById('insightsCard');
     if (!card) return;
-    if (!isAdmin) { card.hidden = true; return; }
+    if (!isAdmin) { card.hidden = true; closeMonthly(); return; }
     card.hidden = false;
 
     const ins = computeInsights(reports, Date.now(), OVERDUE_DAYS);
@@ -1983,6 +2513,261 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
         : '<p class="insight-empty">No open report has been confirmed by others yet.</p>';
     }
   }
+
+  // MONTHLY SUMMARY (staff): the numbers are worked out from the database for the chosen month,
+  // not from the 50 newest reports the live feed keeps, so nothing is left out.
+  const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const SEV_RANK = { High: 0, Medium: 1, Low: 2 };
+  const MONTHLY_QUERY_LIMIT = 300;
+
+  (function fillMonthPickers() {
+    const mSel = document.getElementById('mrMonth');
+    const ySel = document.getElementById('mrYear');
+    if (!mSel || !ySel) return;
+    const now = new Date();
+    for (let y = now.getFullYear(); y >= now.getFullYear() - 3; y--) ySel.add(new Option(String(y), String(y)));
+    mSel.value = String(now.getMonth());
+    ySel.value = String(now.getFullYear());
+  })();
+
+  // Only the facts the summary needs; photos and everything private are left behind.
+  function slimForSummary(id, d) {
+    return {
+      id, trackingCode: String(d.trackingCode || ''), category: String(d.category || ''), building: String(d.building || ''),
+      location: String(d.location || ''), description: String(d.description || '').slice(0, 300), severity: String(d.severity || ''),
+      status: String(d.status || 'Open'), createdAt: d.createdAt, resolvedAt: d.resolvedAt, assignedTo: String(d.assignedTo || ''),
+      confirmCount: d.confirmCount, clientId: d.clientId, hasProof: !!safeImageSrc(d.resolvedPhoto)
+    };
+  }
+
+  // Three small queries, each on a single field, so Firestore needs no extra index:
+  // reports filed in the month, reports resolved in the month, and every report still unresolved today.
+  async function loadMonthlyData(startDate, endDate) {
+    if (db && navigator.onLine) {
+      try {
+        const unique = (snap) => {
+          const seen = new Set(); const list = [];
+          snap.docs.forEach(d => {
+            if (!SAFE_ID.test(String(d.id))) return;
+            const data = d.data();
+            if (data.clientId) { if (seen.has(data.clientId)) return; seen.add(data.clientId); }
+            list.push(slimForSummary(d.id, data));
+          });
+          return list;
+        };
+        const col = collection(db, 'hazardReports');
+        const [a, b, c] = await Promise.all([
+          getDocs(query(col, where('createdAt', '>=', startDate), where('createdAt', '<', endDate), orderBy('createdAt', 'asc'), limit(MONTHLY_QUERY_LIMIT))),
+          getDocs(query(col, where('resolvedAt', '>=', startDate), where('resolvedAt', '<', endDate), orderBy('resolvedAt', 'asc'), limit(MONTHLY_QUERY_LIMIT))),
+          getDocs(query(col, where('status', 'in', ['Open', 'In Progress']), limit(MONTHLY_QUERY_LIMIT)))
+        ]);
+        const cut = [a, b, c].some(s => s.docs.length >= MONTHLY_QUERY_LIMIT);
+        return {
+          received: unique(a), resolvedIn: unique(b), unresolved: unique(c),
+          warning: cut ? `More than ${MONTHLY_QUERY_LIMIT} reports matched one of the lists, so this summary may be missing some.` : ''
+        };
+      } catch (err) {
+        console.warn('Monthly summary: could not read the database, using the reports on this device:', err);
+      }
+    }
+    const mine = reports.filter(r => r && r.id).map(r => slimForSummary(r.id, r));
+    return {
+      received: mine, resolvedIn: mine, unresolved: mine,
+      warning: `The database could not be reached, so this summary uses only the ${mine.length} report${mine.length === 1 ? '' : 's'} stored on this device. Some reports may be missing. Connect to the internet and create it again for the full picture.`
+    };
+  }
+
+  function computeMonthly(input) {
+    const { received, resolvedIn, unresolved, start, end, nowMs } = input;
+    const DAY = 86400000;
+    const statusOf = (r) => r.status || 'Open';
+    const inMonth = (ms) => ms != null && ms >= start && ms < end;
+    const countBy = (list, fn) => list.reduce((n, r) => n + (fn(r) ? 1 : 0), 0);
+    const byCountThenName = (a, b) => b.count - a.count || String(a.name).localeCompare(String(b.name));
+    const tally = (list, keyOf, nameOf) => {
+      const map = {};
+      list.forEach(r => { const k = keyOf(r); if (!map[k]) map[k] = { name: nameOf(r), count: 0 }; map[k].count++; });
+      return Object.values(map).sort(byCountThenName);
+    };
+    const placeOf = (r) => {
+      const loc = String(r.location || '').trim(), b = String(r.building || '').trim();
+      return loc && b ? `${loc} (${b})` : (loc || b || 'Place not given');
+    };
+
+    const rec = received.filter(r => inMonth(toMillis(r.createdAt)));
+    const severity = { High: 0, Medium: 0, Low: 0 };
+    rec.forEach(r => { if (severity[r.severity] !== undefined) severity[r.severity]++; });
+    const nowStatus = { 'Open': 0, 'In Progress': 0, 'Resolved': 0 };
+    rec.forEach(r => { const s = statusOf(r); if (nowStatus[s] !== undefined) nowStatus[s]++; });
+    const categories = tally(rec, r => String(r.category || 'Other').toLowerCase(), r => r.category || 'Other');
+    const buildings = tally(rec, r => String(r.building || '').trim().toLowerCase() || 'not specified', r => String(r.building || '').trim() || 'Not specified').slice(0, 8);
+    const repeats = tally(rec.filter(r => String(r.location || '').trim()),
+      r => String(r.building || '').trim().toLowerCase() + '|' + String(r.location).trim().toLowerCase(), placeOf).filter(p => p.count >= 2).slice(0, 5);
+    const confirmations = rec.reduce((n, r) => n + confirmCountOf(r), 0);
+    const confirmedReports = countBy(rec, r => confirmCountOf(r) > 0);
+    const topConfirmed = rec.filter(r => confirmCountOf(r) > 0)
+      .sort((a, b) => confirmCountOf(b) - confirmCountOf(a) || placeOf(a).localeCompare(placeOf(b))).slice(0, 3)
+      .map(r => ({ name: `${r.category || 'Report'} at ${placeOf(r)}`, count: confirmCountOf(r) }));
+
+    const fixed = resolvedIn.filter(r => statusOf(r) === 'Resolved' && inMonth(toMillis(r.resolvedAt)))
+      .map(r => {
+        const c = toMillis(r.createdAt), x = toMillis(r.resolvedAt);
+        return { code: r.trackingCode || '', place: placeOf(r), category: r.category || '', ms: (c != null && x >= c) ? x - c : null, resolvedAt: x, proof: !!r.hasProof };
+      })
+      .sort((a, b) => a.resolvedAt - b.resolvedAt);
+    const timed = fixed.filter(f => f.ms != null);
+    const avgFixMs = timed.length ? timed.reduce((n, f) => n + f.ms, 0) / timed.length : null;
+    const slowestFixMs = timed.length ? Math.max(...timed.map(f => f.ms)) : null;
+    const undatedResolved = countBy(rec, r => statusOf(r) === 'Resolved' && !toMillis(r.resolvedAt));
+
+    const open = unresolved.filter(r => statusOf(r) !== 'Resolved').map(r => {
+      const c = toMillis(r.createdAt);
+      return {
+        code: r.trackingCode || '', place: placeOf(r), category: r.category || '', severity: r.severity || '', status: statusOf(r),
+        ageMs: c != null ? Math.max(0, nowMs - c) : null, assignedTo: String(r.assignedTo || '').trim(), description: String(r.description || '').trim()
+      };
+    }).sort((a, b) => (SEV_RANK[a.severity] ?? 3) - (SEV_RANK[b.severity] ?? 3) || (b.ageMs || 0) - (a.ageMs || 0));
+
+    return {
+      received: rec.length, nowStatus, severity, categories, buildings, repeats, confirmations, confirmedReports, topConfirmed,
+      fixed, timedCount: timed.length, avgFixMs, slowestFixMs, undatedResolved,
+      attention: open, unresolvedTotal: open.length,
+      highUnresolved: countBy(open, o => o.severity === 'High'),
+      overdue: countBy(open, o => o.ageMs != null && o.ageMs > OVERDUE_DAYS * DAY),
+      unassigned: countBy(open, o => !o.assignedTo)
+    };
+  }
+
+  function monthlyReportHtml(m, ctx) {
+    const e = escapeHtml;
+    const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+    const pct = (n, total) => total ? Math.round((n / total) * 100) : 0;
+    const clip = (t, n) => t.length > n ? t.slice(0, n - 1).trimEnd() + '…' : t;
+    const sevCls = (s) => s === 'High' ? 'sev-h' : s === 'Medium' ? 'sev-m' : s === 'Low' ? 'sev-l' : '';
+    const ageText = (ms) => { if (ms == null) return '—'; const d = Math.floor(ms / 86400000); return d < 1 ? 'today' : plural(d, 'day', 'days'); };
+    const fmtDateTime = (d) => d.toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+    const FIXED_MAX = 15, ATTN_MAX = 12;
+    const tile = (num, label, sub) => `<div class="mr-tile"><div class="mr-num">${e(String(num))}</div><div class="mr-lbl">${e(label)}</div>${sub ? `<div class="mr-sub">${e(sub)}</div>` : ''}</div>`;
+    const bars = (rows, withPct) => {
+      const max = Math.max(...rows.map(x => x.count), 1);
+      return '<div class="mr-bars">' + rows.map(r =>
+        `<div class="mr-bar"><span class="mr-bar-l" title="${e(r.name)}">${e(r.name)}</span><span class="mr-bar-t"><span class="mr-bar-f ${r.cls || ''}" style="width:${Math.round((r.count / max) * 100)}%"></span></span><span class="mr-bar-v">${r.count}${withPct ? ' (' + pct(r.count, m.received) + '%)' : ''}</span></div>`).join('') + '</div>';
+    };
+    const logo = ctx.logoSrc ? `<img class="mr-logo" src="${ctx.logoSrc}" alt="" />` : '';
+    const month = e(ctx.monthLabel);
+
+    const received = m.received === 0
+      ? `<p class="mr-empty">No reports were received in ${month}.</p>`
+      : `<p class="mr-p">Of the ${plural(m.received, 'report', 'reports')} received, <b>${m.nowStatus.Resolved}</b> ${m.nowStatus.Resolved === 1 ? 'is' : 'are'} now Resolved (${pct(m.nowStatus.Resolved, m.received)}%), <b>${m.nowStatus['In Progress']}</b> In Progress and <b>${m.nowStatus.Open}</b> still Open.</p>
+        <div class="mr-cols">
+          <div><div class="mr-h3">By severity</div>${bars([
+            { name: 'High', count: m.severity.High, cls: 'sev-h' }, { name: 'Medium', count: m.severity.Medium, cls: 'sev-m' }, { name: 'Low', count: m.severity.Low, cls: 'sev-l' }], true)}</div>
+          <div><div class="mr-h3">By category</div>${bars(m.categories, true)}</div>
+        </div>
+        <div class="mr-h3">Most reported buildings and areas</div>${bars(m.buildings, false)}
+        ${m.repeats.length ? `<div class="mr-h3">Places reported more than once</div><p class="mr-p">${m.repeats.map(p => `${e(p.name)} — ${p.count} reports`).join('; ')}.</p>` : ''}
+        ${m.confirmedReports ? `<div class="mr-h3">Confirmed by other students ("I also see this")</div><p class="mr-p">${plural(m.confirmedReports, 'report was', 'reports were')} confirmed by others, ${plural(m.confirmations, 'confirmation', 'confirmations')} in total. Most confirmed: ${m.topConfirmed.map(c => `${e(c.name)} (${c.count})`).join('; ')}.</p>` : ''}`;
+
+    const fixedSection = m.fixed.length === 0
+      ? `<p class="mr-empty">No report was marked Resolved in ${month}.</p>`
+      : `<p class="mr-p"><b>${plural(m.fixed.length, 'report', 'reports')}</b> ${m.fixed.length === 1 ? 'was' : 'were'} marked Resolved in ${month}${m.avgFixMs != null ? `. Average time to fix: <b>${e(formatDuration(m.avgFixMs))}</b>; slowest: ${e(formatDuration(m.slowestFixMs))}.` : '.'}</p>
+        <table class="mr-table"><thead><tr><th>Code</th><th>Place</th><th>Category</th><th>Time to fix</th><th>Proof photo</th></tr></thead><tbody>${
+          m.fixed.slice(0, FIXED_MAX).map(f => `<tr><td data-l="Code">${e(f.code || '—')}</td><td data-l="Place">${e(f.place)}</td><td data-l="Category">${e(f.category)}</td><td data-l="Time to fix">${e(formatDuration(f.ms))}</td><td data-l="Proof photo">${f.proof ? 'Yes' : '—'}</td></tr>`).join('')
+        }</tbody></table>${m.fixed.length > FIXED_MAX ? `<p class="mr-note">…and ${m.fixed.length - FIXED_MAX} more.</p>` : ''}`;
+
+    const attention = m.attention.length === 0
+      ? '<p class="mr-empty">Nothing is waiting: every report is resolved.</p>'
+      : `<table class="mr-table"><thead><tr><th>Severity</th><th>Code</th><th>Place</th><th>Category</th><th>Status</th><th>Waiting</th><th>Assigned to</th></tr></thead><tbody>${
+          m.attention.slice(0, ATTN_MAX).map(a => `<tr><td data-l="Severity"><span class="mr-sev ${sevCls(a.severity)}">${e(a.severity || '—')}</span></td><td data-l="Code">${e(a.code || '—')}</td><td data-l="Place">${e(a.place)}${a.description ? `<div class="mr-desc">${e(clip(a.description, 90))}</div>` : ''}</td><td data-l="Category">${e(a.category)}</td><td data-l="Status">${e(a.status)}</td><td data-l="Waiting">${e(ageText(a.ageMs))}</td><td data-l="Assigned to">${a.assignedTo ? e(a.assignedTo) : '<span class="mr-warn">Not assigned</span>'}</td></tr>`).join('')
+        }</tbody></table>${m.attention.length > ATTN_MAX ? `<p class="mr-note">…and ${m.attention.length - ATTN_MAX} more, lower on the list (listed by severity, then by how long they have waited).</p>` : ''}`;
+
+    return `
+      <div class="mr-head">${logo}<div>
+        <div class="mr-school">Melchora Aquino High School · SafeCampus</div>
+        <div class="mr-title">Monthly Hazard Summary — ${month}</div>
+        <div class="mr-meta">${ctx.inProgress ? 'Month still in progress. ' : ''}Prepared ${e(fmtDateTime(ctx.asOf))}. Statuses are as of that time.</div>
+      </div></div>
+      ${ctx.warning ? `<p class="mr-note mr-note-warn">${e(ctx.warning)}</p>` : ''}
+      <div class="mr-tiles">
+        ${tile(m.received, 'Reports received', `filed in ${ctx.monthLabel}`)}
+        ${tile(m.fixed.length, 'Fixed this month', 'marked Resolved in the month')}
+        ${tile(formatDuration(m.avgFixMs), 'Average time to fix', m.timedCount ? plural(m.timedCount, 'fixed report', 'fixed reports') : 'no timed fixes')}
+        ${tile(m.unresolvedTotal, 'Unresolved now', 'all months')}
+        ${tile(m.highUnresolved, 'High severity unresolved', 'all months')}
+        ${tile(m.overdue, `Waiting over ${OVERDUE_DAYS} days`, `${m.unassigned} not assigned`)}
+      </div>
+      <p class="mr-note">“Fixed” counts reports marked Resolved in the month, even if they were filed earlier. The last three boxes count every unresolved report today, whichever month it was filed in.</p>
+
+      <div class="mr-h2">1. Reports received in ${month}</div>
+      ${received}
+
+      <div class="mr-h2">2. Fixed in ${month}</div>
+      ${fixedSection}
+      ${m.undatedResolved ? `<p class="mr-note">${plural(m.undatedResolved, 'report', 'reports')} received this month ${m.undatedResolved === 1 ? 'is' : 'are'} marked Resolved without a recorded resolution date (resolved before dates were kept), so ${m.undatedResolved === 1 ? 'it is' : 'they are'} not counted as fixed this month.</p>` : ''}
+
+      <div class="mr-h2">3. Needs attention now</div>
+      <p class="mr-note">All unresolved reports as of ${e(fmtDateTime(ctx.asOf))}, most severe and longest waiting first.</p>
+      ${attention}
+
+      <div class="mr-sign">
+        <div><div class="mr-line"></div>Prepared by<br><small>Name and position</small></div>
+        <div><div class="mr-line"></div>Noted by<br><small>SDRRM Coordinator</small></div>
+        <div><div class="mr-line"></div>Approved by<br><small>School Head</small></div>
+      </div>
+      <div class="mr-foot">Generated by SafeCampus, Melchora Aquino High School. This summary contains no reporter names or email addresses.</div>`;
+  }
+
+  function closeMonthly() {
+    monthlyRun++;
+    const overlay = document.getElementById('monthlyOverlay');
+    if (overlay) overlay.hidden = true;
+    document.body.classList.remove('mr-open');
+    if (monthlyOldTitle !== null) { document.title = monthlyOldTitle; monthlyOldTitle = null; }
+  }
+
+  async function openMonthly() {
+    if (!isAdmin) { showToast('🔒 Sign in as admin to create the monthly summary.'); return; }
+    const y = Number(document.getElementById('mrYear').value), mo = Number(document.getElementById('mrMonth').value);
+    const now = new Date();
+    if (y * 12 + mo > now.getFullYear() * 12 + now.getMonth()) { showToast('That month has not happened yet.'); return; }
+    const overlay = document.getElementById('monthlyOverlay');
+    const sheet = document.getElementById('mrSheet');
+    const statusEl = document.getElementById('mrStatus');
+    const printBtn = document.getElementById('mrPrint');
+    const run = ++monthlyRun;
+    sheet.innerHTML = '';
+    statusEl.textContent = 'Preparing the summary…';
+    printBtn.disabled = true;
+    overlay.hidden = false;
+    document.body.classList.add('mr-open');
+    if (monthlyOldTitle === null) monthlyOldTitle = document.title;
+    document.title = `SafeCampus_Monthly_Summary_${y}-${String(mo + 1).padStart(2, '0')}`; // becomes the suggested file name
+
+    const start = new Date(y, mo, 1), end = new Date(y, mo + 1, 1);
+    const data = await loadMonthlyData(start, end);
+    if (run !== monthlyRun) return; // closed, or another month was requested, while this was loading
+    const summary = computeMonthly({ ...data, start: start.getTime(), end: end.getTime(), nowMs: Date.now() });
+    const logo = document.querySelector('.brand-logo img');
+    sheet.innerHTML = monthlyReportHtml(summary, {
+      monthLabel: `${MONTH_NAMES[mo]} ${y}`,
+      inProgress: y === now.getFullYear() && mo === now.getMonth(),
+      asOf: new Date(), warning: data.warning,
+      logoSrc: logo ? safeImageSrc(logo.getAttribute('src')) : null
+    });
+    statusEl.textContent = 'Preview. Check it, then choose "Save as PDF" in the print window.';
+    printBtn.disabled = false;
+  }
+
+  const btnMonthly = document.getElementById('btnMonthly');
+  if (btnMonthly) btnMonthly.addEventListener('click', openMonthly);
+  const mrPrintBtn = document.getElementById('mrPrint');
+  if (mrPrintBtn) mrPrintBtn.addEventListener('click', () => window.print());
+  const mrCloseBtn = document.getElementById('mrClose');
+  if (mrCloseBtn) mrCloseBtn.addEventListener('click', closeMonthly);
+  document.addEventListener('keydown', (ev) => {
+    const overlay = document.getElementById('monthlyOverlay');
+    if (ev.key === 'Escape' && overlay && !overlay.hidden) closeMonthly();
+  });
 
   // DELETE REPORT
   window.deleteReport = async function(reportId) {
@@ -2036,6 +2821,7 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
     renderInsights();
     const exportBtn = document.getElementById('btnExportCSV');
     if (exportBtn) exportBtn.style.display = isAdmin ? '' : 'none';
+    updateMoreButton();
 
     const container = document.getElementById('reportsList');
     if (!container) return;
@@ -2086,9 +2872,9 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
       const sevKey = safeSeverity === 'Medium' ? 'med' : safeSeverity.toLowerCase();
 
       // FIX 3: XSS SANITIZATION ON PHOTO FIELD
-      const safePhoto = (r.photo && typeof r.photo === 'string' && (r.photo.startsWith('data:image/') || r.photo.startsWith('https://')))
-        ? r.photo
-        : null;
+      const safePhoto = safeImageSrc(r.photo);
+      const safeAfter = safeImageSrc(r.resolvedPhoto);
+      const showProof = r.status === 'Resolved' && !!safeAfter; // an "after" photo only means something while the report is resolved
 
       const confirmN = confirmCountOf(r);
       const mark = deviceMark(r);
@@ -2115,7 +2901,7 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
             </div>
           </div>
           <div class="report-body">${safeDescription}</div>
-          ${safePhoto ? `<img src="${safePhoto}" class="report-photo-thumb" alt="Hazard evidence" />` : ''}
+          ${showProof ? proofPairHtml(safePhoto, safeAfter) : (safePhoto ? `<img src="${safePhoto}" class="report-photo-thumb" alt="Hazard evidence" />` : '')}
           ${confirmHtml}
           <div class="report-meta">
             <span>${isAdmin ? `👤 ${safeReporter} ${safeEmail ? `(${safeEmail})` : ''}` : '👤 Reporter hidden'}</span>
@@ -2138,6 +2924,7 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
               <input type="text" class="admin-input" list="assigneeList" maxlength="40" value="${safeAssigned}" placeholder="Office or person" onchange="updateReportAssignment('${r.id}', this.value)" />
               <label>Note for the reporter</label>
               <input type="text" class="admin-input" maxlength="200" value="${safeNote}" placeholder="Shown when they track this report" onchange="updateReportNote('${r.id}', this.value)" />
+              ${r.status === 'Resolved' && !String(r.id).startsWith('loc_') ? proofRowHtml(r.id, !!safeAfter) : ''}
               <details class="history-details"><summary>History</summary>${renderHistoryList(r)}</details>
             </div>
           ` : ''}
@@ -2189,23 +2976,48 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
   }
 
   // FIX 8: BOUNDED FIRESTORE QUERY
+  function updateMoreButton() {
+    const wrap = document.getElementById('feedMore');
+    if (!wrap) return;
+    const btn = document.getElementById('btnMoreReports');
+    const info = document.getElementById('feedMoreInfo');
+    const atCap = feedLimit >= FEED_MAX;
+    wrap.hidden = !(db && feedHasMore);
+    const n = reports.filter(r => !String(r.id).startsWith('loc_')).length;
+    if (info) {
+      info.textContent = `Showing the newest ${n} reports. Search and filters only look at these.` +
+        (atCap && isAdmin ? ' Use Export CSV or the Monthly summary to see every report.' : '');
+    }
+    if (btn) {
+      btn.hidden = atCap;
+      btn.disabled = feedLoadingMore;
+      btn.textContent = feedLoadingMore ? 'Loading older reports…' : 'Show older reports';
+    }
+  }
+
   function initFirestoreListener() {
     if (!db) return;
-    
+
+    const generation = ++feedGeneration;
     const reportsQuery = query(
       collection(db, 'hazardReports'),
       orderBy('createdAt', 'desc'),
-      limit(50)
+      limit(feedLimit)
     );
 
-    onSnapshot(
+    const previousStop = stopFeedListener;
+    stopFeedListener = onSnapshot(
       reportsQuery,
       (snapshot) => {
+        if (generation !== feedGeneration) return; // a newer, bigger listener has taken over
+        // While loading older reports, a first answer from the device cache is shorter than the real one: wait for the server's.
+        if (feedLoadingMore && snapshot.metadata && snapshot.metadata.fromCache && navigator.onLine) return;
         // Doc id goes LAST so a stray "id" field inside the data can't override it.
         // Also skip repeated copies of one submission created by the old bug.
         const seenSubmissions = new Set();
         const firestoreReports = [];
         snapshot.docs.forEach(d => {
+          if (!SAFE_ID.test(String(d.id))) return; // an odd id could carry code into the buttons: skip it
           const data = d.data();
           const key = data.clientId || data.id;
           if (key) {
@@ -2214,6 +3026,10 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
           }
           firestoreReports.push({ ...data, id: d.id });
         });
+
+        // A full page means older reports probably exist.
+        feedHasMore = snapshot.docs.length >= feedLimit;
+        feedLoadingMore = false;
 
         // Preserve only truly unsynced offline reports (not already on the server)
         const unsyncedLocal = reports.filter(r =>
@@ -2235,14 +3051,302 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
         renderSimilarReports();
       },
       (error) => {
+        if (generation !== feedGeneration) return;
         console.warn('Firestore listener issue. Falling back to local cache:', error);
+        feedLoadingMore = false;
         renderFeed();
       }
     );
+    if (previousStop) previousStop(); // close the old one only after the new one is open
+  }
+
+  const btnMoreReports = document.getElementById('btnMoreReports');
+  if (btnMoreReports) {
+    btnMoreReports.addEventListener('click', () => {
+      if (feedLoadingMore || feedLimit >= FEED_MAX || !db) return;
+      if (!navigator.onLine) { showToast('📡 Connect to the internet to load older reports.'); return; }
+      feedLimit = Math.min(feedLimit + FEED_STEP, FEED_MAX);
+      feedLoadingMore = true;
+      updateMoreButton();
+      initFirestoreListener();
+      if (isAdmin) startContactsListener(); // keep the private names and emails in step with the longer feed
+      setTimeout(() => { if (feedLoadingMore) { feedLoadingMore = false; updateMoreButton(); } }, 15000); // never leave the button stuck
+    });
   }
 
   initFirestoreListener();
   renderFeed();
+
+  // LANGUAGE: English / Filipino. Covers what students see; staff tools (admin window, insights, monthly summary) stay in English.
+  // Every phrase is looked up by its exact English text, so the English text in the page is the only source of truth.
+  const FIL = {
+ "🚨 Campus Emergency Alert": "🚨 Emergency sa Campus",
+ "DepEd Advisory": "Paalala ng DepEd",
+ "Melchora Aquino High School SafeCampus Active — Keep campus pathways clear.": "Aktibo ang SafeCampus ng Melchora Aquino High School — Huwag harangan ang mga daanan sa campus.",
+ "🔴 Offline / No Signal": "🔴 Offline / Walang Signal",
+ "SafeCampus hazard reporting": "SafeCampus: Mag-report ng hazard",
+ "Spot a hazard?": "May nakita kang hazard?",
+ "Report it in a minute.": "I-report agad, isang minuto lang.",
+ "Report hazards instantly, monitor campus maintenance progress, and assist facilities management in keeping Melchora Aquino High School safe.": "Mag-report agad ng hazard, tingnan kung naaayos na, at tulungan ang school na panatilihing ligtas ang Melchora Aquino High School.",
+ "Report a hazard": "Mag-report ng hazard",
+ "🏫 School info": "🏫 Tungkol sa school",
+ "Division & Campus": "Division at Campus",
+ "Address Location": "Address",
+ "Curriculum Offers": "Mga Kurso",
+ "Junior High School (JHS) & Senior High (STEM, ABM, HUMSS, TVL)": "Junior High School (JHS) at Senior High (STEM, ABM, HUMSS, TVL)",
+ "Rapid Emergency Contacts:": "Tawagan agad kapag emergency:",
+ "Clinic:": "Clinic:",
+ "Report a Safety Hazard": "Mag-report ng Hazard",
+ "Fill in details to alert school maintenance. (Works offline & low-data!)": "Punan ito para malaman ng maintenance ng school. (Gumagana kahit offline at kaunti lang ang data!)",
+ "Reporter Name / Section": "Pangalan / Section mo",
+ "[placeholder] e.g. Jay Martin Manaba (Grade 12 - STEM)": "[placeholder] Hal. Jay Martin Manaba (Grade 12 - STEM)",
+ "Your Email Address (For Confirmation & Updates)": "Email mo (para sa confirmation at updates)",
+ "[placeholder] e.g. reporter@gmail.com": "[placeholder] Hal. reporter@gmail.com",
+ "Submit anonymously": "Mag-report nang walang pangalan",
+ "Your privacy:": "Privacy mo:",
+ "your name and email are optional. Only authorized school staff can see them. The photo and description you send are shown on the public feed, so please do not photograph people's faces and do not write phone numbers or other personal details.": "optional lang ang pangalan at email mo. Staff lang ng school ang makakakita nito. Makikita ng lahat sa feed ang litrato at description na ipapadala mo, kaya huwag kunan ng litrato ang mukha ng tao at huwag isulat ang phone number o iba pang personal na detalye.",
+ "Hazard Category": "Anong klase ng hazard?",
+ "Electrical": "Kuryente",
+ "Structural": "Sira sa gusali",
+ "Slip/Fall": "Madulas/Mahulog",
+ "Fire Safety": "Sunog",
+ "Sanitation": "Kalinisan",
+ "Security": "Security",
+ "Building / Area": "Building / Lugar",
+ "[placeholder] e.g. Bautista Building": "[placeholder] Hal. Bautista Building",
+ "Specific Location / Room": "Eksaktong lugar / Room",
+ "[placeholder] e.g. Room 696, 3rd Floor": "[placeholder] Hal. Room 696, 3rd Floor",
+ "Date Observed": "Kailan mo ito nakita?",
+ "Severity Level": "Gaano kalala?",
+ "Low": "Mababa",
+ "Medium": "Medium",
+ "High": "Mataas",
+ "Photo Evidence (Optional)": "Litrato (optional)",
+ "Click or tap to upload photo proof": "I-tap para mag-upload ng litrato",
+ "[alt] Hazard preview": "[alt] Preview ng hazard",
+ "Detailed Description": "Ilarawan nang malinaw",
+ "[placeholder] Describe the specific risk or hazard...": "[placeholder] Ilarawan ang hazard...",
+ "Submit report": "I-submit ang report",
+ "No internet? Send by SMS": "Walang internet? I-send sa SMS",
+ "Report submitted. Your tracking code:": "Na-submit na ang report. Ito ang tracking code mo:",
+ "Saved on this device. It sends when you are back online. Your tracking code:": "Na-save sa device na ito. Ipapadala ito kapag may internet ka na ulit. Ito ang tracking code mo:",
+ "Copy code": "I-copy ang code",
+ "Keep this code. Enter it under \"Track your report\" to see its status.": "Itago ang code na ito. Ilagay ito sa \"Tingnan ang report mo\" para makita ang status.",
+ "While you wait, stay safe": "Habang naghihintay, mag-ingat",
+ "You marked this High severity. Do not wait for staff to read the report: tell a teacher now.": "Mataas ang lala ng minarkahan mo. Huwag nang hintayin ang staff: magsabi agad sa teacher ngayon din.",
+ "If someone is hurt or in danger, tell a teacher now. Call the": "Kung may nasaktan o nasa panganib, magsabi agad sa teacher. Tawagan ang",
+ "or": "o",
+ ". Clinic: Local 102.": ". Clinic: Local 102.",
+ "Basic safety tips. They do not replace your teachers' instructions or the school's emergency plan.": "Simpleng safety tips lang ito. Sundin pa rin ang sinasabi ng mga teacher mo at ang emergency plan ng school.",
+ "Stay away from the exposed wire, sparking socket or wet area near it. Do not touch it.": "Lumayo sa nakalitaw na wire, sparking na outlet, o basang lugar na malapit dito. Huwag hawakan.",
+ "Keep other students away and tell a teacher right now.": "Ilayo ang ibang estudyante at magsabi agad sa teacher.",
+ "If someone gets a shock, do not touch them until the power is off. Get a teacher or call the DRRM Hotline.": "Kapag may nakuryente, huwag siyang hawakan hangga't hindi pa patay ang kuryente. Tumawag ng teacher o tawagan ang DRRM Hotline.",
+ "Stay away from cracked, leaning or loose parts, and do not stand under them.": "Lumayo sa may bitak, nakatagilid, o maluwag na parte, at huwag tumayo sa ilalim nito.",
+ "Keep others away and tell a teacher right now.": "Ilayo ang iba at magsabi agad sa teacher.",
+ "If you hear cracking or see pieces falling, leave the room and go to the open assembly area.": "Kapag may narinig kang lagutok o may nahuhulog na piraso, lumabas ng room at pumunta sa open assembly area.",
+ "Keep away from the wet, broken or uneven spot. If it is safe, put a bag or chair near it so others can see it.": "Lumayo sa basa, sira, o hindi patag na bahagi. Kung ligtas, maglagay ng bag o upuan malapit dito para makita ng iba.",
+ "Tell a teacher or the janitor so it can be cleaned or fixed.": "Magsabi sa teacher o sa janitor para malinis o maayos ito.",
+ "If someone fell and has neck, back or head pain, do not move them. Call a teacher and the clinic (Local 102).": "Kapag may nahulog at masakit ang leeg, likod, o ulo niya, huwag siyang galawin. Tumawag ng teacher at ng clinic (Local 102).",
+ "If you see fire or smoke, leave right away by the nearest exit and go to the assembly area. Do not go back for your things.": "Kapag may nakita kang apoy o usok, lumabas agad sa pinakamalapit na labasan at pumunta sa assembly area. Huwag nang bumalik para sa gamit mo.",
+ "Warn the people near you and tell a teacher. Stay low if there is smoke.": "Balaan ang mga malapit sa iyo at magsabi sa teacher. Yumuko kung may usok.",
+ "Call QC Emergency 122 or the DRRM Hotline once you are safe. Do not try to put out a big fire yourself.": "Tawagan ang QC Emergency 122 o ang DRRM Hotline kapag ligtas ka na. Huwag mong subukang patayin mag-isa ang malaking sunog.",
+ "Avoid touching spills, waste, standing water or leaking pipes. Wash your hands with soap afterwards.": "Huwag hawakan ang natapon, basura, nakaimbak na tubig, o tumutulong na tubo. Maghugas ng kamay gamit ang sabon pagkatapos.",
+ "Keep others away and tell a teacher or the janitor.": "Ilayo ang iba at magsabi sa teacher o sa janitor.",
+ "If anyone feels sick after contact, tell a teacher and go to the clinic (Local 102).": "Kapag may nakaramdam ng sakit pagkatapos humawak, magsabi sa teacher at pumunta sa clinic (Local 102).",
+ "Do not confront anyone. Move to a place where teachers or staff are.": "Huwag humarap o makipag-away sa kahit sino. Pumunta sa lugar na may teachers o staff.",
+ "Tell a teacher or the guard right now.": "Magsabi agad sa teacher o sa guard.",
+ "If you or someone else is in danger, call QC Emergency 122 now.": "Kapag ikaw o ibang tao ay nasa panganib, tawagan agad ang QC Emergency 122.",
+ "Track your report": "Tingnan ang report mo",
+ "Enter the code you got after submitting.": "Ilagay ang code na nakuha mo pagkatapos mag-submit.",
+ "Check status": "Tingnan ang status",
+ "Enter a code like": "Maglagay ng code, tulad ng",
+ "No report found for this code. Check the code, or wait until a report saved offline has been sent.": "Walang nahanap na report sa code na ito. Tingnan kung tama ang code, o hintaying maipadala ang report na na-save offline.",
+ "You are offline. Connect to the internet to check this code.": "Offline ka. Kumonekta sa internet para ma-check ang code na ito.",
+ "Could not check right now. Try again in a moment.": "Hindi ma-check ngayon. Subukan ulit mamaya.",
+ "Checking…": "Tinitingnan…",
+ "Not sent yet": "Hindi pa naipapadala",
+ "Saved on this device. It has not reached the school yet. It sends automatically when you are online.": "Na-save sa device na ito. Hindi pa ito nakakarating sa school. Awtomatiko itong ipapadala kapag may internet ka na.",
+ "Received. Waiting for staff to review it.": "Natanggap na. Hinihintay na tingnan ng staff.",
+ "Staff are working on it.": "Inaayos na ito ng staff.",
+ "Staff marked this hazard as resolved.": "Sinabi ng staff na naayos na ang hazard na ito.",
+ "Staff note:": "Note ng staff:",
+ "Open": "Hindi pa naayos",
+ "In Progress": "Inaayos na",
+ "IN PROGRESS": "INAAYOS NA",
+ "Resolved": "Naayos na",
+ "All": "Lahat",
+ "Total Filed": "Lahat ng Report",
+ "Action Req.": "Kailangan ng aksyon",
+ "Hazard Category Breakdown": "Ilan sa bawat klase ng hazard",
+ "Live distribution of logged hazards across MAHS campus.": "Bilang ng mga na-report na hazard sa buong campus ng MAHS.",
+ "[placeholder] Search location, building or keyword": "[placeholder] Maghanap ng lugar, building, o salita",
+ "[aria-label] Search reports": "[aria-label] Maghanap ng report",
+ "No hazard reports found matching criteria.": "Walang nahanap na report.",
+ "👤 Reporter hidden": "👤 Nakatago ang pangalan",
+ "👀 I also see this": "👀 Nakikita ko rin ito",
+ "✓ You confirmed this": "✓ Na-confirm mo na ito",
+ "You reported this": "Ikaw ang nag-report nito",
+ "Show older reports": "Ipakita ang mas lumang report",
+ "Loading older reports…": "Kinukuha ang mas lumang report…",
+ "Already reported here?": "Na-report na ba ito?",
+ "If one of these is your hazard, tap \"I also see this\" instead of filing it again.": "Kung isa sa mga ito ang nakita mo, i-tap ang \"Nakikita ko rin ito\" para hindi na mag-report ulit.",
+ "+ Report": "+ Report",
+ "[aria-label] Open menu": "[aria-label] Buksan ang menu",
+ "[aria-label] Close menu": "[aria-label] Isara ang menu",
+ "[aria-label] Menu and settings": "[aria-label] Menu at settings",
+ "Theme": "Theme",
+ "[aria-label] Theme": "[aria-label] Theme",
+ "☀️ Light": "☀️ Maliwanag",
+ "🌙 Dark": "🌙 Madilim",
+ "Auto": "Auto",
+ "Text size": "Laki ng letra",
+ "[aria-label] Text size": "[aria-label] Laki ng letra",
+ "A− Small": "A− Maliit",
+ "A Normal": "A Normal",
+ "A+ Large": "A+ Malaki",
+ "Display": "Display",
+ "Show the school photo behind the header": "Ipakita ang litrato ng school sa likod ng header",
+ "Reduce motion": "Bawasan ang galaw",
+ "No fading or sliding animations": "Walang fade o slide",
+ "Hides photos and the cover to use less data on slow signal.": "Itinatago ang mga litrato para makatipid sa data kapag mahina ang signal.",
+ "Quick help": "Mabilis na tulong",
+ "School Facebook page": "Facebook page ng school",
+ "Reset appearance": "I-reset ang itsura",
+ "[title] Dismiss Alert": "[title] Isara",
+ "[title] Toggle Low-Data Mode for slow signal": "[title] I-on o i-off ang Low-Data Mode kapag mahina ang signal",
+ "Action completed successfully.": "Tapos na.",
+ "🚀 Report submitted!": "🚀 Na-submit na ang report!",
+ "💾 Report saved locally!": "💾 Na-save ang report sa device mo!",
+ "📶 Offline mode active. Reports saved locally.": "📶 Offline ka. Sine-save muna sa device ang mga report.",
+ "🔄 Offline reports synchronized with server!": "🔄 Naipadala na ang mga report na na-save offline!",
+ "✅ Thanks! Your confirmation was added.": "✅ Salamat! Naidagdag na ang confirm mo.",
+ "⚠️ Could not add your confirmation. Please try again.": "⚠️ Hindi naidagdag ang confirm mo. Subukan ulit.",
+ "📶 Connect to the internet to add your confirmation.": "📶 Kumonekta sa internet para makapag-confirm.",
+ "This report is already resolved.": "Naayos na ang report na ito.",
+ "📡 Connect to the internet to load older reports.": "📡 Kumonekta sa internet para makita ang mas lumang report.",
+ "Tracking code copied": "Na-copy na ang tracking code",
+ "Could not copy. Press and hold the code to copy it.": "Hindi na-copy. Pindutin nang matagal ang code para ma-copy.",
+ "⚠️ That photo could not be used. Try a different one.": "⚠️ Hindi magamit ang litratong iyon. Subukan ang iba.",
+ "Not enough space on this phone to keep the report. Remove the photo or connect to the internet, then try again.": "Kulang ang space sa phone para ma-save ang report. Alisin ang litrato o kumonekta sa internet, tapos subukan ulit.",
+ "⚡ Low-Data Mode ON (Images Hidden)": "⚡ Naka-on ang Low-Data Mode (nakatago ang mga litrato)",
+ "⚡ Normal Mode Restored": "⚡ Balik sa normal na mode",
+ "This phone has sent many reports in the last hour. Please try again later, or tell a teacher.": "Marami nang na-report mula sa phone na ito sa loob ng isang oras. Subukan ulit mamaya, o magsabi sa teacher.",
+ "We could not send this report. Please reload the page and try again, or tell a teacher.": "Hindi naipadala ang report. I-reload ang page at subukan ulit, o magsabi sa teacher."
+};
+  const FIL_STATUS = {"Open": "Hindi pa naayos", "In Progress": "Inaayos na", "Resolved": "Naayos na"};
+  const FIL_PATTERNS = [
+    [/^Showing the newest (\d+) reports\. Search and filters only look at these\.$/, (m) => `Ipinapakita ang ${m[1]} pinakabagong report. Dito lang naghahanap ang search at filters.`],
+    [/^Filed (.+)$/, (m) => `Na-submit noong ${m[1]}`],
+    [/^Assigned to (.+)$/, (m) => `Naka-assign sa ${m[1]}`],
+    [/^👀 (\d+) (?:person also sees|people also see) this$/, (m) => `👀 ${m[1]} ang nakakita rin nito`],
+    [/^(.+) — (Open|In Progress|Resolved)$/, (m) => `${m[1]} — ${FIL_STATUS[m[2]]}`],
+    [/^Location filled in from the QR code: (.+)\. Change it if the hazard is somewhere else\.$/, (m) => `Napunan na ang lugar mula sa QR code: ${m[1]}. Palitan ito kung nasa ibang lugar ang hazard.`],
+    [/^Please wait (\d+) seconds? before sending another report\.$/, (m) => `Maghintay muna ng ${m[1]} segundo bago mag-report ulit.`]
+  ];
+  // Never translated: staff tools, text people type (descriptions, broadcast), and the language controls themselves.
+  const I18N_SKIP = '#adminModal,#insightsCard,#monthlyOverlay,.admin-actions,#btnExportCSV,#btnAdminAuth,#broadcastText,[data-no-i18n],script,style,textarea,.report-body,.similar-text span,.report-title span:nth-child(2)';
+  const I18N_ATTRS = ['placeholder', 'aria-label', 'title', 'alt'];
+  let lang = 'en';
+  const textOriginal = new WeakMap(); // text node -> { en, fil }
+
+  function lookupFil(core) {
+    if (Object.prototype.hasOwnProperty.call(FIL, core)) return FIL[core];
+    for (const [re, fn] of FIL_PATTERNS) { const m = core.match(re); if (m) return fn(m); }
+    return null;
+  }
+  function filText(raw) { // keeps the spaces around the words
+    const core = raw.replace(/\s+/g, ' ').trim();
+    if (!core) return null;
+    const out = lookupFil(core);
+    if (out === null) return null;
+    return (raw.match(/^\s*/)[0]) + out + (raw.match(/\s*$/)[0]);
+  }
+  function translateTextNode(n) {
+    const p = n.parentElement;
+    if (!p || p.closest(I18N_SKIP)) return;
+    const cur = n.nodeValue;
+    const rec = textOriginal.get(n);
+    const en = (rec && rec.fil === cur) ? rec.en : cur; // always translate from the English original
+    const out = filText(en);
+    if (out !== null && out !== cur) { textOriginal.set(n, { en, fil: out }); n.nodeValue = out; }
+  }
+  function attrFil(a, en) { // Filipino for an attribute value, or null
+    const out = lookupFil('[' + a + '] ' + en);
+    return out === null ? null : out.replace(/^\[[a-z-]+\] /, '');
+  }
+  function translateAttrs(el) {
+    if (el.closest(I18N_SKIP)) return;
+    I18N_ATTRS.forEach(a => {
+      const v = el.getAttribute(a);
+      if (v === null || v.startsWith('data:')) return;
+      const stored = el.getAttribute('data-en-' + a);
+      const en = (stored !== null && attrFil(a, stored) === v) ? stored : v; // v is our own translation, or new English
+      const out = attrFil(a, en);
+      if (out === null || out === v) return;
+      el.setAttribute('data-en-' + a, en);
+      el.setAttribute(a, out);
+    });
+  }
+  function translateTree(root) {
+    if (!root) return;
+    if (root.nodeType === 3) { translateTextNode(root); return; }
+    if (root.nodeType !== 1) return;
+    if (root.closest(I18N_SKIP)) return;
+    translateAttrs(root);
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+    let n;
+    while ((n = w.nextNode())) {
+      if (n.nodeType === 3) translateTextNode(n);
+      else if (n.matches && !n.matches(I18N_SKIP)) translateAttrs(n);
+    }
+  }
+  function revertTree() {
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let n;
+    while ((n = w.nextNode())) {
+      const rec = textOriginal.get(n);
+      if (rec && n.nodeValue === rec.fil) n.nodeValue = rec.en;
+    }
+    I18N_ATTRS.forEach(a => {
+      document.querySelectorAll('[data-en-' + a + ']').forEach(el => { el.setAttribute(a, el.getAttribute('data-en-' + a)); el.removeAttribute('data-en-' + a); });
+    });
+  }
+  const langObserver = new MutationObserver((muts) => {
+    if (lang !== 'fil') return;
+    muts.forEach(m => {
+      if (m.type === 'childList') m.addedNodes.forEach(translateTree);
+      else if (m.type === 'characterData') translateTree(m.target);
+      else if (m.type === 'attributes' && m.target.nodeType === 1) translateAttrs(m.target);
+    });
+    langObserver.takeRecords(); // our own edits are not new content
+  });
+  langObserver.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: I18N_ATTRS });
+
+  function updateLangControls() {
+    const b = document.getElementById('btnLang');
+    if (b) { b.textContent = lang === 'fil' ? '🌐 English' : '🌐 Filipino'; b.lang = lang === 'fil' ? 'en' : 'fil'; }
+    document.querySelectorAll('[data-lang]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.lang === lang)));
+  }
+  function setLang(next, remember) {
+    lang = next === 'fil' ? 'fil' : 'en';
+    if (remember) { try { localStorage.setItem('sc-lang', lang); } catch (e) { /* not saved: the choice still works for this visit */ } }
+    document.documentElement.lang = lang;
+    if (lang === 'fil') translateTree(document.body); else revertTree();
+    langObserver.takeRecords();
+    updateLangControls();
+  }
+  const btnLang = document.getElementById('btnLang');
+  if (btnLang) btnLang.addEventListener('click', () => setLang(lang === 'fil' ? 'en' : 'fil', true));
+  document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang, true)));
+  (function startLanguage() {
+    let saved = null;
+    try { saved = localStorage.getItem('sc-lang'); } catch (e) { /* storage blocked */ }
+    const browser = String(navigator.language || '').toLowerCase();
+    const first = (saved === 'fil' || saved === 'en') ? saved : (/^(fil|tl)(-|$)/.test(browser) ? 'fil' : 'en');
+    updateLangControls();
+    if (first === 'fil') setLang('fil', false);
+  })();
+
 
   // Duplicate hint: refresh shortly after the student stops typing the building or room
   let similarTimer = null;
