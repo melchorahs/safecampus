@@ -893,6 +893,27 @@
   .map-floor-note { font-size:.74rem; color:var(--muted); margin:6px 0 0; }
   @media (max-width:380px) { #mapFloors { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 
+  /* ---- live hazard map ---- */
+  .hz-head { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:2px; }
+  .hz-head h4 { font-size:.9rem; color:var(--navy-800); margin:0; }
+  .hz-draft { font-size:.68rem; font-weight:800; padding:3px 9px; border-radius:999px; background:rgba(247,185,47,.22); color:var(--ink); white-space:nowrap; }
+  .hz-sub { font-size:.78rem; color:var(--text-secondary); margin:0 0 8px; }
+  .hz-legend { display:flex; flex-wrap:wrap; gap:6px 14px; font-size:.74rem; margin:0 0 10px; color:var(--text-secondary); }
+  .hz-legend i { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:5px; vertical-align:-1px; }
+  .hz-legend .sev-High { background:#e5484d; } .hz-legend .sev-Medium { background:#ffb020; } .hz-legend .sev-Low { background:#3b82f6; }
+  .hz-foot { font-size:.76rem; color:var(--text-secondary); margin:10px 0 0; }
+  #hazMapRoot .mp-card .btn { min-height:44px; padding:0 18px; display:inline-flex; align-items:center; justify-content:center; text-align:center; background:var(--accent-fill); color:#fff; border:0; font-weight:800; box-shadow:0 8px 18px rgba(36,71,230,.28); }
+  #hazMapRoot .mp-card .btn:hover { background:var(--accent-hover); }
+  #hazMapRoot .mp-list button { background:var(--paper); border-color:var(--line); }
+  #hazMapRoot .mp-list button[aria-pressed="true"] { background:var(--accent-fill); border-color:transparent; }
+  @media (max-width:620px) {
+    #hazMapRoot .mp-card { gap:8px 12px; padding:12px 14px; }
+    #hazMapRoot .mp-card .mp-ic { flex-basis:38px; height:38px; font-size:1.2rem; border-radius:12px; }
+    #hazMapRoot .mp-card > div:nth-child(2) { flex:1 1 140px; min-width:0; }
+    #hazMapRoot .mp-card .mp-t { font-size:.92rem; overflow-wrap:anywhere; }
+    #hazMapRoot .mp-card .mp-go { flex:1 1 100%; margin-left:0; }
+  }
+
 </style>
 </head>
 <body>
@@ -1181,6 +1202,14 @@
         <h4 style="font-size:0.9rem; color:var(--navy-800); margin-bottom:2px;">Hazard Category Breakdown</h4>
         <p style="font-size:0.78rem; color:var(--text-secondary); margin-bottom:8px;">Live distribution of logged hazards across MAHS campus.</p>
         <div class="chart-bars" id="categoryChartBars"></div>
+      </div>
+
+      <div class="analytics-card hz-card" id="hazMapCard">
+        <div class="hz-head"><h4>Hazard map</h4><span class="hz-draft">Draft layout</span></div>
+        <p class="hz-sub" id="hzSub">The numbers show reports that are still open. Tap one to see them.</p>
+        <div class="hz-legend" aria-hidden="true"><span><i class="sev-High"></i>High</span><span><i class="sev-Medium"></i>Medium</span><span><i class="sev-Low"></i>Low</span></div>
+        <div id="hazMapRoot" data-no-i18n></div>
+        <p class="hz-foot" id="hzFoot" hidden></p>
       </div>
 
       <div class="analytics-card insights-card" id="insightsCard" hidden>
@@ -3659,6 +3688,7 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
     const exportBtn = document.getElementById('btnExportCSV');
     if (exportBtn) exportBtn.style.display = isAdmin ? '' : 'none';
     updateMoreButton();
+    try { if (typeof window.__hz === 'function') window.__hz(); } catch (e) { /* the map must never break the feed */ }
 
     const container = document.getElementById('reportsList');
     if (!container) return;
@@ -4142,7 +4172,15 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
  "Stairs and fire exit": "Hagdan at fire exit",
  "Green EXIT sign": "Berdeng EXIT sign",
  "Stage on the court": "Stage sa court",
- "Where everyone gathers": "Dito nagtitipon ang lahat"
+ "Where everyone gathers": "Dito nagtitipon ang lahat",
+ "Hazard map": "Mapa ng panganib",
+ "Draft layout": "Draft na layout",
+ "The numbers show reports that are still open. Tap one to see them.": "Ang mga numero ay ang mga report na bukas pa. I-tap ang isa para makita.",
+ "No open reports right now. Everything that was reported has been fixed.": "Walang bukas na report ngayon. Naayos na ang lahat ng na-report.",
+ "Report a hazard here": "Mag-report ng panganib dito",
+ "open report": "bukas na report",
+ "open reports": "bukas na report",
+ "more reports": "iba pa"
 };
   const FIL_STATUS = {"Open": "Hindi pa naaayos", "In Progress": "Inaayos na", "Resolved": "Naayos na"};
   const FIL_PATTERNS = [
@@ -4152,6 +4190,7 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
     [/^👀 (\d+) (?:person also sees|people also see) this$/, (m) => `👀 ${m[1]} pa ang nakakita nito`],
     [/^(.+) — (Open|In Progress|Resolved)$/, (m) => `${m[1]} — ${FIL_STATUS[m[2]]}`],
     [/^Location filled in from the QR code: (.+)\. Change it if the hazard is somewhere else\.$/, (m) => `Napunan na ang lugar galing sa QR code: ${m[1]}. Palitan kung nasa ibang lugar ang nakita mo.`],
+    [/^Not on the map: (\d+) \(another building, or a place typed by hand\)\. See the list below\.$/, (m) => `Wala sa mapa: ${m[1]} (ibang building, o sinulat na lugar). Tingnan ang listahan sa ibaba.`],
     [/^Location filled in from the map: (.+)\. Change it if the hazard is somewhere else\.$/, (m) => `Napunan na ang lugar galing sa mapa: ${m[1]}. Palitan kung nasa ibang lugar ang nakita mo.`],
     [/^Please wait (\d+) seconds? before sending another report\.$/, (m) => `Maghintay ka muna ng ${m[1]} segundo bago mag-report ulit.`],
     [/^🎯 Target fix date: (.+)$/, (m) => `🎯 Dapat maayos na sa ${m[1]}`],
@@ -4385,7 +4424,8 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
       if (api && api.destroy) api.destroy();
       rootEl.innerHTML = '';
       mountedLang = lang;
-      api = window.SCMap.mount(rootEl, { useLabel: tr('Use this place'), t: tr, onPick: applyPick });
+      api = window.SCMap.mount(rootEl, { useLabel: tr('Use this place'), t: tr, hazItems: 2, onPick: (p) => applyPick(p) });
+      if (typeof window.__hzData === 'function') api.setHazards(window.__hzData());
     }
     function openMap() {
       opener = btn;
@@ -4402,9 +4442,9 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
       if (target && typeof target.focus === 'function') target.focus();
     }
     function clean(v, max) { return String(v || '').replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max); }
-    function applyPick(p) {
+    function applyPick(p, o) {
       const building = clean(p.building, 80);
-      const place = clean(p.place + ((floor && !p.outdoor) ? ', ' + floor : ''), 120);
+      const place = clean(p.place + ((floor && !p.outdoor && !(o && o.noFloor)) ? ', ' + floor : ''), 120);
       if (!building || !place) return;
       bField.value = building;
       pField.value = place;
@@ -4414,11 +4454,17 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
         note.textContent = 'Location filled in from the map: ' + building + ' \u2014 ' + place + '. Change it if the hazard is somewhere else.';
         note.hidden = false;
       }
-      closeMap(true);
+      if (modal.classList.contains('active')) closeMap(true);
+      else if (o && o.scroll) { // used from the Hazard map card on the page: take the student to the form
+        const rc = document.getElementById('reportCard'), dsc = document.getElementById('description');
+        if (rc) rc.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+        if (dsc) dsc.focus({ preventScroll: true });
+      }
       showToast('Location filled in from the map');
     }
 
     btn.addEventListener('click', openMap);
+    window.__mapFill = applyPick; window.__mapModalApi = () => api;
     document.getElementById('btnMapX').addEventListener('click', () => closeMap(false));
     modal.addEventListener('pointerdown', (e) => { downOnBackdrop = (e.target === modal); }); // a drag that ends outside the box must not close it
     modal.addEventListener('click', (e) => { if (e.target === modal && downOnBackdrop) closeMap(false); downOnBackdrop = false; });
@@ -4431,6 +4477,69 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
     // typing in either field means the note is no longer true
     [bField, pField].forEach(f => f.addEventListener('input', (e) => { if (e.isTrusted && note) note.hidden = true; }));
     if (form) form.addEventListener('reset', () => { if (note) note.hidden = true; setFloor(''); });
+  })();
+
+  // LIVE HAZARD MAP: every report that is not fixed yet glows on the campus map, at the place it names.
+  // It only reads the reports the page already shows (they are public). Reports whose place was typed by hand and does not
+  // match a place on the map are counted under the map instead of being guessed.
+  (function hazardMap() {
+    const rootEl = document.getElementById('hazMapRoot');
+    const cardEl = document.getElementById('hazMapCard');
+    if (!rootEl || !cardEl || !window.SCMap) return;
+    const sub = document.getElementById('hzSub');
+    const foot = document.getElementById('hzFoot');
+    const tr = (s) => { if (lang !== 'fil') return s; const o = lookupFil(s); return o === null ? s : o; };
+    const RANK = { High: 3, Medium: 2, Low: 1 };
+    let api = null, mountedLang = null, visible = false;
+
+    function build() {
+      const spots = {};
+      let off = 0, total = 0;
+      reports.forEach((r) => {
+        if (!r || (r.status !== 'Open' && r.status !== 'In Progress')) return; // fixed reports do not glow
+        total++;
+        const id = window.SCMap.matchSpot(r.building, r.location);
+        if (!id) { off++; return; }
+        const sv = (r.severity === 'High' || r.severity === 'Medium') ? r.severity : 'Low';
+        const e = spots[id] || (spots[id] = { n: 0, sev: 'Low', items: [] });
+        e.n++;
+        if (RANK[sv] > RANK[e.sev]) e.sev = sv;
+        const desc = String(r.description || '').replace(/\s+/g, ' ').trim().slice(0, 70);
+        e.items.push({ t: tr(String(r.category || 'General')) + (desc ? ': ' + desc : ''), m: tr(sv) + ' \u00B7 ' + tr(String(r.status)), rank: RANK[sv] });
+      });
+      Object.keys(spots).forEach((id) => spots[id].items.sort((a, b) => b.rank - a.rank)); // worst first, newest first within
+      return { spots, off, total };
+    }
+    window.__hzData = () => build().spots;
+
+    function ensure() {
+      if (api && mountedLang === lang) return true;
+      if (!visible) return false;
+      if (api && api.destroy) api.destroy();
+      rootEl.innerHTML = '';
+      mountedLang = lang;
+      api = window.SCMap.mount(rootEl, { useLabel: tr('Report a hazard here'), t: tr, onPick: (p) => { if (window.__mapFill) window.__mapFill(p, { noFloor: true, scroll: true }); } });
+      return true;
+    }
+    function refresh() {
+      const b = build();
+      if (sub) sub.textContent = b.total ? 'The numbers show reports that are still open. Tap one to see them.' : 'No open reports right now. Everything that was reported has been fixed.';
+      if (foot) {
+        foot.hidden = !b.off;
+        if (b.off) foot.textContent = 'Not on the map: ' + b.off + ' (another building, or a place typed by hand). See the list below.';
+      }
+      if (ensure()) api.setHazards(b.spots);
+      const ma = typeof window.__mapModalApi === 'function' ? window.__mapModalApi() : null;
+      if (ma) ma.setHazards(b.spots);
+    }
+    window.__hz = refresh;
+
+    // the map is drawn when the card comes near the screen, so the page opens as fast as before
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries, obs) => { if (entries.some((e) => e.isIntersecting)) { visible = true; refresh(); obs.disconnect(); } }, { rootMargin: '300px' }).observe(cardEl);
+    } else { visible = true; }
+    new MutationObserver(() => refresh()).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] }); // language switch: redraw in the new language
+    refresh();
   })();
 </script>
 
@@ -4659,6 +4768,31 @@ if(p&&s)p.style.backgroundImage='url("'+s+'")';}catch(e){}})();
     r = Math.max(0, Math.min(255, Math.round(r * f))); g = Math.max(0, Math.min(255, Math.round(g * f))); b = Math.max(0, Math.min(255, Math.round(b * f)));
     return '#' + [r, g, b].map(function (v) { return (v < 16 ? '0' : '') + v.toString(16); }).join('');
   }
+  // ---------- which place does a report belong to? (conservative: an exact name or a known short name; no guessing) ----------
+  var ALIAS = {
+    R101: ['ict 101', 'ict (101)', 'ict101', 'room 101'], R102: ['ict 102', 'ict (102)', 'ict102', 'room 102'],
+    RHUM: ['humss a', 'humms a', 'room 12 humss a', 'room 12 humms a'],
+    COURT: ['basketball court', 'covered court', 'court'], EVAC: ['evacuation area', 'parking lot', 'evacuation area parking lot'],
+    S1: ['stage bldg 1', 'stage building 1'], XD: ['main exit']
+  };
+  var FLOOR_RE = /\s(?:1st|2nd|3rd|4th)\s*(?:floor|flr)$/;
+  function norm(x) { return String(x || '').toLowerCase().replace(/[\u2010-\u2015]/g, '-').replace(/[^a-z0-9()\- ]+/g, ' ').replace(/\s+/g, ' ').trim(); }
+  function bnum(b) { var m = /\b(?:building|bldg)\s*(\d+)/.exec(norm(b)); return m ? m[1] : ''; }
+  function matchSpot(building, location) {
+    var loc = norm(location).replace(FLOOR_RE, '').trim();
+    if (!loc) return null;
+    var bn = bnum(building);
+    for (var id in SPOTS) {
+      var sp = SPOTS[id], full = norm(sp.label), alias = (ALIAS[id] || []).map(norm);
+      if (!(loc === full || loc.indexOf(full + ' ') === 0 || alias.indexOf(loc) >= 0)) continue;
+      var sn = bnum(sp.building);
+      if (bn && sn && bn !== sn) continue; // the report names another numbered building
+      return id;
+    }
+    return null;
+  }
+  var SEV = { High: { bg: '#e5484d', ink: '#fff' }, Medium: { bg: '#ffb020', ink: '#2b1d00' }, Low: { bg: '#3b82f6', ink: '#fff' } };
+
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   var FACE = { S: 0.9, E: 0.72, N: 0.62, W: 0.8 };
 
@@ -4739,7 +4873,14 @@ if(p&&s)p.style.backgroundImage='url("'+s+'")';}catch(e){}})();
     '.mp-card[hidden]{display:none}.mp-card{margin-top:12px;display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:20px;background:var(--paper,#fff);color:var(--ink,#0f1733);border:1px solid var(--line,#e3e8f6);box-shadow:var(--shadow-sm,0 2px 10px rgba(36,71,230,.08))}' +
     '.mp-card .mp-ic{flex:0 0 44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:1.4rem;background:var(--accent-soft,#e6ecff)}' +
     '.mp-card .mp-t{font-weight:800;line-height:1.2}.mp-card .mp-s{font-size:.8rem;color:var(--muted,#5a6486);margin-top:2px}' +
-    '.mp-card .mp-go{margin-left:auto}' +
+    '.mp-card .mp-go{margin-left:auto}.mp-card{flex-wrap:wrap}.mp-card .mp-go{order:4}' +
+    '.mp-hz{order:3;flex:1 1 100%;border-top:1px solid var(--line,#e3e8f6);padding-top:10px}.mp-hzh{font-weight:800;font-size:.82rem;margin-bottom:6px}' +
+    '.mp-hz ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:150px;overflow:auto}.mp-hz li{display:flex;flex-wrap:wrap;gap:2px 10px;justify-content:space-between;font-size:.8rem;line-height:1.3;overflow-wrap:anywhere}' +
+    '.mp-hz li em{font-style:normal;color:var(--muted,#5a6486);font-size:.74rem}.mp-hz li.mp-more{color:var(--muted,#5a6486)}' +
+    '.mp-n{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;margin-left:7px;border-radius:999px;font-size:.72rem;font-weight:800;vertical-align:1px}' +
+    '.mp-n.sev-High{background:#e5484d;color:#fff}.mp-n.sev-Medium{background:#ffb020;color:#2b1d00}.mp-n.sev-Low{background:#3b82f6;color:#fff}' +
+    '.mp-hring{animation:mphring 2s ease-out infinite;transform-box:fill-box;transform-origin:center}@keyframes mphring{0%{opacity:.85;transform:scale(.7)}100%{opacity:0;transform:scale(2.1)}}' +
+    'html.calm .mp-hring,.mp.mp-still .mp-hring{animation:none;opacity:.45}@media (prefers-reduced-motion:reduce){.mp-hring{animation:none;opacity:.45}}' +
     '.mp-list{margin:12px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}' +
     '.mp-list button{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid transparent;background:var(--fill,#eff2fc);color:var(--ink,#0f1733);font:700 .8rem/1 inherit;font-family:inherit;cursor:pointer}' +
     '.mp-list button:hover{background:var(--fill-2,#e3e8f8)}.mp-list button[aria-pressed="true"]{background:var(--accent-fill,#2447e6);color:#fff}' +
@@ -4759,7 +4900,7 @@ if(p&&s)p.style.backgroundImage='url("'+s+'")';}catch(e){}})();
     var narrow = (root.clientWidth || window.innerWidth) < 620;
     layoutFor(narrow); view.yaw = HOME.yaw; view.elev = HOME.elev; view.zoom = HOME.zoom; view.py = HOME.py;
     var target = { yaw: view.yaw, elev: view.elev };
-    var selected = null, hover = null, routes = true, flat = false;
+    var selected = null, hover = null, routes = true, flat = false, haz = {};
 
     root.classList.add('mp-root');
     root.innerHTML = '' +
@@ -4789,10 +4930,11 @@ if(p&&s)p.style.backgroundImage='url("'+s+'")';}catch(e){}})();
       ['Blue zone stages', ['D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7', 'D8', 'D9', 'D10', 'D11', 'D12']],
       ['Right wing stages', ['E1', 'E2', 'E3', 'E4', 'E5', 'E6']]
     ];
+    function listText(id) { return id.length <= 3 && /^[A-E]\d/.test(id) ? id : SPOTS[id].label.replace(/ \(Bldg\. [12]\)$/, ''); }
     var lh = '';
     groups.forEach(function (g) {
       lh += '<h5>' + esc(T(g[0])) + '</h5>';
-      g[1].forEach(function (id) { if (SPOTS[id]) lh += '<li><button type="button" data-pick="' + id + '" aria-pressed="false">' + esc(id.length <= 3 && /^[A-E]\d/.test(id) ? id : SPOTS[id].label.replace(/ \(Bldg\. [12]\)$/, '')) + '</button></li>'; });
+      g[1].forEach(function (id) { if (SPOTS[id]) lh += '<li><button type="button" data-pick="' + id + '" aria-pressed="false">' + esc(listText(id)) + '</button></li>'; });
     });
     list.innerHTML = lh;
 
@@ -4849,6 +4991,17 @@ if(p&&s)p.style.backgroundImage='url("'+s+'")';}catch(e){}})();
       }
       solids.forEach(function (o) { if (o.lab) h += pill(o.x + o.w / 2, o.y + o.h / 2, o.z1 + 1, o.label, o.pill, o.pillInk, o.icon, o.id, false, o.ox, o.oy); });
       labels.forEach(function (l) { if (l.zone && flat === false && false) return; h += pill(l.x, l.y, l.z, l.text, l.pill, l.ink, l.icon, l.id, !!l.zone); });
+      // open reports: a glowing number on every place that has some (colour = the worst severity there)
+      Object.keys(haz).forEach(function (hid) {
+        var hz = haz[hid], hso = null;
+        solids.forEach(function (o) { if (o.id === hid && (!hso || o.z1 > hso.z1)) hso = o; });
+        if (!hz || !hso) return;
+        var hc = P.p(hso.x + hso.w / 2, hso.y + hso.h / 2, hso.z1 + 3), col = SEV[hz.sev] || SEV.Medium, br = narrow ? 9 : 12;
+        var hx = hc[0] + (hso.lab ? (narrow ? 24 : 36) : 0), hy = hc[1] + (hso.lab ? -10 : -14), fs2 = narrow ? 10 : 12.5;
+        h += '<g class="mp-hit" data-id="' + hid + '"><circle class="mp-hring" cx="' + hx.toFixed(1) + '" cy="' + hy.toFixed(1) + '" r="' + br + '" fill="none" stroke="' + col.bg + '" stroke-width="3" pointer-events="none"/>' +
+          '<circle cx="' + hx.toFixed(1) + '" cy="' + hy.toFixed(1) + '" r="' + br + '" fill="' + col.bg + '" stroke="#fff" stroke-width="2.2"/>' +
+          '<text x="' + hx.toFixed(1) + '" y="' + (hy + fs2 * 0.36).toFixed(1) + '" text-anchor="middle" font-size="' + fs2 + '" font-weight="800" fill="' + col.ink + '" pointer-events="none">' + (hz.n > 9 ? '9+' : hz.n) + '</text></g>';
+      });
       // chosen place: ring + bobbing pin
       if (selected) {
         var so = null; solids.forEach(function (o) { if (o.id === selected && (!so || o.z1 > so.z1)) so = o; });
@@ -4908,16 +5061,37 @@ if(p&&s)p.style.backgroundImage='url("'+s+'")';}catch(e){}})();
       else if (a === 'routes') { routes = !routes; b.setAttribute('aria-pressed', routes ? 'true' : 'false'); render(); }
     });
 
+    function fillCard(id) {
+      var s = SPOTS[id], hz = haz[id], hl = '', maxItems = opts.hazItems || 5;
+      if (hz && hz.n) {
+        hl = '<div class="mp-hz"><div class="mp-hzh">' + hz.n + ' ' + esc(T(hz.n === 1 ? 'open report' : 'open reports')) + '</div><ul>' +
+          (hz.items || []).slice(0, maxItems).map(function (it) { return '<li><span>' + esc(it.t) + '</span><em>' + esc(it.m) + '</em></li>'; }).join('') +
+          (hz.n > Math.min(maxItems, (hz.items || []).length) ? '<li class="mp-more">+' + (hz.n - Math.min(maxItems, (hz.items || []).length)) + ' ' + esc(T('more reports')) + '</li>' : '') + '</ul></div>';
+      }
+      card.hidden = false;
+      card.innerHTML = '<div class="mp-ic" aria-hidden="true">' + s.icon + '</div><div><div class="mp-t">' + esc(s.label) + '</div><div class="mp-s">' + esc(s.building + (s.sub ? ' \u00B7 ' + T(s.sub) : '')) + '</div></div>' + hl +
+        (opts.useLabel ? '<button type="button" class="btn mp-go" data-use>' + esc(opts.useLabel) + '</button>' : '');
+      var use = card.querySelector('[data-use]');
+      if (use) use.onclick = function () { if (opts.onPick) opts.onPick({ id: id, place: s.label, building: s.building, sub: s.sub, outdoor: s.outdoor }); };
+    }
     function pick(id) {
       var s = SPOTS[id]; if (!s) return;
       selected = id; render();
       list.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-pick') === id ? 'true' : 'false'); });
-      card.hidden = false;
-      card.innerHTML = '<div class="mp-ic" aria-hidden="true">' + s.icon + '</div><div><div class="mp-t">' + esc(s.label) + '</div><div class="mp-s">' + esc(s.building + (s.sub ? ' \u00B7 ' + T(s.sub) : '')) + '</div></div>' +
-        (opts.useLabel ? '<button type="button" class="btn mp-go" data-use>' + esc(opts.useLabel) + '</button>' : '');
-      var use = card.querySelector('[data-use]');
-      if (use) use.onclick = function () { if (opts.onPick) opts.onPick({ id: id, place: s.label, building: s.building, sub: s.sub, outdoor: s.outdoor }); };
+      fillCard(id);
       if (opts.onChange) opts.onChange({ id: id, place: s.label, building: s.building, sub: s.sub, outdoor: s.outdoor });
+    }
+    // open reports: { PLACEID: { n: 3, sev: 'High', items: [{ t: 'Electrical: loose socket', m: 'High - Open' }] } }
+    function setHazards(d) {
+      haz = {};
+      Object.keys(d || {}).forEach(function (id) { if (SPOTS[id] && d[id] && d[id].n > 0) haz[id] = d[id]; });
+      list.querySelectorAll('button[data-pick]').forEach(function (b) {
+        var id = b.getAttribute('data-pick'), hz = haz[id];
+        b.innerHTML = esc(listText(id)) + (hz ? '<span class="mp-n sev-' + (SEV[hz.sev] ? hz.sev : 'Medium') + '" aria-hidden="true">' + hz.n + '</span>' : '');
+        if (hz) b.setAttribute('aria-label', listText(id) + ', ' + hz.n + ' ' + T(hz.n === 1 ? 'open report' : 'open reports')); else b.removeAttribute('aria-label');
+      });
+      if (selected) fillCard(selected);
+      render();
     }
     function clear() { selected = null; card.hidden = true; card.innerHTML = ''; list.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); }); render(); if (opts.onChange) opts.onChange(null); }
 
@@ -4930,10 +5104,10 @@ if(p&&s)p.style.backgroundImage='url("'+s+'")';}catch(e){}})();
     }
     window.addEventListener('resize', onResize);
     render();
-    return { destroy: function () { window.removeEventListener('resize', onResize); root.innerHTML = ''; }, select: pick, clear: clear, spots: SPOTS, redraw: render, get selected() { return selected; }, get view() { return view; }, set: function (o) { for (var k in o) view[k] = o[k]; render(); } };
+    return { setHazards: setHazards, destroy: function () { window.removeEventListener('resize', onResize); root.innerHTML = ''; }, select: pick, clear: clear, spots: SPOTS, redraw: render, get selected() { return selected; }, get view() { return view; }, set: function (o) { for (var k in o) view[k] = o[k]; render(); } };
   }
 
-  window.SCMap = { mount: mount, SPOTS: SPOTS };
+  window.SCMap = { mount: mount, SPOTS: SPOTS, matchSpot: matchSpot };
 })();
 
 </script>
