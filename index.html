@@ -914,6 +914,77 @@
     #hazMapRoot .mp-card .mp-go { flex:1 1 100%; margin-left:0; }
   }
 
+  /* ---- evacuation drill ---- */
+  .drill-banner { position:relative; z-index:2; display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; padding:14px 24px; background:linear-gradient(135deg,#ffb020,#ff9a1f); color:#2b1700; }
+  .drill-banner[hidden] { display:none; }
+  .drill-tag { display:inline-flex; align-items:center; gap:7px; padding:5px 11px; border-radius:999px; background:#2b1700; color:#ffd27a; font-size:.7rem; font-weight:800; letter-spacing:.07em; text-transform:uppercase; }
+  .drill-tag::before { content:""; width:8px; height:8px; border-radius:50%; background:#ffb020; animation:drillPing 1.4s ease-in-out infinite; }
+  @keyframes drillPing { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:.35; transform:scale(.7); } }
+  @media (prefers-reduced-motion: reduce) { .drill-tag::before { animation:none; } }
+  .drill-body { flex:1 1 260px; min-width:0; }
+  .drill-body strong { display:block; font-size:1.05rem; font-weight:800; line-height:1.25; }
+  .drill-body span { display:block; font-size:.88rem; margin-top:2px; }
+  .drill-btns { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  .drill-btn { min-height:44px; padding:0 20px; border-radius:999px; border:2px solid #2b1700; background:#2b1700; color:#fff; font:inherit; font-size:.92rem; font-weight:800; cursor:pointer; }
+  .drill-btn.alt { background:transparent; color:#2b1700; }
+  .drill-btn:hover { filter:brightness(1.15); }
+  .drill-btn:focus-visible { outline:3px solid #fff; outline-offset:2px; box-shadow:0 0 0 6px #2b1700; }
+  .drill-btn[hidden], .drill-counted[hidden] { display:none; }
+  .drill-counted { display:inline-flex; align-items:center; min-height:44px; padding:0 16px; border-radius:999px; background:rgba(255,255,255,.6); font-weight:800; font-size:.9rem; }
+  .mb-safe { display:none; }
+  body.drill-on .mb-safe:not([hidden]) { display:inline-flex; align-items:center; min-height:40px; padding:0 14px; border-radius:999px; border:0; background:#ffb020; color:#2b1700; font:inherit; font-weight:800; font-size:.86rem; cursor:pointer; }
+  body.drill-on .minibar strong { display:none; }
+  .menu-link[hidden] { display:none; }
+  body.safe-open { overflow:hidden; }
+  #safeModal { z-index:950; }
+  .safe-box { position:relative; }
+  @media (min-width:621px) { .modal-box.safe-box { width:94%; max-width:760px; padding:26px 28px; } }
+  .safe-sub { font-size:.86rem; color:var(--muted); margin:0 0 12px; padding-right:34px; }
+  .safe-grades label { display:block; margin-bottom:6px; }
+  .safe-msg { min-height:1.3em; margin:10px 0 8px; font-size:.88rem; font-weight:700; color:var(--ink); }
+  .safe-msg.err { color:var(--red-ink); }
+  .safe-note { font-size:.78rem; color:var(--muted); margin:10px 0 0; }
+  .safe-way { font-size:.95rem; font-weight:800; margin:18px 0 8px; }
+  .safe-done { border-radius:var(--radius-md); background:var(--emerald-100); color:#0b4a30; padding:14px 16px; }
+  .safe-done[hidden], #safeForm[hidden] { display:none; }
+  .safe-done h5 { font-size:1rem; margin:0 0 4px; }
+  .safe-done p { margin:0; font-size:.88rem; }
+  html[data-theme="dark"] .safe-done { background:rgba(47,158,107,.2); color:#9af0c6; }
+  #btnSafeSend:disabled { opacity:.45; cursor:not-allowed; box-shadow:none; transform:none; }
+  #safeMapRoot { display:flex; flex-direction:column; }
+  .drill-staff { border:1px solid var(--amber-500); border-radius:var(--radius-lg); padding:18px !important; margin-bottom:24px !important; }
+  .drill-staff[hidden], .drill-staff [hidden] { display:none; }
+  .drill-staff h4 { margin:0; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .drill-live { display:inline-block; padding:2px 9px; border-radius:999px; background:var(--red-500); color:#fff; font-size:.68rem; font-weight:800; letter-spacing:.06em; }
+  .drill-staff .form-group { margin:10px 0; }
+  .drill-staff select { width:100%; max-width:260px; }
+  .drill-exp { margin:8px 0 12px; }
+  .drill-exp summary { cursor:pointer; font-weight:700; font-size:.86rem; min-height:36px; display:flex; align-items:center; }
+  .drill-exp-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:8px 12px; margin-top:8px; }
+  .drill-exp-grid label { display:block; font-size:.76rem; font-weight:700; margin-bottom:3px; }
+  .drill-exp-grid input { width:100%; }
+  .drill-big { display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin:12px 0 6px; }
+  .drill-total { font-size:2.6rem; font-weight:800; line-height:1; letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+  .drill-total-lbl { display:block; font-size:.8rem; color:var(--muted); margin-top:4px; }
+  .drill-timer { font-size:1.4rem; font-weight:800; font-variant-numeric:tabular-nums; }
+  .drill-row { display:grid; grid-template-columns:112px 1fr auto; gap:10px; align-items:center; margin:7px 0; font-size:.82rem; }
+  .drill-bar { height:10px; border-radius:999px; background:var(--fill-2); overflow:hidden; }
+  .drill-bar i { display:block; height:100%; border-radius:999px; background:var(--emerald-500); transition:width .3s; }
+  .drill-row.over .drill-bar i { background:var(--amber-500); }
+  .drill-gn { font-variant-numeric:tabular-nums; font-weight:700; text-align:right; }
+  .drill-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .drill-actions .btn { min-height:44px; }
+  .drill-summary { font-weight:700; font-size:.92rem; margin:8px 0; }
+  .drill-note { font-size:.8rem; color:var(--muted); margin:10px 0 0; min-height:1.1em; }
+  .drill-note.err { color:var(--red-ink); font-weight:700; }
+  @media (max-width:620px) {
+    .drill-banner { padding:14px 16px; }
+    .drill-btns { width:100%; }
+    .drill-btns .drill-btn { flex:1 1 0; }
+    .drill-row { grid-template-columns:1fr auto; }
+    .drill-row .drill-bar { grid-column:1 / -1; order:3; }
+  }
+
 </style>
 </head>
 <body>
@@ -925,6 +996,17 @@
     <span id="broadcastText"></span>
   </div>
   <button class="broadcast-close" id="btnCloseBroadcast" type="button" title="Dismiss Alert">&times;</button>
+</div>
+
+<!-- EVACUATION DRILL BANNER -->
+<div class="drill-banner" id="drillBanner" role="region" aria-labelledby="drillTitle" hidden>
+  <span class="drill-tag">Drill</span>
+  <div class="drill-body"><strong id="drillTitle"></strong><span id="drillText"></span></div>
+  <div class="drill-btns">
+    <button type="button" class="drill-btn" id="btnDrillSafe" data-drill-open>I'm safe</button>
+    <button type="button" class="drill-btn alt" id="btnDrillWay" data-drill-open data-way="1">Show the way</button>
+    <span class="drill-counted" id="drillCounted" hidden>You are counted</span>
+  </div>
 </div>
 
 <!-- ADVISORY & NETWORK STATUS BAR -->
@@ -1176,6 +1258,48 @@
         <p class="insights-sub">Private: only signed-in staff see these. Delete a request once the student has been helped.</p>
         <div class="clinic-list" id="clinicList"></div>
       </div>
+      <div class="analytics-card drill-staff" id="drillStaffCard" hidden>
+        <h4>&#128680; Evacuation drill <span class="drill-live" id="drillLivePill" hidden>LIVE</span></h4>
+        <p class="insights-sub" id="drillStaffSub">Start a drill and every phone that has the site open shows the evacuation area. Students tap "I'm safe" with only their grade level, so you see a live headcount. No names are saved.</p>
+        <div id="drillIdle">
+          <div class="form-group">
+            <label for="drillKind">Type of drill</label>
+            <select id="drillKind"><option value="Earthquake">Earthquake</option><option value="Fire">Fire</option><option value="Other">Other (evacuation)</option></select>
+          </div>
+          <details class="drill-exp">
+            <summary>Expected headcount (optional)</summary>
+            <div class="drill-exp-grid">
+              <div><label for="drillExp_g7">Grade 7</label><input type="number" id="drillExp_g7" min="0" max="5000" inputmode="numeric" /></div>
+              <div><label for="drillExp_g8">Grade 8</label><input type="number" id="drillExp_g8" min="0" max="5000" inputmode="numeric" /></div>
+              <div><label for="drillExp_g9">Grade 9</label><input type="number" id="drillExp_g9" min="0" max="5000" inputmode="numeric" /></div>
+              <div><label for="drillExp_g10">Grade 10</label><input type="number" id="drillExp_g10" min="0" max="5000" inputmode="numeric" /></div>
+              <div><label for="drillExp_g11">Grade 11</label><input type="number" id="drillExp_g11" min="0" max="5000" inputmode="numeric" /></div>
+              <div><label for="drillExp_g12">Grade 12</label><input type="number" id="drillExp_g12" min="0" max="5000" inputmode="numeric" /></div>
+              <div><label for="drillExp_staff">Teachers and staff</label><input type="number" id="drillExp_staff" min="0" max="5000" inputmode="numeric" /></div>
+            </div>
+            <p class="insights-sub">How many people each group should have. The bars then read "31 of 40".</p>
+          </details>
+          <button type="button" class="btn btn-primary" id="btnDrillStart">Start drill</button>
+        </div>
+        <div id="drillLive" hidden>
+          <div class="drill-big">
+            <div><span class="drill-total" id="drillTotal">0</span><span class="drill-total-lbl" id="drillTotalLbl">checked in</span></div>
+            <div class="drill-timer" id="drillTimer" title="Time since the drill started">00:00</div>
+          </div>
+          <div id="drillBars"></div>
+          <div class="drill-actions"><button type="button" class="btn btn-outline" id="btnDrillEnd">End drill</button></div>
+        </div>
+        <div id="drillDone" hidden>
+          <p class="drill-summary" id="drillSummary"></p>
+          <div id="drillDoneBars"></div>
+          <div class="drill-actions">
+            <button type="button" class="btn btn-primary" id="btnDrillCsv">Download CSV</button>
+            <button type="button" class="btn btn-outline" id="btnDrillClear">Clear check-ins</button>
+            <button type="button" class="btn btn-outline" id="btnDrillNew">Start a new drill</button>
+          </div>
+        </div>
+        <p class="drill-note" id="drillStaffNote" role="status"></p>
+      </div>
       <div class="metrics-grid">
         <div class="metric-card highlight">
           <div class="metric-num" id="mTotal">0</div>
@@ -1348,6 +1472,37 @@
   </div>
 </div>
 
+<div class="modal-overlay" id="safeModal" role="dialog" aria-modal="true" aria-labelledby="safeTitle">
+  <div class="modal-box safe-box">
+    <button type="button" class="modal-x" id="btnSafeX" aria-label="Close">&#10005;</button>
+    <h4 id="safeTitle"><span aria-hidden="true">&#9989;</span> <span>Evacuation check-in</span></h4>
+    <p class="safe-sub">Tap your grade level, then press Count me in. This only counts people. No name is saved.</p>
+    <div id="safeForm">
+      <div class="safe-grades">
+        <label id="safeGradeLabel">Who are you?</label>
+        <div class="chips-grid" id="safeGrades" role="group" aria-labelledby="safeGradeLabel">
+          <div class="chip-item" data-grade="Grade 7" role="button" tabindex="0" aria-pressed="false">Grade 7</div>
+          <div class="chip-item" data-grade="Grade 8" role="button" tabindex="0" aria-pressed="false">Grade 8</div>
+          <div class="chip-item" data-grade="Grade 9" role="button" tabindex="0" aria-pressed="false">Grade 9</div>
+          <div class="chip-item" data-grade="Grade 10" role="button" tabindex="0" aria-pressed="false">Grade 10</div>
+          <div class="chip-item" data-grade="Grade 11" role="button" tabindex="0" aria-pressed="false">Grade 11</div>
+          <div class="chip-item" data-grade="Grade 12" role="button" tabindex="0" aria-pressed="false">Grade 12</div>
+          <div class="chip-item" data-grade="Teacher or staff" role="button" tabindex="0" aria-pressed="false">Teacher or staff</div>
+        </div>
+      </div>
+      <p class="safe-msg" id="safeMsg" role="status" aria-live="polite"></p>
+      <button type="button" class="submit-btn" id="btnSafeSend" disabled>Count me in</button>
+      <p class="safe-note">This is only a headcount signal. Your teacher's roll call still comes first.</p>
+    </div>
+    <div class="safe-done" id="safeDone" role="status" hidden>
+      <h5>You are counted</h5>
+      <p>Stay at the evacuation area until a teacher says it is safe to go back.</p>
+    </div>
+    <p class="safe-way" id="safeWay">Go to the evacuation area, shown on the map.</p>
+    <div id="safeMapRoot" data-no-i18n></div>
+  </div>
+</div>
+
 <div class="modal-overlay" id="clinicModal" role="dialog" aria-modal="true" aria-labelledby="clinicTitle">
   <div class="modal-box clinic-box">
     <button type="button" class="modal-x" id="btnClinicX" aria-label="Close">&#10005;</button>
@@ -1403,6 +1558,7 @@
 <div class="minibar" id="miniBar">
   <button type="button" class="mb-menu" id="btnMenu2" aria-label="Open menu" tabindex="-1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <img id="miniLogo" alt="" width="30" height="30"><strong>SafeCampus</strong>
+  <button type="button" class="mb-safe" id="mbSafe" data-drill-open hidden>I'm safe</button>
   <a class="mb-report" href="#reportCard" tabindex="-1">+ Report</a>
 </div>
 <div class="menu-backdrop" id="menuBackdrop"></div>
@@ -1437,6 +1593,7 @@
     <button class="btn btn-lite" id="btnToggleDataSaver" type="button" title="Toggle Low-Data Mode for slow signal">&#9889; Data Saver: OFF</button>
     <p class="menu-hint">Hides photos and the cover to use less data on slow signal.</p>
     <div class="menu-sec">Quick help</div>
+    <button type="button" class="menu-link" id="menuSafe" data-drill-open hidden>&#9989; I'm safe (drill) <b>&#8250;</b></button>
     <button type="button" class="menu-link" data-clinic-open>&#129658; I don't feel well <b>&#8250;</b></button>
     <a class="menu-link" href="tel:09171237233">&#128222; DRRM Hotline <b>0917-123-7233</b></a>
     <a class="menu-link" href="tel:122">&#128680; QC Emergency <b>122</b></a>
@@ -2104,10 +2261,12 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
       showToast(`🔓 Signed in as ${user.email}`);
       startContactsListener();
       startClinicListener();
+      try { if (typeof window.__dr === 'function') window.__dr(true); } catch (e) { /* the drill card is optional */ }
     } else {
       isAdmin = false;
       stopContacts();
       stopClinicListener();
+      try { if (typeof window.__dr === 'function') window.__dr(false); } catch (e) { /* the drill card is optional */ }
     }
     updateAdminBtnUI();
     renderFeed();
@@ -4180,7 +4339,30 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
  "Report a hazard here": "Mag-report ng panganib dito",
  "open report": "bukas na report",
  "open reports": "bukas na report",
- "more reports": "iba pa"
+ "more reports": "iba pa",
+ "Drill": "Drill",
+ "Earthquake drill in progress": "May earthquake drill ngayon",
+ "Fire drill in progress": "May fire drill ngayon",
+ "Evacuation drill in progress": "May evacuation drill ngayon",
+ "Drop, cover and hold on. When the shaking stops, walk to the evacuation area.": "Drop, cover, at hold on. Kapag tumigil na ang pagyanig, maglakad papunta sa evacuation area.",
+ "Leave the room calmly. Do not run. Walk to the evacuation area.": "Lumabas nang mahinahon. Huwag tumakbo. Maglakad papunta sa evacuation area.",
+ "Follow your teacher to the evacuation area.": "Sumunod sa teacher papunta sa evacuation area.",
+ "I'm safe": "Ligtas ako",
+ "Show the way": "Ituro ang daan",
+ "You are counted": "Nabilang ka na",
+ "✅ I'm safe (drill)": "✅ Ligtas ako (drill)",
+ "Evacuation check-in": "Check-in sa evacuation",
+ "Tap your grade level, then press Count me in. This only counts people. No name is saved.": "I-tap ang grade level mo, tapos pindutin ang Bilangin ako. Bilang lang ng tao ito. Walang pangalan na sine-save.",
+ "Who are you?": "Sino ka?",
+ "Teacher or staff": "Guro o staff",
+ "Count me in": "Bilangin ako",
+ "This is only a headcount signal. Your teacher's roll call still comes first.": "Pang-bilang lang ito. Mas mahalaga pa rin ang roll call ng teacher mo.",
+ "Stay at the evacuation area until a teacher says it is safe to go back.": "Manatili sa evacuation area hanggang sabihin ng teacher na ligtas nang bumalik.",
+ "Go to the evacuation area, shown on the map.": "Pumunta sa evacuation area na nasa mapa.",
+ "No signal. Your check-in was not sent. Tell the teacher at the evacuation area.": "Walang signal. Hindi naipadala ang check-in mo. Sabihin sa teacher sa evacuation area.",
+ "Not sent. Tell the teacher at the evacuation area.": "Hindi naipadala. Sabihin sa teacher sa evacuation area.",
+ "The drill has ended.": "Tapos na ang drill.",
+ "A drill has started. Check the banner at the top.": "May drill na. Tingnan ang banner sa itaas."
 };
   const FIL_STATUS = {"Open": "Hindi pa naaayos", "In Progress": "Inaayos na", "Resolved": "Naayos na"};
   const FIL_PATTERNS = [
@@ -4198,7 +4380,7 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
     [/^Please wait (\d+) seconds? before sending another request\.$/, (m) => `Maghintay ka muna ng ${m[1]} segundo bago mag-send ulit.`]
   ];
   // Never translated: staff tools, text people type (descriptions, broadcast), and the language controls themselves.
-  const I18N_SKIP = '#adminModal,#clinicStaffCard,#pillPast,#insightsCard,#monthlyOverlay,.admin-actions,#btnExportCSV,#btnAdminAuth,#broadcastText,[data-no-i18n],script,style,textarea,.report-body,.similar-text span,.report-title span:nth-child(2)';
+  const I18N_SKIP = '#adminModal,#clinicStaffCard,#drillStaffCard,#pillPast,#insightsCard,#monthlyOverlay,.admin-actions,#btnExportCSV,#btnAdminAuth,#broadcastText,[data-no-i18n],script,style,textarea,.report-body,.similar-text span,.report-title span:nth-child(2)';
   const I18N_ATTRS = ['placeholder', 'aria-label', 'title', 'alt'];
   const I18N_SKIP_ATTR = I18N_SKIP.replace(',textarea', ''); // a textarea's own hint text (placeholder) is translated; what people type is never touched
   let lang = 'en';
@@ -4540,6 +4722,324 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
     } else { visible = true; }
     new MutationObserver(() => refresh()).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] }); // language switch: redraw in the new language
     refresh();
+  })();
+
+  // EVACUATION DRILL: staff start a drill; every open phone shows a banner and the evacuation area on the map.
+  // A student taps "I'm safe" and picks ONLY a grade level. The check-in is { drillId, grade, createdAt }: no name, no place.
+  // The headcount is a signal for staff. The teacher's roll call still comes first.
+  (function evacuationDrill() {
+    const $ = (id) => document.getElementById(id);
+    const banner = $('drillBanner'), modal = $('safeModal');
+    if (!banner || !modal || !window.SCMap || !db) return;
+    const GRADES = ['Grade 7', 'Grade 8', 'Grade 9', 'Grade 10', 'Grade 11', 'Grade 12', 'Teacher or staff'];
+    const GKEYS = ['g7', 'g8', 'g9', 'g10', 'g11', 'g12', 'staff'];
+    const KINDS = ['Earthquake', 'Fire', 'Other'];
+    const TEXTS = {
+      Earthquake: ['Earthquake drill in progress', 'Drop, cover and hold on. When the shaking stops, walk to the evacuation area.'],
+      Fire: ['Fire drill in progress', 'Leave the room calmly. Do not run. Walk to the evacuation area.'],
+      Other: ['Evacuation drill in progress', 'Follow your teacher to the evacuation area.']
+    };
+    const KEY = 'sc-drill-in', EXP_KEY = 'sc-drill-exp';
+    const drillRef = doc(db, 'settings', 'drill');
+    const tr = (s) => { if (lang !== 'fil') return s; const o = lookupFil(s); return o === null ? s : o; };
+
+    let drill = null, first = true, rec = null, grade = '', sending = false;
+    let opener = null, api = null, mountedLang = null, downOnBackdrop = false, startedHere = '';
+
+    function num(v, max) { v = Number(v); return (Number.isFinite(v) && v >= 0) ? Math.min(Math.floor(v), max || 20000) : 0; }
+    function normalize(x) { // whatever is stored is treated as untrusted text
+      if (!x || typeof x !== 'object') return null;
+      const id = (typeof x.id === 'string' && SAFE_ID.test(x.id)) ? x.id : '';
+      if (!id) return null;
+      const exp = (x.expected && typeof x.expected === 'object') ? x.expected : {};
+      const by = (x.byGrade && typeof x.byGrade === 'object') ? x.byGrade : {};
+      const out = { id, active: x.active === true, kind: KINDS.includes(x.kind) ? x.kind : 'Other', startedMs: toMillis(x.startedAt) || 0, endedMs: toMillis(x.endedAt) || 0, expected: {}, byGrade: {}, total: num(x.total), durationSec: num(x.durationSec, 86400) };
+      GKEYS.forEach((k) => { out.expected[k] = num(exp[k], 5000); out.byGrade[k] = num(by[k]); });
+      return out;
+    }
+
+    // ---------- this phone's own check-in record (kept only for the current drill) ----------
+    function randHex() {
+      const a = new Uint8Array(8);
+      if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(a); else for (let i = 0; i < a.length; i++) a[i] = Math.floor(Math.random() * 256);
+      return Array.from(a, (b) => b.toString(16).padStart(2, '0')).join('');
+    }
+    function loadRec() {
+      try {
+        const x = JSON.parse(localStorage.getItem(KEY) || 'null');
+        if (x && typeof x.d === 'string' && typeof x.t === 'string') return { d: x.d, t: x.t, done: x.done === true, tried: x.tried === true };
+      } catch (e) { /* storage blocked: this visit still works */ }
+      return null;
+    }
+    function saveRec() { try { localStorage.setItem(KEY, JSON.stringify(rec)); } catch (e) { /* not saved */ } }
+    function recFor(id) { // a new drill gets a new random code, so one phone cannot be followed from drill to drill
+      if (!rec || rec.d !== id) rec = loadRec();
+      if (!rec || rec.d !== id) rec = { d: id, t: randHex(), done: false, tried: false };
+      return rec;
+    }
+    function counted() { return !!(drill && drill.active && recFor(drill.id).done); }
+
+    // ---------- banner ----------
+    function renderBanner() {
+      const on = !!(drill && drill.active);
+      document.body.classList.toggle('drill-on', on);
+      banner.hidden = !on;
+      ['mbSafe', 'menuSafe'].forEach((id) => { const b = $(id); if (b) b.hidden = !on || counted(); });
+      if (!on) return;
+      const k = drill.kind + '|' + drill.id;
+      if (banner.dataset.k !== k) { banner.dataset.k = k; const t = TEXTS[drill.kind]; $('drillTitle').textContent = t[0]; $('drillText').textContent = t[1]; }
+      const c = counted();
+      $('btnDrillSafe').hidden = c;
+      $('drillCounted').hidden = !c;
+    }
+
+    // ---------- check-in window ----------
+    function say(text, isErr) { const m = $('safeMsg'); m.textContent = text || ''; m.classList.toggle('err', !!isErr); }
+    function setGrade(g) {
+      grade = GRADES.includes(g) ? g : '';
+      document.querySelectorAll('#safeGrades .chip-item').forEach((c) => { const on = c.dataset.grade === grade; c.classList.toggle('active', on); c.setAttribute('aria-pressed', String(on)); });
+      $('btnSafeSend').disabled = !grade || sending;
+    }
+    function paintModal() {
+      const c = counted();
+      $('safeForm').hidden = c;
+      $('safeDone').hidden = !c;
+    }
+    function mountMap() { // drawn when the window opens, so the page loads as fast as before
+      const root = $('safeMapRoot');
+      if (api && mountedLang === lang) { api.select('EVAC'); return; }
+      if (api && api.destroy) api.destroy();
+      root.innerHTML = '';
+      mountedLang = lang;
+      api = window.SCMap.mount(root, { t: tr });
+      api.select('EVAC');
+    }
+    function openSafe(btn) {
+      if (!drill || !drill.active) { showToast('The drill has ended.'); return; }
+      const menuClose = $('btnMenuClose');
+      if (document.body.classList.contains('menu-open') && menuClose) menuClose.click();
+      opener = btn || null;
+      say('');
+      paintModal();
+      setGrade(grade);
+      modal.classList.add('active');
+      document.body.classList.add('safe-open');
+      mountMap(); // after the window is visible, so the map measures its real width
+      const way = !!(btn && btn.dataset && btn.dataset.way);
+      setTimeout(() => {
+        if (way) { const w = $('safeWay'); if (w && w.scrollIntoView) w.scrollIntoView({ block: 'start' }); }
+        const target = way ? $('btnSafeX') : (counted() ? $('btnSafeX') : document.querySelector('#safeGrades .chip-item'));
+        if (target) target.focus({ preventScroll: true });
+      }, 30);
+    }
+    function closeSafe() {
+      if (!modal.classList.contains('active')) return;
+      modal.classList.remove('active');
+      document.body.classList.remove('safe-open');
+      const canFocus = (el) => !!(el && !el.hidden && el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden');
+      const back = canFocus(opener) ? opener : (canFocus($('btnDrillWay')) ? $('btnDrillWay') : null); // the button that opened it may have turned into "You are counted"
+      if (back) back.focus();
+    }
+    async function sendCheckin() {
+      if (sending) return;
+      if (!drill || !drill.active) { closeSafe(); showToast('The drill has ended.'); return; }
+      if (!GRADES.includes(grade)) return;
+      if (counted()) { paintModal(); return; }
+      if (!navigator.onLine) { say('No signal. Your check-in was not sent. Tell the teacher at the evacuation area.', true); return; }
+      const d = drill, r = recFor(d.id), retry = r.tried;
+      sending = true; $('btnSafeSend').disabled = true; say('');
+      r.tried = true; saveRec();
+      try {
+        // the same id is used again on a retry, so a slow first try and a second press can never count one phone twice
+        const ref = doc(db, 'drillCheckins', d.id + '_' + r.t);
+        await Promise.race([
+          setDoc(ref, { drillId: d.id, grade, createdAt: serverTimestamp() }),
+          new Promise((_, no) => setTimeout(() => no(Object.assign(new Error('timeout'), { code: 'timeout' })), 8000))
+        ]);
+        r.done = true; saveRec();
+      } catch (err) {
+        // a refused retry on a drill that is still running means the first try did arrive
+        if (retry && err && err.code === 'permission-denied' && drill && drill.active && drill.id === d.id) { r.done = true; saveRec(); }
+        else {
+          console.warn('Drill check-in failed:', err);
+          sending = false;
+          say(err && err.code === 'timeout' ? 'Not sent. Tell the teacher at the evacuation area.' : 'Not sent. Tell the teacher at the evacuation area.', true);
+          setGrade(grade);
+          return;
+        }
+      }
+      sending = false;
+      say('');
+      paintModal(); renderBanner(); setGrade(grade);
+      const x = $('btnSafeX'); if (x) x.focus({ preventScroll: true });
+    }
+
+    document.querySelectorAll('[data-drill-open]').forEach((b) => b.addEventListener('click', () => openSafe(b)));
+    $('btnSafeX').addEventListener('click', closeSafe);
+    modal.addEventListener('pointerdown', (e) => { downOnBackdrop = (e.target === modal); }); // a drag that ends outside the box must not close it
+    modal.addEventListener('click', (e) => { if (e.target === modal && downOnBackdrop) closeSafe(); downOnBackdrop = false; });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSafe(); });
+    document.querySelectorAll('#safeGrades .chip-item').forEach((c) => {
+      const pick = () => { setGrade(c.dataset.grade); say(''); };
+      c.addEventListener('click', pick);
+      c.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+    });
+    $('btnSafeSend').addEventListener('click', sendCheckin);
+    new MutationObserver(() => { if (modal.classList.contains('active')) mountMap(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+
+    // ---------- the drill switch: everyone listens, only staff write ----------
+    function setDrill(next) {
+      const was = drill;
+      drill = next;
+      renderBanner();
+      if (!first && drill && drill.active && (!was || !was.active || was.id !== drill.id) && drill.id !== startedHere) showToast('A drill has started. Check the banner at the top.');
+      if (modal.classList.contains('active') && (!drill || !drill.active)) { closeSafe(); showToast('The drill has ended.'); }
+      else if (modal.classList.contains('active')) paintModal();
+      first = false;
+      staffSync();
+    }
+    try {
+      onSnapshot(drillRef, (snap) => setDrill(snap.exists() ? normalize(snap.data()) : null), (err) => console.warn('Could not read the drill status:', err));
+    } catch (e) { console.warn('Drill listener failed:', e); }
+
+    // ---------- staff card ----------
+    let staff = false, stopCounts = null, countId = '', counts = { total: 0, by: {} }, forgetId = '', timer = 0, firstSeen = {};
+    const note = (t, isErr) => { const n = $('drillStaffNote'); if (n) { n.textContent = t || ''; n.classList.toggle('err', !!isErr); } };
+    const zero = () => { const by = {}; GKEYS.forEach((k) => { by[k] = 0; }); return by; };
+    function startMs() { return drill ? (drill.startedMs || (firstSeen[drill.id] = firstSeen[drill.id] || Date.now())) : 0; }
+    function mmss(sec) {
+      sec = Math.max(0, Math.floor(sec));
+      const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60, p = (n) => String(n).padStart(2, '0');
+      return (h ? h + ':' : '') + p(m) + ':' + p(s);
+    }
+    function barsHtml(by, exp) {
+      const max = Math.max(1, ...GKEYS.map((k) => by[k]));
+      return GKEYS.map((k, i) => {
+        const n = by[k], e = exp[k];
+        const pct = e > 0 ? Math.min(100, Math.round(n / e * 100)) : Math.round(n / max * 100);
+        return '<div class="drill-row' + (e > 0 && n > e ? ' over' : '') + '"><span>' + GRADES[i] + '</span><div class="drill-bar"><i style="width:' + pct + '%"></i></div><span class="drill-gn">' + n + (e > 0 ? ' of ' + e : '') + '</span></div>';
+      }).join('');
+    }
+    function sum(o) { return GKEYS.reduce((a, k) => a + o[k], 0); }
+    function view() { return !drill || (!drill.active && forgetId === drill.id) ? 'idle' : (drill.active ? 'live' : 'done'); }
+    function tick() { const t = $('drillTimer'); if (t && drill && drill.active) t.textContent = mmss((Date.now() - startMs()) / 1000); }
+    function renderStaff() {
+      const card = $('drillStaffCard');
+      if (!card) return;
+      card.hidden = !staff;
+      if (!staff) return;
+      const v = view();
+      $('drillIdle').hidden = v !== 'idle';
+      $('drillLive').hidden = v !== 'live';
+      $('drillDone').hidden = v !== 'done';
+      $('drillLivePill').hidden = v !== 'live';
+      if (v === 'live') {
+        const exp = drill.expected, et = sum(exp);
+        $('drillTotal').textContent = String(counts.total);
+        $('drillTotalLbl').textContent = et > 0 ? 'of ' + et + ' checked in' : 'checked in';
+        $('drillBars').innerHTML = barsHtml(counts.by, exp);
+        tick();
+        if (!timer) timer = setInterval(tick, 1000);
+      } else {
+        if (timer) { clearInterval(timer); timer = 0; }
+        if (v === 'done') {
+          const et = sum(drill.expected), when = drill.startedMs ? new Date(drill.startedMs).toLocaleString('en-PH', { dateStyle: 'medium', timeStyle: 'short' }) : '';
+          $('drillSummary').textContent = drill.kind + ' drill' + (when ? ', ' + when : '') + ' \u00B7 ' + mmss(drill.durationSec) + ' \u00B7 ' + drill.total + (et > 0 ? ' of ' + et : '') + ' checked in';
+          $('drillDoneBars').innerHTML = barsHtml(drill.byGrade, drill.expected);
+        }
+      }
+    }
+    function stopCountListener() { if (stopCounts) { stopCounts(); stopCounts = null; } countId = ''; counts = { total: 0, by: zero() }; }
+    function startCountListener() {
+      if (!staff || !drill || !drill.active) { stopCountListener(); return; } // the final numbers of an ended drill are stored on the drill itself
+      if (stopCounts && countId === drill.id) return;
+      stopCountListener();
+      const id = countId = drill.id;
+      try {
+        stopCounts = onSnapshot(query(collection(db, 'drillCheckins'), where('drillId', '==', id)), (snap) => {
+          const by = zero(); let total = 0;
+          snap.docs.forEach((d) => {
+            const x = d.data() || {};
+            const i = (x.drillId === id) ? GRADES.indexOf(x.grade) : -1; // only known grade names count
+            if (i < 0) return;
+            by[GKEYS[i]]++; total++;
+          });
+          counts = { total, by };
+          note('');
+          renderStaff();
+        }, (err) => { console.warn('Could not read drill check-ins:', err); note('Could not read the check-ins. Check that the new rules are published (drillCheckins).', true); });
+      } catch (e) { console.warn('Drill count listener failed:', e); }
+    }
+    function staffSync() { if (staff) startCountListener(); else stopCountListener(); renderStaff(); }
+    window.__dr = (v) => { staff = !!v; if (!staff) note(''); staffSync(); };
+
+    // remembered expected numbers (this browser only)
+    function loadExp() { try { return JSON.parse(localStorage.getItem(EXP_KEY) || '{}') || {}; } catch (e) { return {}; } }
+    (function fillExp() { const s = loadExp(); GKEYS.forEach((k) => { const el = $('drillExp_' + k); if (el && Number.isFinite(Number(s[k])) && Number(s[k]) > 0) el.value = String(Math.min(5000, Math.floor(Number(s[k])))); }); })();
+    function readExp() { const e = {}; GKEYS.forEach((k) => { const el = $('drillExp_' + k); e[k] = el ? num(el.value, 5000) : 0; }); return e; }
+
+    $('btnDrillStart').addEventListener('click', async () => {
+      if (!staff) return;
+      if (!navigator.onLine) { note('You are offline. The drill was not started.', true); return; }
+      const kind = KINDS.includes($('drillKind').value) ? $('drillKind').value : 'Other';
+      if (!confirm('Start the ' + (kind === 'Other' ? 'evacuation' : kind.toLowerCase()) + ' drill now? Every phone that has the site open will show the drill banner.')) return;
+      const expected = readExp();
+      try { localStorage.setItem(EXP_KEY, JSON.stringify(expected)); } catch (e) { /* not saved */ }
+      const id = 'd' + Date.now().toString(36) + randHex().slice(0, 4);
+      $('btnDrillStart').disabled = true;
+      startedHere = id; // the person who pressed Start does not need a pop-up about it
+      try {
+        await setDoc(drillRef, { active: true, id, kind, startedAt: serverTimestamp(), expected });
+        note('');
+      } catch (err) { console.warn('Could not start the drill:', err); note('Could not start the drill. Try again.', true); }
+      $('btnDrillStart').disabled = false;
+    });
+    $('btnDrillEnd').addEventListener('click', async () => {
+      if (!staff || !drill || !drill.active) return;
+      if (!navigator.onLine) { note('You are offline. The drill was not ended.', true); return; }
+      if (!confirm('End the drill? Phones will stop showing the banner and no more check-ins are accepted.')) return;
+      const by = Object.assign({}, counts.by);
+      $('btnDrillEnd').disabled = true;
+      try {
+        await updateDoc(drillRef, { active: false, endedAt: serverTimestamp(), total: sum(by), byGrade: by, durationSec: Math.max(0, Math.round((Date.now() - startMs()) / 1000)) });
+        note('');
+      } catch (err) { console.warn('Could not end the drill:', err); note('Could not end the drill. Try again.', true); }
+      $('btnDrillEnd').disabled = false;
+    });
+    $('btnDrillNew').addEventListener('click', () => { if (drill) forgetId = drill.id; note(''); renderStaff(); });
+    $('btnDrillCsv').addEventListener('click', () => {
+      if (!staff || !drill || drill.active) return;
+      const when = drill.startedMs ? new Date(drill.startedMs) : null;
+      const rows = [['Drill', drill.kind], ['Date', when ? when.toISOString().slice(0, 10) : ''], ['Duration (mm:ss)', mmss(drill.durationSec)], [], ['Group', 'Expected', 'Checked in']];
+      GKEYS.forEach((k, i) => rows.push([GRADES[i], drill.expected[k] || '', drill.byGrade[k]]));
+      rows.push(['Total', sum(drill.expected) || '', drill.total]);
+      const text = rows.map((r) => r.map((c) => typeof c === 'number' ? String(c) : csvText(c)).join(',')).join('\n'); // counts are plain numbers, words go through the formula-safe writer
+      const url = URL.createObjectURL(new Blob(['\ufeff' + text], { type: 'text/csv;charset=utf-8;' }));
+      const a = document.createElement('a');
+      a.setAttribute('href', url);
+      a.setAttribute('download', 'MAHS_SafeCampus_Drill_' + (when ? when.toISOString().slice(0, 10) : 'summary') + '.csv');
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+      showToast('Drill summary downloaded.');
+    });
+    $('btnDrillClear').addEventListener('click', async () => {
+      if (!staff || !drill || drill.active) return;
+      if (!navigator.onLine) { note('You are offline. Nothing was deleted.', true); return; }
+      if (!confirm('Delete the individual check-ins of this drill? The summary numbers above stay.')) return;
+      const id = drill.id;
+      $('btnDrillClear').disabled = true;
+      try {
+        const snap = await getDocs(query(collection(db, 'drillCheckins'), where('drillId', '==', id)));
+        const refs = snap.docs.map((d) => d.ref);
+        for (let i = 0; i < refs.length; i += 400) {
+          const batch = writeBatch(db);
+          refs.slice(i, i + 400).forEach((r) => batch.delete(r));
+          await batch.commit();
+        }
+        note(refs.length + ' check-in' + (refs.length === 1 ? '' : 's') + ' deleted.');
+      } catch (err) { console.warn('Could not delete the check-ins:', err); note('Could not delete the check-ins. Try again.', true); }
+      $('btnDrillClear').disabled = false;
+    });
   })();
 </script>
 
