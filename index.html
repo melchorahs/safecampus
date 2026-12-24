@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>SafeCampus — Melchora Aquino High School</title>
 
-<script>(function(){var d=document.documentElement,t="auto",p={};try{t=localStorage.getItem("sc-theme")||"auto";p=JSON.parse(localStorage.getItem("sc-prefs")||"{}");}catch(e){}if(t==="auto"){try{t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}catch(e){t="light";}}d.setAttribute("data-theme",t);if(p.text)d.setAttribute("data-text",p.text);if(p.cover===false)d.classList.add("no-cover");if(p.calm)d.classList.add("calm");})();</script>
+<script>(function(){var d=document.documentElement,t="auto",p={};try{t=localStorage.getItem("sc-theme")||"auto";p=JSON.parse(localStorage.getItem("sc-prefs")||"{}");}catch(e){}if(t==="auto"){try{t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}catch(e){t="light";}}d.setAttribute("data-theme",t);if(p.text)d.setAttribute("data-text",p.text);if(p.cover===false)d.classList.add("no-cover");if(p.calm)d.classList.add("calm");var hc=p.contrast;if(hc===undefined){try{hc=matchMedia("(prefers-contrast: more)").matches;}catch(e){hc=false;}}if(hc)d.classList.add("hc");if(!window.__noTabs){var m={home:"home",report:"report",reportCard:"report",map:"map",hazMapCard:"map",reports:"reports",trackBlock:"reports"},tab="home";if(/[?&](building|location)=/.test(location.search))tab="report";var h=location.hash.slice(1);if(m.hasOwnProperty(h))tab=m[h];d.setAttribute("data-tab",tab);}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -31,7 +31,7 @@
 
 <style>
   :root {
-    --bg:#f5f6f8; --paper:#fff; --ink:#111418; --muted:#6b7280; --faint:#9aa1ad; --line:#e8eaee; --fill:#f1f2f5; --accent:#1a34b0; --accent-fill:#1a34b0; --accent-hover:#132a9b; --accent-soft:#e9edff; --fill-2:#e7e9ee; --hover:#fafbfc; --line-2:#d3d7de; --red-ink:#c4262b; --green-ink:#1a7f4b; --amber-ink:#9a5b00; --red-hover:#fbd9d9; --on-ink:#fff; color-scheme:light;
+    --bg:#f5f6f8; --paper:#fff; --ink:#111418; --muted:#6b7280; --faint:#9aa1ad; --line:#e8eaee; --fill:#f1f2f5; --accent:#1a34b0; --accent-fill:#1a34b0; --accent-hover:#132a9b; --accent-soft:#e9edff; --fill-2:#e7e9ee; --hover:#fafbfc; --line-2:#d3d7de; --red-ink:#c4262b; --green-ink:#166a3e; --amber-ink:#9a5b00; --red-hover:#fbd9d9; --on-ink:#fff; color-scheme:light;
     --red-500:#e5484d; --red-100:#fdecec; --amber-500:#e8930c; --amber-100:#fff3dc; --emerald-500:#2f9e6b; --emerald-100:#e4f5ec;
     --navy-900:#111418; --navy-800:#111418; --navy-600:#1a34b0; --gold-500:#1a34b0; --gold-400:#1a34b0;
     --text-primary:#111418; --text-secondary:#5b6270; --text-muted:#9aa1ad; --border:#e8eaee; --radius-md:12px; --radius-lg:24px;
@@ -87,7 +87,7 @@
   .info-hub-item strong { display:block; color:var(--ink); font-size:.8rem; font-weight:600; }
   .hotline-strip { max-width:1180px; margin:14px auto 0; padding:0 24px; font-size:.8rem; display:flex; flex-wrap:wrap; align-items:center; gap:8px 20px; color:var(--muted); }
   .hotline-chip { font-weight:600; color:var(--ink); }
-  .hotline-chip span { color:var(--red-500); }
+  .hotline-chip span { color:var(--red-ink); }
 
   .container { max-width:1180px; margin:36px auto 72px; padding:0 24px; }
   .grid-layout { display:grid; grid-template-columns:420px 1fr; gap:24px; align-items:start; }
@@ -576,7 +576,7 @@
     --bg:#f2f5ff; --paper:#fff; --ink:#0f1733; --muted:#5a6486; --faint:#97a0bd; --line:#e3e8f6; --fill:#eff2fc; --fill-2:#e3e8f8; --hover:#f6f8ff; --line-2:#d3daf0;
     --accent:#2447e6; --accent-fill:#2447e6; --accent-hover:#1a37c0; --accent-soft:#e6ecff;
     --gold:#f7b92f; --gold-2:#ffd36b; --on-gold:#2b1d00; --on-ink:#fff;
-    --text-primary:#0f1733; --text-secondary:#4b5578; --text-muted:#97a0bd; --border:#e3e8f6;
+    --text-primary:#0f1733; --text-secondary:#4b5578; --text-muted:#5f6a8c; --border:#e3e8f6;
     --navy-900:#0f1733; --navy-800:#0f1733; --navy-600:#2447e6; --gold-500:#2447e6; --gold-400:#2447e6;
     --radius-md:14px; --radius-lg:28px;
     --shadow-sm:0 1px 2px rgba(15,23,51,.05), 0 2px 10px rgba(36,71,230,.05);
@@ -587,7 +587,7 @@
   html[data-theme="dark"] {
     --bg:#0a0e1f; --paper:#131a33; --ink:#eef1ff; --muted:#a0aaca; --faint:#6c769a; --line:#222a4a; --fill:#1a2243; --fill-2:#242d54; --hover:#1a2244; --line-2:#323c66;
     --accent:#8fa5ff; --accent-fill:#3f5df0; --accent-hover:#5a76ff; --accent-soft:#1c2650;
-    --on-ink:#0a0e1f; --text-primary:#eef1ff; --text-secondary:#b4bddb; --text-muted:#6c769a; --border:#222a4a;
+    --on-ink:#0a0e1f; --text-primary:#eef1ff; --text-secondary:#b4bddb; --text-muted:#8f9ac0; --border:#222a4a;
     --navy-900:#eef1ff; --navy-800:#eef1ff; --navy-600:#8fa5ff; --gold-500:#8fa5ff; --gold-400:#8fa5ff;
     --shadow-sm:0 1px 2px rgba(0,0,0,.3); --shadow-md:0 10px 34px rgba(0,0,0,.4);
     --hero-1:#0a1250; --hero-2:#2a45c8; --bar:#070b1c;
@@ -985,9 +985,189 @@
     .drill-row .drill-bar { grid-column:1 / -1; order:3; }
   }
 
+  /* ---- fast report: start buttons + voice typing ---- */
+  .quick { margin:0 0 18px; padding:14px; border-radius:20px; background:var(--accent-soft); border:1px solid var(--line); }
+  .quick-title { margin:0; font-size:.98rem; font-weight:800; }
+  .quick-sub { margin:2px 0 10px; font-size:.78rem; color:var(--muted); }
+  .quick-tiles { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+  .qk { position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:2px; min-height:92px; padding:12px 10px 10px; border-radius:16px; border:1.5px solid var(--line); background:var(--paper); color:var(--ink); font:inherit; text-align:left; cursor:pointer; min-width:0; transition:border-color .15s, background .15s, transform .1s; }
+  .qk:hover { border-color:var(--accent); }
+  .qk:active { transform:scale(.98); }
+  .qk:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  .qk-ic { font-size:1.35rem; line-height:1; margin-bottom:4px; }
+  .qk-t { font-size:.82rem; font-weight:800; line-height:1.2; overflow-wrap:break-word; }
+  .qk-s { font-size:.72rem; color:var(--muted); line-height:1.25; max-width:100%; overflow:hidden; text-overflow:ellipsis; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow-wrap:break-word; }
+  .qk-s[hidden] { display:none; }
+  .qk.done { border-color:var(--emerald-500); background:var(--emerald-100); }
+  .qk.done::after { content:"\2713"; position:absolute; top:8px; right:9px; width:20px; height:20px; border-radius:50%; background:var(--emerald-500); color:#fff; font-size:.78rem; font-weight:800; display:grid; place-items:center; }
+  .qk.next { border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft), 0 0 0 4.5px var(--accent); }
+  .qk.listening { border-color:var(--red-500); background:var(--red-100); }
+  .qk.listening .qk-ic { animation:qkPulse 1.1s ease-in-out infinite; }
+  @keyframes qkPulse { 0%,100% { transform:scale(1); } 50% { transform:scale(1.25); } }
+  html.calm .qk.listening .qk-ic, html.calm .voice-btn.on span:first-child { animation:none; }
+  @media (prefers-reduced-motion: reduce) { .qk.listening .qk-ic, .voice-btn.on span:first-child { animation:none; } }
+  .quick-next { margin:10px 2px 0; font-size:.82rem; font-weight:700; }
+  .desc-head { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:6px; }
+  .desc-head label { margin:0; }
+  .voice-btn { display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:0 16px; border-radius:999px; border:1.5px solid var(--accent); background:var(--paper); color:var(--accent); font:inherit; font-size:.86rem; font-weight:800; cursor:pointer; }
+  .voice-btn[hidden], .voice-note[hidden] { display:none; }
+  .voice-btn.on { background:var(--red-500); border-color:var(--red-500); color:#fff; }
+  .voice-btn.on span:first-child { animation:qkPulse 1.1s ease-in-out infinite; }
+  .voice-btn:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  .voice-note { margin:6px 0 0; font-size:.74rem; color:var(--muted); }
+  .voice-msg { margin:6px 0 0; min-height:1.1em; font-size:.82rem; font-weight:700; }
+  .voice-msg.err { color:var(--red-ink); }
+  @media (max-width:400px) { .quick { padding:12px 10px; } .qk { padding:10px 7px 8px; min-height:96px; } .qk-t { font-size:.76rem; } .qk-s { font-size:.7rem; } }
+  @media (max-width:340px) { .quick-tiles { gap:6px; } .qk { padding:10px 6px 8px; } .qk-t { font-size:.72rem; } .qk-s { font-size:.66rem; } }
+
+  /* ---- polish: skip link, huge text, high contrast, tour, install, skeleton ---- */
+  html { scroll-behavior:smooth; }
+  html.calm { scroll-behavior:auto; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
+  button, a, .chip-item, .qk, .sev-btn, .seg button { -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+  .skip-link { position:fixed; left:12px; top:-80px; z-index:2000; padding:12px 18px; border-radius:12px; background:var(--ink); color:var(--paper); font-weight:800; font-size:.9rem; text-decoration:none; transition:top .15s; }
+  .skip-link:focus { top:12px; outline:3px solid var(--accent); outline-offset:2px; }
+  html[data-text="xl"] { font-size:20px; }
+  .seg.seg4 button { font-size:.74rem; padding:9px 2px; }
+  .sr-only-p { position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+  html.hc { --ink:#000; --muted:#222833; --faint:#2f3542; --text-muted:#2f3542; --text-secondary:#1c2230; --text-primary:#000; --line:#4a5160; --border:#4a5160; --accent:#0b1f9e; --accent-fill:#0b1f9e; --accent-hover:#08157a; --accent-soft:#dde3ff; --bg:#fff; --paper:#fff; --fill:#eef0f4; --fill-2:#dfe3ea; --green-ink:#064a2e; --red-ink:#8a0f14; }
+  html.hc[data-theme="dark"] { --ink:#fff; --muted:#e6e9f0; --faint:#d3d7e0; --text-muted:#d3d7e0; --text-secondary:#eef0f5; --text-primary:#fff; --line:#a9b0bf; --border:#a9b0bf; --accent:#b6c3ff; --accent-fill:#3a55f0; --accent-hover:#5a72ff; --accent-soft:#1b2347; --bg:#000; --paper:#0b0d12; --fill:#1b1f29; --fill-2:#2a2f3c; --green-ink:#9af0c6; --red-ink:#ffb4b7; }
+  html.hc body::before { display:none; }
+  html.hc .cover { display:none; }
+  html.hc .card, html.hc .modal-box, html.hc .quick, html.hc .qk, html.hc .chip-item, html.hc .btn, html.hc .mapbtn, html.hc .sev-btn, html.hc .upload-area, html.hc .track-block, html.hc .drill-btn:not(.alt) { border:2px solid var(--line); }
+  html.hc input, html.hc select, html.hc textarea { border:2px solid var(--line); }
+  html.hc :focus-visible { outline:4px solid var(--accent); outline-offset:3px; }
+  html.hc a:not(.btn):not(.mb-report):not(.skip-link):not(.qa) { text-decoration:underline; }
+  html.hc .chip-item.active { outline:3px solid var(--ink); outline-offset:1px; }
+  html.hc .qk.done, html.hc .qk.next { border-width:3px; }
+  .tour { position:fixed; z-index:960; left:12px; right:12px; bottom:12px; margin:0 auto; max-width:440px; padding:16px 18px 14px; border-radius:22px; background:var(--paper); color:var(--ink); border:1.5px solid var(--accent); box-shadow:0 18px 50px rgba(0,0,0,.32); }
+  .tour[hidden] { display:none; }
+  .tour-top { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:6px; }
+  .tour-dots { display:flex; gap:6px; }
+  .tour-dots i { width:8px; height:8px; border-radius:50%; background:var(--fill-2); }
+  .tour-dots i.on { background:var(--accent-fill); width:22px; border-radius:99px; }
+  .tour-count { font-size:.74rem; color:var(--muted); font-weight:700; }
+  .tour h4 { font-size:1.02rem; font-weight:800; margin:0 0 4px; }
+  .tour p { font-size:.88rem; margin:0; color:var(--ink); }
+  .tour-btns { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:12px; }
+  .tour-spacer { flex:1; }
+  .tour-btns button { min-height:44px; padding:0 18px; border-radius:999px; border:1.5px solid var(--line); background:var(--paper); color:var(--ink); font:inherit; font-size:.88rem; font-weight:800; cursor:pointer; }
+  .tour-btns .tour-next { background:var(--accent-fill); border-color:var(--accent-fill); color:#fff; }
+  .tour-btns .tour-skip { border-color:transparent; color:var(--muted); padding:0 10px; }
+  .tour-btns button[hidden] { display:none; }
+  .tour-btns button:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  .tour-hl { outline:3px solid var(--accent); outline-offset:5px; border-radius:18px; scroll-margin:96px 0 230px; transition:outline-color .2s; }
+  @media (min-width:700px) { .tour { left:auto; right:24px; bottom:24px; width:380px; margin:0; } }
+  .install-bar { position:fixed; z-index:940; left:12px; right:12px; bottom:12px; margin:0 auto; max-width:520px; display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; padding:12px 14px; border-radius:20px; background:var(--ink); color:var(--paper); box-shadow:0 14px 40px rgba(0,0,0,.3); }
+  .install-bar[hidden] { display:none; }
+  .install-bar div:first-child { flex:1 1 220px; min-width:0; }
+  .install-bar strong { display:block; font-size:.92rem; }
+  .install-bar span { display:block; font-size:.78rem; opacity:.85; }
+  .install-btns { display:flex; gap:8px; margin-left:auto; }
+  .install-btns button { min-height:44px; padding:0 18px; border-radius:999px; border:0; font:inherit; font-size:.86rem; font-weight:800; cursor:pointer; background:var(--accent-fill); color:#fff; }
+  .install-btns button.no { background:transparent; color:var(--paper); border:1.5px solid rgba(255,255,255,.35); }
+  html[data-theme="dark"] .install-bar { background:var(--fill-2); color:var(--ink); }
+  html[data-theme="dark"] .install-btns button.no { color:var(--ink); border-color:var(--line); }
+  html:not([data-theme="dark"]) #mProgress { color:#a35f00 !important; }
+  html:not([data-theme="dark"]) #mResolved { color:#1f7a52 !important; }
+  .clinic-count, .drill-live, .voice-btn.on { background:#c4262b; }
+  .voice-btn.on { border-color:#c4262b; }
+  .skel { border-radius:20px; background:var(--paper); border:1px solid var(--line); padding:16px; margin-bottom:12px; }
+  .skel i { display:block; border-radius:8px; background:linear-gradient(90deg,var(--fill) 25%,var(--fill-2) 50%,var(--fill) 75%); background-size:200% 100%; animation:skel 1.3s linear infinite; }
+  .skel i + i { margin-top:10px; }
+  @keyframes skel { to { background-position:-200% 0; } }
+  html.calm .skel i { animation:none; }
+  @media (prefers-reduced-motion: reduce) { .skel i { animation:none; } }
+  @media (max-width:620px) { .tour { bottom:max(12px, env(safe-area-inset-bottom)); } }
+  @media (max-width:380px) { .tour { padding:14px 14px 12px; } .tour-btns { gap:6px; } .tour-btns button { padding:0 12px; font-size:.82rem; } .tour-btns .tour-skip { padding:0 6px; } }
+
+
+  /* ---- tabs: one short screen per job ---- */
+  #trackBlock { margin:0 0 20px; padding:18px; border-top:0; }
+  .tabbar, .hz-list-btn, .feed-all, .tabs-only { display:none; }
+  html[data-tab] .tabbar { display:flex; justify-content:center; gap:6px; position:sticky; top:0; z-index:90; max-width:680px; margin:14px auto 0; padding:6px; background:var(--paper); border:1px solid var(--line); border-radius:999px; box-shadow:0 8px 24px rgba(15,23,51,.10); }
+  .tabbar a { flex:1 1 0; min-width:0; display:flex; align-items:center; justify-content:center; gap:7px; min-height:44px; padding:0 8px; border-radius:999px; color:var(--muted); font-weight:700; font-size:.9rem; line-height:1.15; text-align:center; text-decoration:none; }
+  .tabbar a[hidden] { display:none; }
+  .tabbar a[aria-current="page"] { background:var(--accent-fill); color:#fff; }
+  .tabbar a:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  .tb-ic { position:relative; font-size:1.15rem; }
+  body.clinic-waiting .tabbar a[data-tab-go="staff"] .tb-ic::after { content:""; position:absolute; top:-2px; right:-5px; width:10px; height:10px; border-radius:50%; background:#c4262b; border:2px solid var(--paper); }
+  html.hc[data-tab] .tabbar { border:2px solid var(--ink); }
+  #toast { pointer-events:none; } /* it is only a message: when it is out of sight it must never catch a tap meant for a tab */
+
+  html[data-tab="home"] [data-view]:not([data-view~="home"]),
+  html[data-tab="report"] [data-view]:not([data-view~="report"]),
+  html[data-tab="map"] [data-view]:not([data-view~="map"]),
+  html[data-tab="reports"] [data-view]:not([data-view~="reports"]),
+  html[data-tab="staff"] [data-view]:not([data-view~="staff"]) { display:none !important; }
+  html[data-tab]:not([data-tab="home"]) .cover { display:none !important; }
+  html[data-tab] header { display:contents; }
+  html[data-tab]:not([data-tab="home"]) .container { margin-top:16px; }
+  html[data-tab] .grid-layout { display:block; }
+  html[data-tab="report"] #reportCard { max-width:680px; margin:0 auto; }
+  html[data-tab="reports"] .grid-layout > section, html[data-tab="staff"] .grid-layout > section { max-width:820px; margin:0 auto; }
+  html[data-tab="map"] .grid-layout > section { max-width:940px; margin:0 auto; }
+  html[data-tab="map"] #hazMapCard { margin-bottom:24px; }
+  html[data-tab="home"] .hotline-strip { margin-bottom:28px; }
+
+  html[data-tab] .hz-list-btn { display:block; width:100%; margin-top:10px; min-height:44px; }
+  html[data-tab] #hazMapCard:not(.list-open) #hazMapRoot .mp-list { display:none; }
+  html[data-tab] #reportsList:not(.all) > .report-card.extra { display:none; }
+  html[data-tab] #reportsList:not(.all) ~ #feedMore { display:none; }
+  html[data-tab] .feed-all:not([hidden]) { display:block; width:100%; margin-top:14px; min-height:48px; }
+  html[data-tab] .tabs-only { display:flex; width:100%; align-items:center; justify-content:center; min-height:48px; margin-top:10px; }
+  html[data-tab] .track-row { flex-wrap:wrap; }
+  html[data-tab] .track-row input { flex:1 1 130px; }
+  html[data-tab] .track-row .btn { flex:1 0 auto; justify-content:center; }
+
+  @media (max-width:760px) {
+    html[data-tab] .tabbar { position:fixed; top:auto; bottom:0; left:0; right:0; max-width:none; margin:0; gap:2px; padding:5px 6px calc(env(safe-area-inset-bottom) + 5px); border-radius:0; border-width:1px 0 0; box-shadow:0 -6px 22px rgba(15,23,51,.12); }
+    .tabbar a { flex-direction:column; gap:1px; min-height:52px; padding:2px; border-radius:14px; font-size:.68rem; overflow-wrap:anywhere; }
+    html[data-tab] body { padding-bottom:calc(70px + env(safe-area-inset-bottom)); }
+    html[data-tab] #toast { bottom:calc(80px + env(safe-area-inset-bottom)); }
+    html[data-tab] .install-bar, html[data-tab] .tour { bottom:calc(74px + env(safe-area-inset-bottom)); }
+    html[data-tab] .container { margin-bottom:24px; }
+    html[data-tab] .metrics-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; row-gap:6px; padding-bottom:16px; margin-bottom:16px; }
+    html[data-tab] .metrics-grid .metric-card { padding:10px 3px; min-width:0; text-align:center; align-items:center; }
+    html[data-tab] #mProgressCard .metric-lbl { justify-content:center !important; }
+    html[data-tab] .filter-pills { flex-wrap:wrap; }
+    html[data-tab] .filter-pill { padding:0 12px; }
+    html[data-tab] .metrics-grid .metric-num { font-size:1.35rem; }
+    html[data-tab] .metrics-grid .metric-lbl { font-size:.62rem; letter-spacing:0; overflow-wrap:anywhere; }
+    html[data-tab="report"] #reportCard .card-header > p { display:none; }
+    html[data-tab="report"] #reportCard .card-header { margin-bottom:14px; }
+    html[data-tab] .upload-area { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:4px 12px; padding:14px; }
+    html[data-tab] .upload-area > p { margin:0; }
+    html[data-tab] #reportCard .quick-sub { display:none; }
+    html[data-tab] #reportCard .chips-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+    html[data-tab] #reportCard #categoryChips .chip-item { flex-direction:column; justify-content:center; gap:3px; min-height:60px; padding:8px 2px; min-width:0; font-size:.76rem; text-align:center; overflow-wrap:anywhere; }
+    html[data-tab] #reportCard .chips-grid { display:grid; }
+    html[data-tab]:not([data-tab="home"]) .advisory-content, html[data-tab]:not([data-tab="home"]) .advisory-bar > div:last-child > span:last-child { display:none; }
+    html[data-tab]:not([data-tab="home"]) .advisory-bar { justify-content:flex-end; padding-top:6px; padding-bottom:6px; }
+    html[data-tab] .hero-text p { display:none; }
+  }
+  @media (max-width:359px) { html[data-tab] .metrics-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  /* the report form in three short steps */
+  .steps, .step-nav { display:none; }
+  html[data-tab] .steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin:0 0 14px; padding:0; list-style:none; scroll-margin-top:76px; }
+  .steps button { width:100%; height:100%; min-height:48px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; padding:6px 2px; border:0; border-top:4px solid var(--line-2); border-radius:0; background:none; color:var(--muted); font:inherit; font-weight:700; font-size:.78rem; line-height:1.15; cursor:pointer; overflow-wrap:anywhere; }
+  .steps button b { font-size:.72rem; }
+  .steps button[aria-current="step"] { border-top-color:var(--accent-fill); color:var(--ink); }
+  .steps button:focus-visible { outline:3px solid var(--accent); outline-offset:1px; }
+  html[data-tab] .step-nav { display:flex; gap:10px; margin-top:4px; }
+  html[data-tab] .step-nav .btn { flex:1; min-height:50px; justify-content:center; font-size:.95rem; }
+  html[data-tab] .step-nav .btn[hidden] { display:none; }
+  html[data-tab] #reportCard[data-at="1"] [data-step]:not([data-step~="1"]),
+  html[data-tab] #reportCard[data-at="2"] [data-step]:not([data-step~="2"]),
+  html[data-tab] #reportCard[data-at="3"] [data-step]:not([data-step~="3"]) { display:none !important; }
+  html[data-tab] #reportCard.done :is(#quickStart, #hazardForm, .steps, .card-header p, #qrLocationNote) { display:none !important; }
+  html[data-tab] #reportCard.done #newCodePanel { margin-top:0; }
+  html[data-tab="report"] .mb-report { display:none; }
+  @media print { .tabbar { display:none !important; } }
 </style>
 </head>
 <body>
+<a class="skip-link" href="#reportCard">Skip to the report form</a>
 
 <!-- EMERGENCY BROADCAST BANNER -->
 <div class="emergency-broadcast-banner" id="emergencyBroadcastBanner">
@@ -1045,7 +1225,16 @@
     </div>
   </div>
 
-  <div class="hero">
+
+<!-- TABS: one short screen per job -->
+<nav class="tabbar" id="tabBar" aria-label="Sections">
+  <a href="#home" data-tab-go="home"><span class="tb-ic" aria-hidden="true">&#127968;</span><span>Home</span></a>
+  <a href="#report" data-tab-go="report"><span class="tb-ic" aria-hidden="true">&#128221;</span><span>Report</span></a>
+  <a href="#map" data-tab-go="map"><span class="tb-ic" aria-hidden="true">&#128506;&#65039;</span><span>Map</span></a>
+  <a href="#reports" data-tab-go="reports"><span class="tb-ic" aria-hidden="true">&#128203;</span><span>Reports</span></a>
+  <a href="#staff" data-tab-go="staff" hidden><span class="tb-ic" aria-hidden="true">&#128737;&#65039;</span><span>Staff</span></a>
+</nav>
+  <div class="hero" data-view="home">
     <div class="hero-panel">
       <div class="hero-text">
         <span class="hero-eyebrow"><span class="he-top"><span aria-hidden="true">&#128737;&#65039;</span><span>SafeCampus</span></span><span class="he-sub">Melchora Aquino High School</span></span>
@@ -1061,8 +1250,8 @@
     </nav>
   </div>
 
-  <button class="info-toggle" id="btnInfo" type="button" aria-expanded="false">&#127979; School info <span aria-hidden="true">&#9662;</span></button>
-  <div class="school-info-bar">
+  <button class="info-toggle" data-view="home" id="btnInfo" type="button" aria-expanded="false">&#127979; School info <span aria-hidden="true">&#9662;</span></button>
+  <div class="school-info-bar" data-view="home">
     <div class="info-hub-card">
       <div class="info-hub-item">
         <i>🏫</i>
@@ -1089,18 +1278,18 @@
   </div>
 </header>
 
-<div class="hotline-strip">
+<div class="hotline-strip" data-view="home">
   <span>🚨 <strong>Rapid Emergency Contacts:</strong></span>
   <div class="hotline-chip">Clinic: <span>Local 102</span></div>
   <div class="hotline-chip">DRRM Hotline: <a href="tel:09171237233"><span>0917-123-7233</span></a></div>
   <div class="hotline-chip">QC Emergency: <a href="tel:122"><span>122</span></a></div>
 </div>
 
-<main class="container">
+<main class="container" data-view="report map reports staff">
   <div class="grid-layout">
     
     <!-- LEFT PANEL: REPORT FORM -->
-    <section class="card form-card" id="reportCard">
+    <section class="card form-card" data-view="report" data-at="1" id="reportCard">
       <div class="card-header">
         <h3>Report a Safety Hazard</h3>
         <p>Fill in details to alert school maintenance. (Works offline & low-data!)</p>
@@ -1108,8 +1297,25 @@
 
       <p id="qrLocationNote" class="qr-note" hidden role="status"></p>
 
+      <ol class="steps" id="steps" aria-label="Steps of the report">
+        <li><button type="button" data-go-step="1"><b>1</b><span>What and where</span></button></li>
+        <li><button type="button" data-go-step="2"><b>2</b><span>Details</span></button></li>
+        <li><button type="button" data-go-step="3"><b>3</b><span>Send</span></button></li>
+      </ol>
+
+      <div class="quick" data-step="1" id="quickStart" role="group" aria-labelledby="quickTitle">
+        <h4 class="quick-title" id="quickTitle">Quick report</h4>
+        <p class="quick-sub">Photo, place, then say what you see. Or fill in the form below.</p>
+        <div class="quick-tiles">
+          <button type="button" class="qk" id="qkPhoto"><span class="qk-ic" aria-hidden="true">&#128247;</span><span class="qk-t">Take a photo</span><span class="qk-s" id="qkPhotoS">Optional</span></button>
+          <button type="button" class="qk" id="qkPlace"><span class="qk-ic" aria-hidden="true">&#128205;</span><span class="qk-t">Pick the place</span><span class="qk-s" id="qkPlaceS">Tap the map</span><span class="qk-s" id="qkPlaceV" data-no-i18n hidden></span></button>
+          <button type="button" class="qk" id="qkSay"><span class="qk-ic" aria-hidden="true">&#127908;</span><span class="qk-t" id="qkSayT">Say what you see</span><span class="qk-s" id="qkSayS">Tap and talk</span></button>
+        </div>
+        <p class="quick-next" id="quickNext" role="status" aria-live="polite"></p>
+      </div>
+
       <form id="hazardForm">
-        <div class="form-group">
+        <div data-step="3" class="form-group">
           <label>Reporter Name / Section</label>
           <input
             type="text"
@@ -1118,7 +1324,7 @@
           />
         </div>
 
-        <div class="form-group">
+        <div data-step="3" class="form-group">
           <label>Your Email Address (For Confirmation & Updates)</label>
           <input
             type="email"
@@ -1134,7 +1340,7 @@
           <p class="privacy-note" id="privacyNote">&#128274; <strong>Your privacy:</strong> your name and email are optional. Only authorized school staff can see them. The photo and description you send are shown on the public feed, so please do not photograph people's faces and do not write phone numbers or other personal details.</p>
         </div>
 
-        <div class="form-group">
+        <div data-step="1" class="form-group">
           <label>Hazard Category</label>
           <div class="chips-grid" id="categoryChips">
             <div class="chip-item active" data-cat="Electrical">Electrical</div>
@@ -1146,7 +1352,7 @@
           </div>
         </div>
 
-        <div class="form-group">
+        <div data-step="1" class="form-group">
           <button type="button" class="mapbtn" id="btnPickMap" aria-haspopup="dialog">
             <span class="mapbtn-pin" aria-hidden="true">&#128205;</span>
             <span class="mapbtn-text"><span class="mapbtn-t1">Pick on the map</span><span class="mapbtn-t2">Tap the place and the location fills in by itself.</span></span>
@@ -1154,7 +1360,7 @@
           </button>
         </div>
 
-        <div class="row-2 form-group">
+        <div data-step="1" class="row-2 form-group">
           <div>
             <label>Building / Area</label>
             <input type="text" id="buildingZone" placeholder="e.g. Bautista Building" required />
@@ -1165,16 +1371,16 @@
           </div>
         </div>
 
-        <p id="mapLocationNote" class="qr-note map-note" hidden role="status"></p>
+        <p data-step="1" id="mapLocationNote" class="qr-note map-note" hidden role="status"></p>
 
-        <div class="similar-box" id="similarReports" role="status" aria-live="polite" hidden></div>
+        <div data-step="1" class="similar-box" id="similarReports" role="status" aria-live="polite" hidden></div>
 
-        <div class="form-group">
+        <div data-step="2" class="form-group">
           <label>Date Observed</label>
           <input type="date" id="dateObserved" required />
         </div>
 
-        <div class="form-group">
+        <div data-step="2" class="form-group">
           <label>Severity Level</label>
           <div class="sev-group">
             <label>
@@ -1192,7 +1398,7 @@
           </div>
         </div>
 
-        <div class="form-group">
+        <div data-step="2" class="form-group">
           <label>Photo Evidence (Optional)</label>
           <div class="upload-area" id="uploadZone">
             <span style="font-size:24px;">📸</span>
@@ -1205,9 +1411,14 @@
           </div>
         </div>
 
-        <div class="form-group">
-          <label>Detailed Description</label>
+        <div data-step="2" class="form-group">
+          <div class="desc-head">
+            <label>Detailed Description</label>
+            <button type="button" class="voice-btn" id="btnVoice" aria-pressed="false" hidden><span aria-hidden="true">&#127908;</span> <span class="voice-lbl">Speak</span></button>
+          </div>
           <textarea id="description" rows="3" placeholder="Describe the specific risk or hazard..." required></textarea>
+          <p class="voice-note" id="voiceNote" hidden>Voice typing uses your phone's speech service to turn your voice into words. SafeCampus keeps only the words. Please do not say names or phone numbers.</p>
+          <p class="voice-msg" id="voiceMsg" role="status" aria-live="polite"></p>
         </div>
 
         <div class="hp-field" aria-hidden="true" data-no-i18n>
@@ -1215,7 +1426,12 @@
           <input type="text" id="hpWebsite" name="mahs_company_site" tabindex="-1" autocomplete="off" />
         </div>
 
-        <div class="submit-btn-row">
+        <div class="step-nav">
+          <button type="button" class="btn btn-outline" id="stepBack" hidden>Back</button>
+          <button type="button" class="btn btn-primary" id="stepNext">Next</button>
+        </div>
+
+        <div data-step="3" class="submit-btn-row">
           <button type="submit" class="submit-btn" id="submitBtn">Submit report</button>
           <button type="button" class="sms-btn" id="btnSMSFallback">No internet? Send by SMS</button>
         </div>
@@ -1228,6 +1444,8 @@
           <button type="button" class="btn btn-outline" id="btnCopyCode">Copy code</button>
         </div>
         <p class="track-hint">Keep this code. Enter it under "Track your report" to see its status.</p>
+        <button type="button" class="btn btn-primary tabs-only" id="btnAgain">Report another hazard</button>
+        <a class="btn btn-outline tabs-only" href="#reports">See all reports</a>
         <div class="safety-box" id="safetyBox" hidden>
           <h5>While you wait, stay safe</h5>
           <p class="safety-urgent" id="safetyUrgent" hidden>You marked this High severity. Do not wait for staff to read the report: tell a teacher now.</p>
@@ -1237,20 +1455,11 @@
         </div>
       </div>
 
-      <div class="track-block" id="trackBlock">
-        <h4 class="track-heading">Track your report</h4>
-        <p class="track-hint">Enter the code you got after submitting.</p>
-        <div class="track-row">
-          <input type="text" id="trackCodeInput" placeholder="SC-XXXXXX" autocomplete="off" autocapitalize="characters" maxlength="12" aria-label="Tracking code" />
-          <button type="button" class="btn btn-primary" id="btnTrack">Check status</button>
-        </div>
-        <div id="trackOutput" class="track-panel" hidden aria-live="polite"></div>
-      </div>
     </section>
 
     <!-- RIGHT PANEL: DASHBOARD & LIVE FEED -->
-    <section class="card">
-      <div class="analytics-card clinic-staff" id="clinicStaffCard" hidden>
+    <section class="card" data-view="map reports staff">
+      <div class="analytics-card clinic-staff" data-view="staff" id="clinicStaffCard" hidden>
         <div class="clinic-staff-head">
           <h4>&#129658; Clinic requests <span class="clinic-count" id="clinicCount">0</span></h4>
           <button type="button" class="btn btn-outline" id="btnClinicClear">Clear finished</button>
@@ -1258,7 +1467,7 @@
         <p class="insights-sub">Private: only signed-in staff see these. Delete a request once the student has been helped.</p>
         <div class="clinic-list" id="clinicList"></div>
       </div>
-      <div class="analytics-card drill-staff" id="drillStaffCard" hidden>
+      <div class="analytics-card drill-staff" data-view="staff" id="drillStaffCard" hidden>
         <h4>&#128680; Evacuation drill <span class="drill-live" id="drillLivePill" hidden>LIVE</span></h4>
         <p class="insights-sub" id="drillStaffSub">Start a drill and every phone that has the site open shows the evacuation area. Students tap "I'm safe" with only their grade level, so you see a live headcount. No names are saved.</p>
         <div id="drillIdle">
@@ -1300,7 +1509,17 @@
         </div>
         <p class="drill-note" id="drillStaffNote" role="status"></p>
       </div>
-      <div class="metrics-grid">
+      <div class="track-block" id="trackBlock" data-view="reports">
+        <h4 class="track-heading">Track your report</h4>
+        <p class="track-hint">Enter the code you got after submitting.</p>
+        <div class="track-row">
+          <input type="text" id="trackCodeInput" placeholder="SC-XXXXXX" autocomplete="off" autocapitalize="characters" maxlength="12" aria-label="Tracking code" />
+          <button type="button" class="btn btn-primary" id="btnTrack">Check status</button>
+        </div>
+        <div id="trackOutput" class="track-panel" hidden aria-live="polite"></div>
+      </div>
+
+      <div class="metrics-grid" data-view="reports">
         <div class="metric-card highlight">
           <div class="metric-num" id="mTotal">0</div>
           <div class="metric-lbl">Total Filed</div>
@@ -1322,21 +1541,22 @@
         </div>
       </div>
 
-      <div class="analytics-card">
+      <div class="analytics-card hz-card" data-view="map" id="hazMapCard">
+        <div class="hz-head"><h4>Hazard map</h4><span class="hz-draft">Draft layout</span></div>
+        <p class="hz-sub" id="hzSub">The numbers show reports that are still open. Tap one to see them.</p>
+        <div class="hz-legend" aria-hidden="true"><span><i class="sev-High"></i>High</span><span><i class="sev-Medium"></i>Medium</span><span><i class="sev-Low"></i>Low</span></div>
+        <div id="hazMapRoot" data-no-i18n></div>
+        <button type="button" class="btn btn-outline hz-list-btn" id="hzListBtn" aria-expanded="false" aria-controls="hazMapRoot">Show list of places</button>
+        <p class="hz-foot" id="hzFoot" hidden></p>
+      </div>
+
+      <div class="analytics-card" data-view="map">
         <h4 style="font-size:0.9rem; color:var(--navy-800); margin-bottom:2px;">Hazard Category Breakdown</h4>
         <p style="font-size:0.78rem; color:var(--text-secondary); margin-bottom:8px;">Live distribution of logged hazards across MAHS campus.</p>
         <div class="chart-bars" id="categoryChartBars"></div>
       </div>
 
-      <div class="analytics-card hz-card" id="hazMapCard">
-        <div class="hz-head"><h4>Hazard map</h4><span class="hz-draft">Draft layout</span></div>
-        <p class="hz-sub" id="hzSub">The numbers show reports that are still open. Tap one to see them.</p>
-        <div class="hz-legend" aria-hidden="true"><span><i class="sev-High"></i>High</span><span><i class="sev-Medium"></i>Medium</span><span><i class="sev-Low"></i>Low</span></div>
-        <div id="hazMapRoot" data-no-i18n></div>
-        <p class="hz-foot" id="hzFoot" hidden></p>
-      </div>
-
-      <div class="analytics-card insights-card" id="insightsCard" hidden>
+      <div class="analytics-card insights-card" data-view="staff" id="insightsCard" hidden>
         <h4 style="font-size:0.9rem; color:var(--navy-800); margin-bottom:2px;">Insights for staff</h4>
         <p class="insights-sub" id="insightsSub">Based on the latest reports loaded on this page.</p>
         <div class="insights-grid">
@@ -1367,7 +1587,7 @@
       </datalist>
       <input type="file" id="afterPhotoInput" accept="image/*" style="display:none;" />
 
-      <div class="toolbar" style="margin-top:20px;">
+      <div class="toolbar" data-view="reports" style="margin-top:20px;">
         <div class="search-box">
           <input type="text" id="searchInput" name="siteSearch" autocomplete="off" spellcheck="false" aria-label="Search reports" data-lpignore="true" data-1p-ignore data-form-type="other" placeholder="Search location, building or keyword" />
         </div>
@@ -1383,8 +1603,9 @@
         </button>
       </div>
 
-      <div class="reports-feed" id="reportsList"></div>
-      <div class="feed-more" id="feedMore" hidden>
+      <div class="reports-feed" data-view="reports" id="reportsList"><div class="skel" aria-hidden="true"><i style="height:14px;width:38%"></i><i style="height:12px;width:92%"></i><i style="height:12px;width:70%"></i></div><div class="skel" aria-hidden="true"><i style="height:14px;width:30%"></i><i style="height:12px;width:88%"></i><i style="height:12px;width:64%"></i></div><p class="sr-only-p" role="status">Loading reports…</p></div>
+      <button type="button" class="btn btn-outline feed-all" data-view="reports" id="btnFeedAll" aria-controls="reportsList" hidden></button>
+      <div class="feed-more" data-view="reports" id="feedMore" hidden>
         <p id="feedMoreInfo" role="status"></p>
         <button type="button" class="btn btn-outline" id="btnMoreReports">Show older reports</button>
       </div>
@@ -1581,18 +1802,23 @@
       <button type="button" data-set="theme" data-val="auto">Auto</button>
     </div>
     <div class="menu-sec">Text size</div>
-    <div class="seg" role="group" aria-label="Text size">
+    <div class="seg seg4" role="group" aria-label="Text size">
       <button type="button" data-set="text" data-val="sm">A&#8722; Small</button>
       <button type="button" data-set="text" data-val="md">A Normal</button>
       <button type="button" data-set="text" data-val="lg">A+ Large</button>
+      <button type="button" data-set="text" data-val="xl">A++ Huge</button>
     </div>
     <div class="menu-sec">Display</div>
     <button class="sw" id="swCover" type="button" role="switch" aria-checked="true"><span>Cover photo<small>Show the school photo in the header</small></span><span class="knob"></span></button>
     <button class="sw" id="swCalm" type="button" role="switch" aria-checked="false"><span>Reduce motion<small>No fading or sliding animations</small></span><span class="knob"></span></button>
+    <button class="sw" id="swContrast" type="button" role="switch" aria-checked="false"><span>High contrast<small>Stronger colours and borders, easier to read in sunlight</small></span><span class="knob"></span></button>
     <div class="menu-sec">Data</div>
     <button class="btn btn-lite" id="btnToggleDataSaver" type="button" title="Toggle Low-Data Mode for slow signal">&#9889; Data Saver: OFF</button>
     <p class="menu-hint">Hides photos and the cover to use less data on slow signal.</p>
     <div class="menu-sec">Quick help</div>
+    <button type="button" class="menu-link" id="menuInstall" hidden>&#128242; Install the app <b>&#8250;</b></button>
+    <p class="menu-hint" id="installHint" hidden>On iPhone: tap the Share button, then Add to Home Screen.</p>
+    <button type="button" class="menu-link" id="menuTour">&#10024; Take the tour <b>&#8250;</b></button>
     <button type="button" class="menu-link" id="menuSafe" data-drill-open hidden>&#9989; I'm safe (drill) <b>&#8250;</b></button>
     <button type="button" class="menu-link" data-clinic-open>&#129658; I don't feel well <b>&#8250;</b></button>
     <a class="menu-link" href="tel:09171237233">&#128222; DRRM Hotline <b>0917-123-7233</b></a>
@@ -1602,7 +1828,24 @@
   </div>
 </aside>
 
-<div id="toast">
+<div class="tour" id="tour" role="dialog" aria-modal="false" aria-labelledby="tourTitle" hidden>
+  <div class="tour-top"><div class="tour-dots" id="tourDots" aria-hidden="true"></div><span class="tour-count" id="tourCount"></span></div>
+  <h4 id="tourTitle"></h4>
+  <p id="tourText"></p>
+  <div class="tour-btns">
+    <button type="button" class="tour-skip" id="tourSkip">Skip tour</button>
+    <span class="tour-spacer"></span>
+    <button type="button" class="tour-back" id="tourBack">Back</button>
+    <button type="button" class="tour-next" id="tourNext">Next</button>
+  </div>
+</div>
+
+<div class="install-bar" id="installBar" role="region" aria-labelledby="installTitle" hidden>
+  <div><strong id="installTitle">Install SafeCampus</strong><span>Quicker reports from your home screen, and it keeps working with weak signal.</span></div>
+  <div class="install-btns"><button type="button" id="installYes">Install</button><button type="button" class="no" id="installNo">Not now</button></div>
+</div>
+
+<div id="toast" role="status" aria-live="polite" aria-atomic="true">
   <span id="toastMsg">Action completed successfully.</span>
 </div>
 
@@ -1625,6 +1868,172 @@ if(m2)m2.addEventListener('click',function(){var b=document.getElementById('btnM
 if(!mb)return;var t=false,mq=window.matchMedia?matchMedia('(max-width:640px)'):null;
 function u(){t=false;var on=!!(mq&&mq.matches)&&window.scrollY>340;mb.classList.toggle('show',on);[m2,mb.querySelector('.mb-report')].forEach(function(e){if(e)e.tabIndex=on?0:-1;});}
 addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{passive:true});addEventListener('resize',u);u();})();
+</script>
+<script>
+// TABS: which screen is showing. Links keep their normal "#..." addresses, so the phone's Back button moves between tabs.
+(function tabsRouter() {
+  var d = document.documentElement;
+  var bar = document.getElementById('tabBar');
+  var btnList = document.getElementById('hzListBtn');
+  var feed = document.getElementById('reportsList');
+  var btnAll = document.getElementById('btnFeedAll');
+  if (!d.hasAttribute('data-tab') || !bar) return;
+  var MAP = { home: 'home', report: 'report', reportCard: 'report', map: 'map', hazMapCard: 'map', reports: 'reports', trackBlock: 'reports', staff: 'staff' };
+  var staffLink = bar.querySelector('[data-tab-go="staff"]');
+  var adminBtn = document.getElementById('btnAdminAuth');
+  var admin = false;
+
+  function paint(tab) {
+    var changed = d.getAttribute('data-tab') !== tab;
+    d.setAttribute('data-tab', tab);
+    bar.querySelectorAll('a').forEach(function (a) {
+      if (a.getAttribute('data-tab-go') === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (changed) window.dispatchEvent(new Event('resize')); // the maps measure themselves again once they are on screen
+    return changed;
+  }
+  // opts.silent: do not add a step to the Back button (the tour). opts.keep: do not jump to the top.
+  function go(tab, opts) {
+    opts = opts || {};
+    if (tab === 'staff' && !admin) tab = 'home';
+    var changed = paint(tab);
+    if (changed && !opts.keep) window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    return changed;
+  }
+  window.__go = function (tab, opts) {
+    var changed = go(tab, opts);
+    if (changed && !(opts && opts.silent)) {
+      try { history.pushState(null, '', tab === 'home' ? location.pathname + location.search : '#' + tab); } catch (e) { /* the address is only a convenience */ }
+    }
+  };
+
+  // before the browser follows a "#..." link, the screen that holds the target is put up
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a) return;
+    var id = a.getAttribute('href').slice(1);
+    if (!MAP.hasOwnProperty(id)) return;
+    go(MAP[id], { keep: !!document.getElementById(id) });
+  }, true);
+  function fromAddress() {
+    var id = location.hash.slice(1);
+    if (!id) go('home', { keep: true });
+    else if (MAP.hasOwnProperty(id)) go(MAP[id], { keep: true });
+  }
+  window.addEventListener('hashchange', fromAddress);
+  window.addEventListener('popstate', fromAddress);
+
+  // the Staff tab is there only while an admin is signed in
+  function adminNow() {
+    admin = !!adminBtn && adminBtn.classList.contains('on');
+    staffLink.hidden = !admin;
+    if (!admin && d.getAttribute('data-tab') === 'staff') go('home');
+    else if (admin && location.hash === '#staff') go('staff');
+  }
+  if (adminBtn) new MutationObserver(adminNow).observe(adminBtn, { attributes: true, attributeFilter: ['class'] });
+  adminNow();
+  paint(d.getAttribute('data-tab'));
+
+  // hazard map: the long list of places stays folded until it is wanted
+  if (btnList) btnList.addEventListener('click', function () {
+    var open = document.getElementById('hazMapCard').classList.toggle('list-open');
+    btnList.setAttribute('aria-expanded', String(open));
+    btnList.textContent = open ? 'Hide list of places' : 'Show list of places';
+  });
+
+  // report form: three short steps instead of one long sheet
+  var card = document.getElementById('reportCard');
+  var form = document.getElementById('hazardForm');
+  var stepsEl = document.getElementById('steps');
+  var panel = document.getElementById('newCodePanel');
+  var back = document.getElementById('stepBack');
+  var next = document.getElementById('stepNext');
+  var at = 1;
+  function setStep(n, opts) {
+    opts = opts || {};
+    at = Math.min(3, Math.max(1, n));
+    if (card.classList.contains('done')) { card.classList.remove('done'); panel.hidden = true; }
+    card.setAttribute('data-at', String(at));
+    stepsEl.querySelectorAll('button').forEach(function (b) {
+      if (+b.getAttribute('data-go-step') === at) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+    });
+    back.hidden = at === 1;
+    next.hidden = at === 3;
+    if (opts.top && stepsEl.getBoundingClientRect().top < 76) stepsEl.scrollIntoView({ block: 'start', behavior: 'instant' });
+  }
+  function firstBad(n) {
+    var list = form.querySelectorAll('[data-step="' + n + '"] input, [data-step="' + n + '"] textarea');
+    for (var i = 0; i < list.length; i++) if (!list[i].checkValidity()) return list[i];
+    return null;
+  }
+  if (card && form && stepsEl && panel && back && next) {
+    var checking = false, missing = null;
+    window.__step = function (n) { setStep(n); };
+    stepsEl.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-go-step]');
+      if (b) setStep(+b.getAttribute('data-go-step'), { top: true });
+    });
+    back.addEventListener('click', function () { setStep(at - 1, { top: true }); });
+    next.addEventListener('click', function () {
+      checking = true; // a problem on this screen is shown right here
+      var bad = firstBad(at);
+      if (bad) bad.reportValidity(); else setStep(at + 1, { top: true });
+      checking = false;
+    });
+    // Enter on an earlier step means "next", not "send"
+    form.addEventListener('submit', function (e) {
+      if (at < 3) { e.preventDefault(); e.stopImmediatePropagation(); next.click(); }
+    }, true);
+    // if Send finds something missing on an earlier step, go there and point at it
+    form.addEventListener('invalid', function (e) {
+      if (checking) return;
+      var group = e.target.closest('[data-step]');
+      if (!group) return;
+      e.preventDefault();
+      var n = +group.getAttribute('data-step');
+      if (!missing) setTimeout(function () {
+        var m = missing; missing = null;
+        setStep(m.n, { top: true });
+        checking = true; m.el.reportValidity(); checking = false;
+      }, 0);
+      if (!missing || n < missing.n) missing = { n: n, el: e.target };
+    }, true);
+    form.addEventListener('reset', function () { setStep(1); });
+    // the tile "Say what you see" talks into the description, which is on step 2
+    var say = document.getElementById('qkSay');
+    if (say) say.addEventListener('click', function () { setStep(2); }, true);
+    // after sending: only the tracking code and the safety tips, not an empty form above them
+    new MutationObserver(function () {
+      if (panel.hidden) return;
+      card.classList.add('done');
+      card.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }).observe(panel, { attributes: true, attributeFilter: ['hidden'] });
+    document.getElementById('btnAgain').addEventListener('click', function () { setStep(1); card.scrollIntoView({ block: 'start', behavior: 'instant' }); });
+    setStep(1);
+  }
+
+  // feed: the first 5 reports, the rest on request
+  var SHOWN = 5;
+  function cap() {
+    if (!feed || !btnAll) return;
+    var cards = feed.querySelectorAll('.report-card');
+    cards.forEach(function (c, i) { c.classList.toggle('extra', i >= SHOWN); });
+    var more = cards.length > SHOWN;
+    btnAll.hidden = !more;
+    var label = feed.classList.contains('all') ? 'Show fewer reports' : 'Show all ' + cards.length + ' reports';
+    if (more && btnAll.getAttribute('data-label') !== label) { btnAll.setAttribute('data-label', label); btnAll.textContent = label; }
+    if (!more) { btnAll.removeAttribute('data-label'); feed.classList.remove('all'); }
+  }
+  if (feed && btnAll) {
+    new MutationObserver(cap).observe(feed, { childList: true });
+    btnAll.addEventListener('click', function () {
+      var all = feed.classList.toggle('all');
+      cap();
+      if (!all) btnAll.scrollIntoView({ block: 'center', behavior: 'instant' });
+    });
+    cap();
+  }
+})();
 </script>
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js";
@@ -3810,6 +4219,7 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
     }
   };
 
+  const FEED_SKELETON = '<div class="skel" aria-hidden="true"><i style="height:14px;width:38%"></i><i style="height:12px;width:92%"></i><i style="height:12px;width:70%"></i></div><div class="skel" aria-hidden="true"><i style="height:14px;width:30%"></i><i style="height:12px;width:88%"></i><i style="height:12px;width:64%"></i></div><p class="sr-only-p" role="status">Loading reports\u2026</p>';
   function renderFeed() {
     const mTotal = document.getElementById('mTotal');
     const mOpen = document.getElementById('mOpen');
@@ -3862,6 +4272,11 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
         (r.description || '').toLowerCase().includes(searchQuery);
       return matchFilter && matchQuery;
     });
+
+    if (!window.__feedSeen && db && !reports.length && activeFilter === 'All' && !searchQuery) { // nothing has arrived yet: show the shapes of the cards instead of an "empty" message
+      if (!container.querySelector('.skel')) container.innerHTML = FEED_SKELETON;
+      return;
+    }
 
     if (filtered.length === 0) {
       container.innerHTML = `<div style="text-align:center; padding:30px; color:var(--text-muted); font-size:0.9rem;">No hazard reports found matching criteria.</div>`;
@@ -4041,6 +4456,7 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
       reportsQuery,
       (snapshot) => {
         if (generation !== feedGeneration) return; // a newer, bigger listener has taken over
+        window.__feedSeen = true;
         // While loading older reports, a first answer from the device cache is shorter than the real one: wait for the server's.
         if (feedLoadingMore && snapshot.metadata && snapshot.metadata.fromCache && navigator.onLine) return;
         // Doc id goes LAST so a stray "id" field inside the data can't override it.
@@ -4084,6 +4500,7 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
       (error) => {
         if (generation !== feedGeneration) return;
         console.warn('Firestore listener issue. Falling back to local cache:', error);
+        window.__feedSeen = true;
         feedLoadingMore = false;
         renderFeed();
       }
@@ -4362,7 +4779,72 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
  "No signal. Your check-in was not sent. Tell the teacher at the evacuation area.": "Walang signal. Hindi naipadala ang check-in mo. Sabihin sa teacher sa evacuation area.",
  "Not sent. Tell the teacher at the evacuation area.": "Hindi naipadala. Sabihin sa teacher sa evacuation area.",
  "The drill has ended.": "Tapos na ang drill.",
- "A drill has started. Check the banner at the top.": "May drill na. Tingnan ang banner sa itaas."
+ "A drill has started. Check the banner at the top.": "May drill na. Tingnan ang banner sa itaas.",
+ "Quick report": "Mabilis na report",
+ "Photo, place, then say what you see. Or fill in the form below.": "Litrato, lugar, tapos sabihin ang nakita mo. O i-fill out na lang ang form sa ibaba.",
+ "Take a photo": "Kumuha ng litrato",
+ "Pick the place": "Piliin ang lugar",
+ "Say what you see": "Sabihin ang nakita mo",
+ "Describe it": "I-describe ito",
+ "Optional": "Optional",
+ "Photo added": "May litrato na",
+ "Tap the map": "I-tap ang mapa",
+ "Tap and talk": "I-tap at magsalita",
+ "Type what you see": "I-type ang nakita mo",
+ "Description added": "May description na",
+ "Listening. Tap to stop.": "Nakikinig. I-tap para tumigil.",
+ "Start with a photo, or pick the place. The photo is optional.": "Magsimula sa litrato, o piliin ang lugar. Hindi kailangan ang litrato.",
+ "Next: pick the place on the map, or type it below.": "Susunod: piliin ang lugar sa mapa, o i-type sa ibaba.",
+ "Next: say or type what you see.": "Susunod: sabihin o i-type ang nakita mo.",
+ "Ready. Check the details below, then press Submit report.": "Handa na. Tingnan ang mga detalye sa ibaba, tapos pindutin ang Ipadala ang report.",
+ "Speak": "Magsalita",
+ "Stop": "Tigil",
+ "Voice typing uses your phone's speech service to turn your voice into words. SafeCampus keeps only the words. Please do not say names or phone numbers.": "Ang voice typing ay gumagamit ng speech service ng phone mo para gawing salita ang boses mo. Ang mga salita lang ang sine-save ng SafeCampus. Huwag banggitin ang mga pangalan o phone number.",
+ "Listening. Speak now. Tap Stop when you are done.": "Nakikinig. Magsalita ka na. Pindutin ang Tigil kapag tapos ka na.",
+ "Added. Tap Speak to add more, or fix the words by typing.": "Naidagdag na. Pindutin ang Magsalita para magdagdag pa, o ayusin ang mga salita sa pag-type.",
+ "I did not hear anything. Tap Speak and try again.": "Wala akong narinig. Pindutin ang Magsalita at subukan ulit.",
+ "The microphone is blocked. Allow it in your browser settings, or type instead.": "Naka-block ang microphone. I-allow ito sa browser settings, o mag-type na lang.",
+ "Voice typing needs a signal. You can type instead.": "Kailangan ng signal ng voice typing. Pwede kang mag-type na lang.",
+ "No microphone was found. You can type instead.": "Walang nakitang microphone. Pwede kang mag-type na lang.",
+ "Voice typing did not work this time. You can type instead.": "Hindi gumana ang voice typing ngayon. Pwede kang mag-type na lang.",
+ "Skip to the report form": "Lumaktaw sa report form",
+ "Loading reports…": "Nilo-load ang mga report…",
+ "A++ Huge": "A++ Pinakamalaki",
+ "High contrast": "High contrast",
+ "Stronger colours and borders, easier to read in sunlight": "Mas matingkad na kulay at border, mas madaling basahin kapag maaraw",
+ "📲 Install the app": "📲 I-install ang app",
+ "On iPhone: tap the Share button, then Add to Home Screen.": "Sa iPhone: pindutin ang Share button, tapos Add to Home Screen.",
+ "✨ Take the tour": "✨ Tingnan ang tour",
+ "Report in three taps": "I-report sa tatlong tap",
+ "Take a photo, pick the place on the 3D map, then say what you see. Then press Submit report.": "Kumuha ng litrato, piliin ang lugar sa 3D na mapa, tapos sabihin ang nakita mo. Pagkatapos, pindutin ang Ipadala ang report.",
+ "See what is still open": "Tingnan kung ano pa ang hindi naaayos",
+ "Glowing numbers on the map show reports that are not fixed yet. Red is the most serious.": "Ang mga kumikinang na numero sa mapa ay mga report na hindi pa naaayos. Pula ang pinakamalala.",
+ "After you send a report you get a code. Type it here any time to see if it was fixed.": "Pagkatapos mag-report, may makukuha kang code. I-type ito rito anumang oras para makita kung naayos na.",
+ "Make it yours": "I-set ayon sa gusto mo",
+ "Open the menu to change the language, text size, dark mode and high contrast, or to install the app.": "Buksan ang menu para palitan ang wika, laki ng letra, dark mode at high contrast, o para i-install ang app.",
+ "Skip tour": "Laktawan",
+ "Back": "Balik",
+ "Next": "Susunod",
+ "Got it": "Okay na",
+ "Install SafeCampus": "I-install ang SafeCampus",
+ "Quicker reports from your home screen, and it keeps working with weak signal.": "Mas mabilis mag-report mula sa home screen, at gumagana pa rin kahit mahina ang signal.",
+ "Install": "I-install",
+ "Not now": "Mamaya na",
+ "SafeCampus is installed.": "Na-install na ang SafeCampus.",
+ "Report": "Mag-report",
+ "Map": "Mapa",
+ "Reports": "Mga report",
+ "Sections": "Mga seksyon",
+ "Show list of places": "Ipakita ang listahan ng mga lugar",
+ "Hide list of places": "Itago ang listahan ng mga lugar",
+ "Show fewer reports": "Bawasan ang nakikita",
+ "See all reports": "Tingnan ang lahat ng report",
+ "Steps of the report": "Mga hakbang ng report",
+ "What and where": "Ano at saan",
+ "Details": "Detalye",
+ "Send": "Ipadala",
+ "Report another hazard": "Mag-report ng isa pa",
+ "Ready. Press Next to check the details, then submit.": "Handa na. Pindutin ang Susunod para tingnan ang detalye, saka ipadala ang report."
 };
   const FIL_STATUS = {"Open": "Hindi pa naaayos", "In Progress": "Inaayos na", "Resolved": "Naayos na"};
   const FIL_PATTERNS = [
@@ -4377,7 +4859,9 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
     [/^Please wait (\d+) seconds? before sending another report\.$/, (m) => `Maghintay ka muna ng ${m[1]} segundo bago mag-report ulit.`],
     [/^🎯 Target fix date: (.+)$/, (m) => `🎯 Dapat maayos na sa ${m[1]}`],
     [/^⏰ (\d+) days? past the target date$/, (m) => `⏰ Lampas na sa target date: ${m[1]} araw`],
-    [/^Please wait (\d+) seconds? before sending another request\.$/, (m) => `Maghintay ka muna ng ${m[1]} segundo bago mag-send ulit.`]
+    [/^Please wait (\d+) seconds? before sending another request\.$/, (m) => `Maghintay ka muna ng ${m[1]} segundo bago mag-send ulit.`],
+    [/^Show all (\d+) reports$/, (m) => `Tingnan lahat ng ${m[1]} report`],
+    [/^Not on the map: (\d+) \(another building, or a place typed by hand\)\. See the Reports tab\.$/, (m) => `Wala sa mapa: ${m[1]} (ibang building, o sinulat na lugar). Tingnan sa tab na Mga report.`]
   ];
   // Never translated: staff tools, text people type (descriptions, broadcast), and the language controls themselves.
   const I18N_SKIP = '#adminModal,#clinicStaffCard,#drillStaffCard,#pillPast,#insightsCard,#monthlyOverlay,.admin-actions,#btnExportCSV,#btnAdminAuth,#broadcastText,[data-no-i18n],script,style,textarea,.report-body,.similar-text span,.report-title span:nth-child(2)';
@@ -4620,7 +5104,8 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
       if (!modal.classList.contains('active')) return;
       modal.classList.remove('active');
       document.body.classList.remove('map-open');
-      const target = focusDescription ? document.getElementById('description') : opener;
+      let target = focusDescription ? document.getElementById('description') : opener;
+      if (focusDescription && window.__step && target && !target.offsetParent) target = document.getElementById('stepNext');
       if (target && typeof target.focus === 'function') target.focus();
     }
     function clean(v, max) { return String(v || '').replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max); }
@@ -4638,6 +5123,7 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
       }
       if (modal.classList.contains('active')) closeMap(true);
       else if (o && o.scroll) { // used from the Hazard map card on the page: take the student to the form
+        if (window.__go) window.__go('report'); // the form is on another screen
         const rc = document.getElementById('reportCard'), dsc = document.getElementById('description');
         if (rc) rc.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
         if (dsc) dsc.focus({ preventScroll: true });
@@ -4708,7 +5194,7 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
       if (sub) sub.textContent = b.total ? 'The numbers show reports that are still open. Tap one to see them.' : 'No open reports right now. Everything that was reported has been fixed.';
       if (foot) {
         foot.hidden = !b.off;
-        if (b.off) foot.textContent = 'Not on the map: ' + b.off + ' (another building, or a place typed by hand). See the list below.';
+        if (b.off) foot.textContent = 'Not on the map: ' + b.off + ' (another building, or a place typed by hand). See the ' + (document.documentElement.hasAttribute('data-tab') ? 'Reports tab.' : 'list below.');
       }
       if (ensure()) api.setHazards(b.spots);
       const ma = typeof window.__mapModalApi === 'function' ? window.__mapModalApi() : null;
@@ -5041,6 +5527,246 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
       $('btnDrillClear').disabled = false;
     });
   })();
+
+  // QUICK REPORT: three big start buttons (photo, place, voice) and a line that says what is left. They only press the controls
+  // the form already has, so every report still goes through the same checks. Voice typing uses the phone's own speech
+  // recognition: SafeCampus never records, keeps or uploads audio, only the words that land in the description box.
+  (function quickReport() {
+    const $ = (id) => document.getElementById(id);
+    const form = $('hazardForm'), desc = $('description'), bField = $('buildingZone'), pField = $('location');
+    const photoInput = $('photoInput'), prevImg = $('photoPreviewImg'), mapBtn = $('btnPickMap'), zone = $('uploadZone');
+    const qk = { photo: $('qkPhoto'), place: $('qkPlace'), say: $('qkSay') };
+    if (!form || !desc || !qk.photo || !qk.place || !qk.say || !photoInput) return;
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+    const voiceBtn = $('btnVoice'), voiceMsg = $('voiceMsg'), voiceNote = $('voiceNote');
+    const MAX = 1000;
+    const calmMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('calm');
+    let rec = null, listening = false, base = '', heard = false, failed = false;
+
+    function setText(el, text) { if (el.textContent !== text) el.textContent = text; }
+    function hasPhoto() { try { return !!currentPhotoBase64; } catch (e) { return false; } }
+    function state() { return { photo: hasPhoto(), place: !!(bField.value.trim() && pField.value.trim()), say: desc.value.trim().length > 0 }; }
+
+    function refresh() {
+      const s = state();
+      qk.photo.classList.toggle('done', s.photo);
+      qk.place.classList.toggle('done', s.place);
+      qk.say.classList.toggle('done', s.say && !listening);
+      setText($('qkPhotoS'), s.photo ? 'Photo added' : 'Optional');
+      const pv = $('qkPlaceV'), ps = $('qkPlaceS');
+      ps.hidden = s.place; pv.hidden = !s.place;
+      pv.textContent = s.place ? [bField.value.trim(), pField.value.trim()].join(' \u00B7 ') : '';
+      setText($('qkSayT'), SR ? 'Say what you see' : 'Describe it');
+      setText($('qkSayS'), listening ? 'Listening. Tap to stop.' : (s.say ? 'Description added' : (SR ? 'Tap and talk' : 'Type what you see')));
+      qk.say.classList.toggle('listening', listening);
+      qk.say.setAttribute('aria-pressed', String(listening));
+      const next = !s.place ? 'place' : (!s.say ? 'say' : '');
+      qk.place.classList.toggle('next', next === 'place' && (s.photo || s.say));
+      qk.say.classList.toggle('next', next === 'say');
+      setText($('quickNext'),
+        (!s.photo && !s.place && !s.say) ? 'Start with a photo, or pick the place. The photo is optional.'
+        : !s.place ? 'Next: pick the place on the map, or type it below.'
+        : !s.say ? 'Next: say or type what you see.'
+        : (document.documentElement.hasAttribute('data-tab') ? 'Ready. Press Next to check the details, then submit.' : 'Ready. Check the details below, then press Submit report.'));
+    }
+
+    // ---------- photo first ----------
+    qk.photo.addEventListener('click', () => { photoInput.setAttribute('capture', 'environment'); photoInput.click(); }); // opens the camera on a phone
+    zone.addEventListener('click', (e) => { if (e.target !== photoInput) photoInput.removeAttribute('capture'); }, true); // the normal upload box still offers the gallery
+    photoInput.addEventListener('change', () => photoInput.removeAttribute('capture'));
+    new MutationObserver(refresh).observe(prevImg, { attributes: true, attributeFilter: ['src'] });
+    qk.place.addEventListener('click', () => mapBtn.click());
+
+    // ---------- voice typing ----------
+    function say(text, isErr) { voiceMsg.textContent = text || ''; voiceMsg.classList.toggle('err', !!isErr); }
+    function paintVoice() {
+      if (!voiceBtn) return;
+      voiceBtn.classList.toggle('on', listening);
+      voiceBtn.setAttribute('aria-pressed', String(listening));
+      setText(voiceBtn.querySelector('.voice-lbl'), listening ? 'Stop' : 'Speak');
+      refresh();
+    }
+    function put(spoken) {
+      const sp = spoken.replace(/\s+/g, ' ').trim();
+      if (!sp) return;
+      const needsSpace = base && !/\s$/.test(base);
+      const startsSentence = !base.trim() || /[.!?]\s*$/.test(base);
+      const word = startsSentence ? sp.charAt(0).toUpperCase() + sp.slice(1) : sp;
+      desc.value = (base + (needsSpace ? ' ' : '') + word).slice(0, MAX);
+      desc.dispatchEvent(new Event('input', { bubbles: true })); // the "already reported here?" hint and the buttons listen to typing
+    }
+    function stopVoice(hard) {
+      if (!rec) return;
+      try { if (hard) rec.abort(); else rec.stop(); } catch (e) { /* already stopped */ }
+    }
+    function startVoice() {
+      if (!SR) { desc.focus(); return; }
+      if (listening) { stopVoice(false); return; }
+      if (!navigator.onLine) { say('Voice typing needs a signal. You can type instead.', true); desc.focus(); return; }
+      if (desc.value.length >= MAX) { desc.focus(); return; }
+      let r;
+      try { r = new SR(); } catch (e) { say('Voice typing did not work this time. You can type instead.', true); return; }
+      rec = r; base = desc.value; heard = false; failed = false;
+      r.lang = lang === 'fil' ? 'fil-PH' : 'en-PH';
+      r.interimResults = true; r.continuous = false; r.maxAlternatives = 1;
+      r.onstart = () => { listening = true; say('Listening. Speak now. Tap Stop when you are done.'); paintVoice(); };
+      r.onresult = (ev) => {
+        let said = '';
+        for (let i = 0; i < ev.results.length; i++) { const x = ev.results[i]; if (x && x[0]) said += x[0].transcript + ' '; }
+        if (said.trim()) { heard = true; put(said); }
+      };
+      r.onerror = (ev) => {
+        const c = ev && ev.error;
+        if (c === 'aborted') return;
+        failed = true;
+        say(c === 'no-speech' ? 'I did not hear anything. Tap Speak and try again.'
+          : (c === 'not-allowed' || c === 'service-not-allowed') ? 'The microphone is blocked. Allow it in your browser settings, or type instead.'
+          : c === 'network' ? 'Voice typing needs a signal. You can type instead.'
+          : c === 'audio-capture' ? 'No microphone was found. You can type instead.'
+          : 'Voice typing did not work this time. You can type instead.', true);
+      };
+      r.onend = () => {
+        listening = false;
+        if (rec === r) rec = null;
+        if (!failed) { if (heard) say('Added. Tap Speak to add more, or fix the words by typing.'); else say('I did not hear anything. Tap Speak and try again.', true); }
+        paintVoice();
+      };
+      try { r.start(); listening = true; say('Listening. Speak now. Tap Stop when you are done.'); paintVoice(); }
+      catch (e) { rec = null; listening = false; say('Voice typing did not work this time. You can type instead.', true); paintVoice(); }
+    }
+    if (SR) {
+      voiceBtn.hidden = false; voiceNote.hidden = false;
+      voiceBtn.addEventListener('click', startVoice);
+      qk.say.addEventListener('click', () => {
+        startVoice(); // first, while the tap still counts as the student's own action
+        desc.scrollIntoView({ block: 'center', behavior: calmMotion() ? 'auto' : 'smooth' });
+      });
+      form.addEventListener('submit', () => stopVoice(true), true);
+      document.addEventListener('visibilitychange', () => { if (document.hidden) stopVoice(true); });
+      window.addEventListener('pagehide', () => stopVoice(true));
+    } else {
+      qk.say.addEventListener('click', () => { desc.scrollIntoView({ block: 'center', behavior: calmMotion() ? 'auto' : 'smooth' }); desc.focus({ preventScroll: true }); });
+    }
+
+    ['input', 'change'].forEach((t) => form.addEventListener(t, refresh));
+    form.addEventListener('reset', () => { stopVoice(true); say(''); setTimeout(refresh, 0); });
+    window.__qr = refresh;
+    refresh();
+  })();
+
+  // POLISH: first-use tour, install prompt, focus kept inside open windows, loading fallback.
+  (function polish() {
+    const $ = (id) => document.getElementById(id);
+    const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('calm');
+    const store = {
+      get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+      set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* not saved: it just asks again next time */ } }
+    };
+    const visible = (el) => !!(el && !el.hidden && el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden');
+
+    // ---------- if the first answer never comes (no signal on a first visit) the skeleton must not stay for ever ----------
+    setTimeout(() => { if (!window.__feedSeen) { window.__feedSeen = true; try { renderFeed(); } catch (e) { /* the feed draws itself again later */ } } }, 7000);
+
+    // ---------- keep Tab inside the open window ----------
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Tab') return;
+      const layer = document.querySelector('.modal-overlay.active') || document.querySelector('#monthlyOverlay:not([hidden])') || document.querySelector('#sideMenu.open');
+      if (!layer) return;
+      const items = Array.from(layer.querySelectorAll('a[href], button, input, select, textarea, [tabindex]'))
+        .filter((el) => !el.disabled && el.getAttribute('tabindex') !== '-1' && el.type !== 'hidden' && visible(el) && !el.closest('[hidden]'));
+      if (!items.length) { e.preventDefault(); return; }
+      const first = items[0], last = items[items.length - 1], a = document.activeElement;
+      if (!layer.contains(a)) { e.preventDefault(); first.focus(); }
+      else if (e.shiftKey && a === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && a === last) { e.preventDefault(); first.focus(); }
+    });
+
+    // ---------- first-use tour ----------
+    const tour = $('tour');
+    const STEPS = [
+      { id: 'quickStart', tab: 'report', t: 'Report in three taps', x: 'Take a photo, pick the place on the 3D map, then say what you see. Then press Submit report.' },
+      { id: 'hazMapCard', tab: 'map', t: 'See what is still open', x: 'Glowing numbers on the map show reports that are not fixed yet. Red is the most serious.' },
+      { id: 'trackBlock', tab: 'reports', t: 'Track your report', x: 'After you send a report you get a code. Type it here any time to see if it was fixed.' },
+      { id: 'btnMenu', t: 'Make it yours', x: 'Open the menu to change the language, text size, dark mode and high contrast, or to install the app.' }
+    ];
+    let steps = [], at = 0, hl = null, tourOpen = false, backTab = null;
+    const onPage = (el) => !!el && !el.hidden && el.style.display !== 'none'; // may be on another tab
+    function clearHl() { if (hl) { hl.classList.remove('tour-hl'); hl = null; } }
+    function paintTour() {
+      const s = steps[at];
+      $('tourTitle').textContent = s.t; $('tourText').textContent = s.x;
+      $('tourCount').textContent = (at + 1) + ' / ' + steps.length;
+      $('tourDots').innerHTML = steps.map((_, i) => '<i class="' + (i === at ? 'on' : '') + '"></i>').join('');
+      $('tourBack').hidden = at === 0;
+      $('tourSkip').hidden = at === steps.length - 1;
+      $('tourNext').textContent = at === steps.length - 1 ? 'Got it' : 'Next';
+      clearHl();
+      if (s.tab && window.__go) window.__go(s.tab, { silent: true });
+      if (s.id === 'quickStart' && window.__step) window.__step(1);
+      const el = $(s.id);
+      if (el) { hl = el; el.classList.add('tour-hl'); el.scrollIntoView({ block: 'start', behavior: calm() ? 'auto' : 'smooth' }); }
+    }
+    function endTour() {
+      if (!tourOpen) return;
+      tourOpen = false; tour.hidden = true; clearHl();
+      store.set('sc-tour', '1');
+      if (window.__go && backTab) window.__go(backTab, { silent: true }); // back where the tour started
+      installPaint();
+    }
+    function startTour(from) {
+      steps = STEPS.filter((s) => onPage($(s.id)));
+      backTab = document.documentElement.getAttribute('data-tab');
+      if (!steps.length) return;
+      at = from || 0; tourOpen = true; tour.hidden = false; paintTour();
+      $('installBar').hidden = true;
+      setTimeout(() => $('tourNext').focus({ preventScroll: true }), 40);
+    }
+    $('tourNext').addEventListener('click', () => { if (at >= steps.length - 1) endTour(); else { at++; paintTour(); } });
+    $('tourBack').addEventListener('click', () => { if (at > 0) { at--; paintTour(); } });
+    $('tourSkip').addEventListener('click', endTour);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && tourOpen) endTour(); });
+    $('menuTour').addEventListener('click', () => {
+      const close = $('btnMenuClose'); if (document.body.classList.contains('menu-open') && close) close.click();
+      setTimeout(() => startTour(0), 350);
+    });
+    function busy() { return !!(document.querySelector('.modal-overlay.active') || document.body.classList.contains('drill-on') || document.body.classList.contains('menu-open') || document.body.classList.contains('mr-open')); }
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        if (store.get('sc-tour') === '1' || location.search || location.hash || busy() || navigator.webdriver) { installPaint(); return; } // not on a QR scan, a shared link, during a drill, or for automated browsers
+        startTour(0);
+      }, 1800);
+    });
+
+    // ---------- install as an app ----------
+    let deferred = null;
+    const standalone = () => (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+    const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent || '') && !window.MSStream;
+    try { if (!sessionStorage.getItem('sc-v')) { sessionStorage.setItem('sc-v', '1'); store.set('sc-visits', String((parseInt(store.get('sc-visits') || '0', 10) || 0) + 1)); } } catch (e) { /* counting visits is optional */ }
+    function installPaint() {
+      const can = !standalone() && (!!deferred || isIOS);
+      $('menuInstall').hidden = !can;
+      const visits = parseInt(store.get('sc-visits') || '0', 10) || 0, no = parseInt(store.get('sc-install-no') || '0', 10) || 0;
+      const quiet = no && (Date.now() - no) < 30 * 24 * 3600 * 1000;
+      $('installBar').hidden = !(deferred && !standalone() && visits >= 2 && !quiet && !tourOpen && !document.body.classList.contains('drill-on'));
+    }
+    window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferred = e; installPaint(); });
+    window.addEventListener('appinstalled', () => { deferred = null; installPaint(); showToast('SafeCampus is installed.'); });
+    function askInstall() {
+      if (deferred) {
+        const d = deferred; deferred = null; installPaint();
+        d.prompt();
+        if (d.userChoice && d.userChoice.then) d.userChoice.then(() => installPaint(), () => installPaint());
+      } else if (isIOS) { $('installHint').hidden = !$('installHint').hidden; }
+    }
+    $('menuInstall').addEventListener('click', askInstall);
+    $('installYes').addEventListener('click', askInstall);
+    $('installNo').addEventListener('click', () => { store.set('sc-install-no', String(Date.now())); $('installBar').hidden = true; });
+    new MutationObserver(() => { // a drill starting puts the tour away (it asks again next visit) and hides the install bar
+      if (tourOpen && document.body.classList.contains('drill-on')) { tourOpen = false; tour.hidden = true; clearHl(); }
+      installPaint();
+    }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    installPaint();
+  })();
 </script>
 
 <script>
@@ -5058,21 +5784,23 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
 var root=document.documentElement,$=function(i){return document.getElementById(i)};
 var menu=$('sideMenu'),back=$('menuBackdrop'),openB=$('btnMenu'),closeB=$('btnMenuClose');if(!menu||!openB)return;
 var lg=$('schoolLogoImg'),ml=$('menuLogo');if(lg&&ml)ml.src=lg.src;
-var DEF={theme:'auto',text:'md',cover:true,calm:false},P=Object.assign({},DEF);
-try{P.theme=localStorage.getItem('sc-theme')||'auto';var q=JSON.parse(localStorage.getItem('sc-prefs')||'{}');['text','cover','calm'].forEach(function(k){if(q[k]!==undefined)P[k]=q[k];});}catch(e){}
+var DEF={theme:'auto',text:'md',cover:true,calm:false,contrast:false},P=Object.assign({},DEF),asked=false;
+try{P.theme=localStorage.getItem('sc-theme')||'auto';var q=JSON.parse(localStorage.getItem('sc-prefs')||'{}');['text','cover','calm','contrast'].forEach(function(k){if(q[k]!==undefined)P[k]=q[k];});asked=q.contrast!==undefined;}catch(e){}
+if(!asked&&window.matchMedia&&matchMedia('(prefers-contrast: more)').matches)P.contrast=true;
 var mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
-function save(){try{localStorage.setItem('sc-theme',P.theme);localStorage.setItem('sc-prefs',JSON.stringify({text:P.text,cover:P.cover,calm:P.calm}));}catch(e){}}
+function save(){try{localStorage.setItem('sc-theme',P.theme);localStorage.setItem('sc-prefs',JSON.stringify({text:P.text,cover:P.cover,calm:P.calm,contrast:P.contrast}));}catch(e){}}
 function apply(){
  var t=P.theme==='auto'?(mq&&mq.matches?'dark':'light'):P.theme;
  root.setAttribute('data-theme',t);
  var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#0a0e1f':'#f2f5ff');
- root.setAttribute('data-text',P.text);root.classList.toggle('no-cover',!P.cover);root.classList.toggle('calm',!!P.calm);
+ root.setAttribute('data-text',P.text);root.classList.toggle('no-cover',!P.cover);root.classList.toggle('calm',!!P.calm);root.classList.toggle('hc',!!P.contrast);
  document.querySelectorAll('[data-set]').forEach(function(b){b.setAttribute('aria-pressed',String(P[b.dataset.set]===b.dataset.val));});
- $('swCover').setAttribute('aria-checked',String(!!P.cover));$('swCalm').setAttribute('aria-checked',String(!!P.calm));
+ $('swCover').setAttribute('aria-checked',String(!!P.cover));$('swCalm').setAttribute('aria-checked',String(!!P.calm));$('swContrast').setAttribute('aria-checked',String(!!P.contrast));
 }
 document.querySelectorAll('[data-set]').forEach(function(b){b.addEventListener('click',function(){P[b.dataset.set]=b.dataset.val;apply();save();});});
 $('swCover').addEventListener('click',function(){P.cover=!P.cover;apply();save();});
 $('swCalm').addEventListener('click',function(){P.calm=!P.calm;apply();save();});
+$('swContrast').addEventListener('click',function(){P.contrast=!P.contrast;asked=true;apply();save();});
 $('btnMenuReset').addEventListener('click',function(){P=Object.assign({},DEF);apply();save();});
 if(mq&&mq.addEventListener)mq.addEventListener('change',function(){if(P.theme==='auto')apply();});
 var last=null;
