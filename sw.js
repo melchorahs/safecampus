@@ -1,7 +1,7 @@
 // Bump this number whenever you want to force every device to drop its old cache.
 const CACHE_NAME = 'safecampus-cache-v10';
 // Relative paths so it works from a sub-folder like zarcheus.github.io/safecampus/
-const ASSETS_TO_CACHE = ['./', './index.html', './manifest.json', './logo.png'];
+const ASSETS_TO_CACHE = ['./', './index.html', './manifest.json', './logo.png', './icon-192.png', './icon-maskable-192.png'];
 const PAGE_TIMEOUT_MS = 4000; // on slow signal, fall back to the saved page after 4s
 
 self.addEventListener('install', (event) => {

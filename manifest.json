@@ -13,12 +13,91 @@
       "type": "image/png",
       "sizes": "512x512",
       "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "maskable"
     }
   ],
   "id": "./",
   "start_url": "./",
   "scope": "./",
-  "background_color": "#f5f6f8",
-  "theme_color": "#f5f6f8",
-  "display": "standalone"
+  "background_color": "#f2f5ff",
+  "theme_color": "#f2f5ff",
+  "display": "standalone",
+  "description": "Report hazards at Melchora Aquino High School and follow what happens next.",
+  "lang": "en",
+  "categories": [
+    "education",
+    "utilities"
+  ],
+  "shortcuts": [
+    {
+      "name": "Report a hazard",
+      "short_name": "Report",
+      "url": "./#report",
+      "icons": [
+        {
+          "src": "short-report.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Hazard map",
+      "short_name": "Map",
+      "url": "./#map",
+      "icons": [
+        {
+          "src": "short-map.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "I don't feel well",
+      "short_name": "Clinic",
+      "url": "./?open=clinic",
+      "icons": [
+        {
+          "src": "short-clinic.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "screen-home.png",
+      "sizes": "780x1688",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "App home"
+    },
+    {
+      "src": "screen-report.png",
+      "sizes": "780x1688",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Report a hazard"
+    },
+    {
+      "src": "screen-map.png",
+      "sizes": "780x1688",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Hazard map"
+    }
+  ]
 }
