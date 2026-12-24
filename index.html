@@ -1164,6 +1164,25 @@
   html[data-tab] #reportCard.done #newCodePanel { margin-top:0; }
   html[data-tab="report"] .mb-report { display:none; }
   @media print { .tabbar { display:none !important; } }
+
+  /* guard: hints under a field, the voice language choice, and reports an admin marked as fake */
+  .guard-msg { margin:0 0 8px; padding:8px 12px; border-radius:10px; background:var(--red-100); color:var(--red-ink); font-size:.82rem; font-weight:600; line-height:1.4; }
+  .guard-msg[hidden] { display:none; }
+  .guard-bad { border-color:var(--red-500) !important; }
+  .guard-note { margin:0 0 10px; color:var(--text-muted); font-size:.76rem; line-height:1.45; text-align:center; width:100%; }
+  .voice-langs { display:flex; align-items:center; flex-wrap:wrap; gap:6px; margin:0 0 8px; font-size:.8rem; color:var(--text-muted); }
+  .voice-langs[hidden] { display:none; }
+  .voice-langs button { min-height:44px; min-width:72px; padding:0 12px; border-radius:999px; border:1.5px solid var(--border-input, #c9cfe0); background:var(--paper); color:var(--ink); font:inherit; font-weight:700; cursor:pointer; }
+  .voice-langs button[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:#fff; }
+  html[data-theme="dark"] .voice-langs button[aria-pressed="true"] { color:#0b1030; }
+  .voice-langs button:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  .fake-tag { display:block; margin:0 0 8px; padding:6px 12px; border-radius:10px; background:var(--red-100); color:var(--red-ink); font-size:.8rem; font-weight:800; }
+  .report-card.is-fake > :not(.fake-tag):not(.admin-actions) { opacity:.55; }
+  .btn-fake-report { background:var(--fill); color:var(--ink); border:1.5px solid var(--border-input, #c9cfe0); padding:6px 14px; border-radius:999px; font-size:.78rem; font-weight:700; cursor:pointer; margin-left:auto; min-height:36px; }
+  .btn-fake-report ~ .btn-delete-report { margin-left:0; }
+  /* dark mode: the pressed or hovered main button stays dark enough for its white text */
+  html[data-theme="dark"] { --accent-hover:#3450e6; }
+  html.hc[data-theme="dark"] { --accent-hover:#2f48de; }
 </style>
 </head>
 <body>
@@ -1416,6 +1435,11 @@
             <label>Detailed Description</label>
             <button type="button" class="voice-btn" id="btnVoice" aria-pressed="false" hidden><span aria-hidden="true">&#127908;</span> <span class="voice-lbl">Speak</span></button>
           </div>
+          <div class="voice-langs" id="voiceLangs" role="group" aria-label="Voice language" hidden>
+            <span>Speak in:</span>
+            <button type="button" data-vlang="fil" data-no-i18n aria-pressed="true">Tagalog</button>
+            <button type="button" data-vlang="en" data-no-i18n aria-pressed="false">English</button>
+          </div>
           <textarea id="description" rows="3" placeholder="Describe the specific risk or hazard..." required></textarea>
           <p class="voice-note" id="voiceNote" hidden>Voice typing uses your phone's speech service to turn your voice into words. SafeCampus keeps only the words. Please do not say names or phone numbers.</p>
           <p class="voice-msg" id="voiceMsg" role="status" aria-live="polite"></p>
@@ -1425,6 +1449,8 @@
           <label for="hpWebsite">Leave this field empty</label>
           <input type="text" id="hpWebsite" name="mahs_company_site" tabindex="-1" autocomplete="off" />
         </div>
+
+        <p class="guard-note" data-step="3">Real hazards only. Bad words and joke reports are blocked, and staff can remove fake reports.</p>
 
         <div class="step-nav">
           <button type="button" class="btn btn-outline" id="stepBack" hidden>Back</button>
@@ -1903,7 +1929,8 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
   window.__go = function (tab, opts) {
     var changed = go(tab, opts);
     if (changed && !(opts && opts.silent)) {
-      try { history.pushState(null, '', tab === 'home' ? location.pathname + location.search : '#' + tab); } catch (e) { /* the address is only a convenience */ }
+      // if the step on top belongs to a popup that just closed, take its place instead of stacking another one
+      try { history[onPopupStep() ? 'replaceState' : 'pushState'](null, '', '#' + tab); } catch (e) { /* the address is only a convenience */ }
     }
   };
 
@@ -1915,13 +1942,64 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
     if (!MAP.hasOwnProperty(id)) return;
     go(MAP[id], { keep: !!document.getElementById(id) });
   }, true);
+  // an address with no "#..." is the screen the visit started on: Report after a room's QR code, otherwise Home
+  var START = /[?&](building|location)=/.test(location.search) ? 'report' : 'home';
   function fromAddress() {
     var id = location.hash.slice(1);
-    if (!id) go('home', { keep: true });
+    if (!id) go(START, { keep: true });
     else if (MAP.hasOwnProperty(id)) go(MAP[id], { keep: true });
   }
   window.addEventListener('hashchange', fromAddress);
-  window.addEventListener('popstate', fromAddress);
+
+  // POPUPS AND THE BACK BUTTON. While a window, the menu or the tour is open, Back closes it and the screen stays.
+  // Opening a popup adds one step to the history for Back to use up; closing it any other way takes that step back out.
+  var isActive = function (el) { return el.classList.contains('active'); };
+  var notHidden = function (el) { return !el.hidden; };
+  var POPUPS = [ // the one drawn on top comes first: [window, its own close button, is it open?]
+    ['monthlyOverlay', 'mrClose', notHidden],
+    ['clinicModal', 'btnClinicX', isActive],
+    ['safeModal', 'btnSafeX', isActive],
+    ['mapModal', 'btnMapX', isActive],
+    ['adminModal', 'btnCloseAdminModal', isActive],
+    ['sideMenu', 'btnMenuClose', function (el) { return el.classList.contains('open'); }],
+    ['tour', 'tourSkip', notHidden]
+  ];
+  var leaving = false; // true while the browser is stepping back because we asked it to
+  function topPopup() {
+    for (var i = 0; i < POPUPS.length; i++) {
+      var el = document.getElementById(POPUPS[i][0]);
+      if (el && POPUPS[i][2](el)) return document.getElementById(POPUPS[i][1]);
+    }
+    return null;
+  }
+  function onPopupStep() { return !!(history.state && history.state.scPop); }
+  function scrollBackToNormal() { setTimeout(function () { try { history.scrollRestoration = 'auto'; } catch (e) { /* older browser */ } }, 60); }
+  function syncPopups() {
+    if (leaving) return;
+    var open = !!topPopup();
+    try {
+      if (open && !onPopupStep()) {
+        history.scrollRestoration = 'manual'; // closing a popup must not move the page
+        history.pushState({ scPop: 1 }, '');
+      } else if (!open && onPopupStep()) {
+        leaving = true;
+        history.back();
+      }
+    } catch (e) { leaving = false; /* without history, the close buttons still work */ }
+  }
+  window.addEventListener('popstate', function () {
+    if (leaving) { leaving = false; scrollBackToNormal(); syncPopups(); return; }
+    var close = topPopup();
+    if (close) { scrollBackToNormal(); close.click(); return; } // Back was pressed with a popup open
+    if (onPopupStep()) { history.back(); return; }              // a left-over step of a popup that is gone
+    scrollBackToNormal();
+    fromAddress();
+  });
+  var watcher = new MutationObserver(syncPopups);
+  POPUPS.forEach(function (p) {
+    var el = document.getElementById(p[0]);
+    if (el) watcher.observe(el, { attributes: true, attributeFilter: ['class', 'hidden'] });
+  });
 
   // the Staff tab is there only while an admin is signed in
   function adminNow() {
@@ -2355,7 +2433,7 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
         }
 
         const contactOf = (r) => { const c = contacts[r.id] || {}; return { reporter: c.reporter || r.reporter || '', email: c.email || r.email || '' }; };
-        const headers = ['Report ID', 'Reporter', 'Email', 'Category', 'Building', 'Location', 'Date Observed', 'Severity', 'Status', 'Timestamp', 'Description', 'Tracking Code', 'Assigned To', 'Resolved At', 'Confirmations', 'Target Date'];
+        const headers = ['Report ID', 'Reporter', 'Email', 'Category', 'Building', 'Location', 'Date Observed', 'Severity', 'Status', 'Timestamp', 'Description', 'Tracking Code', 'Assigned To', 'Resolved At', 'Confirmations', 'Target Date', 'Marked Fake'];
         const csvRows = [headers.join(',')];
         list.forEach(r => {
           const c = contactOf(r);
@@ -2377,7 +2455,8 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
             csvText(r.assignedTo),
             csvText(resolvedMs ? new Date(resolvedMs).toISOString() : ''),
             String(confirmCountOf(r)),
-            csvText(r.targetDate)
+            csvText(r.targetDate),
+            r.hidden ? 'Yes' : ''
           ].join(','));
         });
 
@@ -2546,7 +2625,7 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
     if (!box) return;
     const b = document.getElementById('buildingZone');
     const l = document.getElementById('location');
-    const found = similarOpenReports(reports, b && b.value, l && l.value).filter(r => !deviceMark(r));
+    const found = similarOpenReports(reports.filter(r => r && !r.hidden), b && b.value, l && l.value).filter(r => !deviceMark(r));
     if (!found.length) { box.hidden = true; box.innerHTML = ''; return; }
     box.hidden = false;
     box.innerHTML = '<strong>Already reported here?</strong>'
@@ -3033,6 +3112,7 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
       show('<p class="track-line">No report found for this code. Check the code, or wait until a report saved offline has been sent.</p>');
       return;
     }
+    if (found.hidden && !isAdmin) { show('<p class="track-line">The school removed this report. If you think this is a mistake, tell a teacher.</p>'); return; }
     show(renderTrackResult(found));
   }
 
@@ -3337,6 +3417,140 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
     if (confirm('Delete ' + done.length + ' finished request' + (done.length === 1 ? '' : 's') + '?')) clinicDelete(done);
   });
 
+
+  // GUARD: bad words (English and Tagalog), joke or nonsense text, and the same report sent twice.
+  // Whole words only, so that "computer", "puto", "bubong" or "cockroach" are never caught. Words that are a real hazard
+  // ("tae", "puke" as vomit, "supot") are left alone. This check runs in the page: it stops trolls who use the form,
+  // not someone who writes their own program. "Mark as fake" is the back-up for whatever gets through.
+  const BAD_ALWAYS = ('fuck fucks fucked fucker fuckers fucking fck fcking fuk fuking motherfucker motherfucking shit shits shitty bullshit bitch bitches '
+    + 'asshole assholes cunt whore slut nigger nigga faggot putangina putanginamo putanginamu putang potangina potaena putaena tangina tanginamo tangena '
+    + 'kingina kinginamo kinangina puta pota gago gagong gagu gaguhan tarantado tarantada ulol ulul kupal pakyu pakshet punyeta puneta hinayupak '
+    + 'kantot kantutan hindot jakol burat puki pukingina bilat pekpek amputa ampota pokpok bobo tanga').split(' ');
+  const BAD_IN_TEXT = 'dick pussy porn bastard retard gaga titi tite iyot kepyas etits bayag tamod libog malibog engot ungas inamo yawa'.split(' '); // can also be names, so not checked in the name box
+  const BAD_PHRASES = ['putang ina', 'tang ina', 'pu tang ina', 'puking ina', 'anak ng puta', 'hayop ka', 'hayup ka', 'ina mo'].map((s) => s.split(' '));
+  const wordPattern = (w) => w.replace(/(.)\1*/g, (run, ch) => ch + (run.length > 1 ? '{' + run.length + ',}' : '+')); // "gagooo" is still "gago"
+  const rxAlways = BAD_ALWAYS.map((w) => ({ w, rx: new RegExp('^' + wordPattern(w) + '$') }));
+  const rxText = rxAlways.concat(BAD_IN_TEXT.map((w) => ({ w, rx: new RegExp('^' + wordPattern(w) + '$') })));
+  function plainWords(text) {
+    const s = String(text || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/[a-z0-9@$!*]+/g, (w) => /[a-z]/.test(w) // digits and signs used as letters: "g4go", "sh!t"
+        ? w.replace(/[@4]/g, 'a').replace(/0/g, 'o').replace(/1/g, 'i').replace(/3/g, 'e').replace(/[5$]/g, 's').replace(/7/g, 't').replace(/!(?=[a-z])/g, 'i').replace(/!+$/, '') : w);
+    const words = [];
+    let single = '';
+    const flush = () => { if (single.length > 2) words.push(single); else if (single) words.push(...single); single = ''; };
+    (s.match(/[a-z*]+/g) || []).forEach((w) => { // "g a g o" and "g.a.g.o" are joined back together
+      if (w.length === 1 && w !== '*') { single += w; return; }
+      flush(); words.push(w);
+    });
+    flush();
+    return words;
+  }
+  function hasBadWords(text, forName) {
+    const list = forName ? rxAlways : rxText;
+    const words = plainWords(text);
+    const isBad = (w) => {
+      if (/^[a-z]\*{2,}[a-z]*$/.test(w)) return true;                 // "p***": already masked by a phone's voice typing
+      const t = w.replace(/^\*+|\*+$/g, '');
+      if (!t) return false;
+      if (t.includes('*')) { const rx = new RegExp('^' + t.replace(/\*/g, '[a-z]') + '$'); return /^[a-z]/.test(t) && list.some((b) => rx.test(b.w)); }
+      return list.some((b) => b.rx.test(t));
+    };
+    if (words.some(isBad)) return true;
+    return BAD_PHRASES.some((ph) => words.some((_, i) => ph.every((p, k) => !!words[i + k] && new RegExp('^' + wordPattern(p) + '$').test(words[i + k]))));
+  }
+  const FILLER = /^(?:(?:ha|he|hi|ho){2,}h?|a*(?:ha){2,}h?|wa(?:ha)+|h[aeiou]h[aeiou]+|j[aeiou]j[aeiou]+|lo+l+|lmao+|rofl|xd+|test(?:ing)?|asdf[a-z]*|qwerty[a-z]*|charot|joke|lang|po|only|wala|trip|hello|hi|yo|hey|bored)$/;
+  function isNonsense(text) { // only clear junk: a short real report such as "Baha" or "Sira ang upuan" must pass
+    const s = String(text || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const solid = s.replace(/[^a-z0-9]/g, '');
+    if (solid.length < 4 || /(.)\1{5,}/.test(solid)) return true;
+    const words = s.match(/[a-z]+/g) || [];
+    if (!words.length) return true;
+    if (words.every((w) => FILLER.test(w))) return true;
+    const mashed = words.filter((w) => /asdf|sdfg|dfgh|fghj|ghjk|hjkl|qwer|zxcv|xcvb/.test(w) || (w.length >= 6 && !/[aeiouy]/.test(w)));
+    if (mashed.length && mashed.length >= words.length / 2) return true;
+    return words.length >= 4 && new Set(words).size === 1;
+  }
+
+  const GUARD_BAD = 'Please remove the bad words, then send again.';
+  const GUARD_NAME = 'Please write your name without bad words.';
+  const GUARD_JUNK = 'That does not look like a real report. Say what is wrong, in a few words.';
+  const GUARD_FIELDS = ['description', 'buildingZone', 'location', 'reporterName'];
+  const guardTouched = new Set();
+  function guardProblem(id) { // '' when the field is fine
+    const el = document.getElementById(id);
+    if (!el || el.disabled || !el.value.trim()) return '';
+    if (hasBadWords(el.value, id === 'reporterName')) return id === 'reporterName' ? GUARD_NAME : GUARD_BAD;
+    if (id === 'description' && isNonsense(el.value)) return GUARD_JUNK;
+    return '';
+  }
+  function guardPaint(id) {
+    const el = document.getElementById(id);
+    if (!el) return '';
+    const msg = guardProblem(id);
+    el.setCustomValidity(msg && lang === 'fil' ? (lookupFil(msg) || msg) : msg); // this is what "Next" and "Submit" check
+    let note = document.getElementById('guard-' + id);
+    if (!note) {
+      note = document.createElement('p');
+      note.id = 'guard-' + id; note.className = 'guard-msg'; note.setAttribute('role', 'alert'); note.hidden = true;
+      el.insertAdjacentElement('beforebegin', note); // above the box, so the keyboard and the tab bar do not cover it
+    }
+    // bad words are pointed out while typing; "not a real report" only once the student has moved on or tried to send
+    const show = !!msg && (msg !== GUARD_JUNK || guardTouched.has(id));
+    if (show && note.textContent !== msg && note.dataset.en !== msg) { note.textContent = msg; note.dataset.en = msg; }
+    if (!show) { note.textContent = ''; delete note.dataset.en; }
+    note.hidden = !show;
+    el.classList.toggle('guard-bad', show);
+    return msg;
+  }
+  function guardAll() { return GUARD_FIELDS.map(guardPaint).filter(Boolean)[0] || ''; }
+  const DUP_KEY = 'sc-dupes'; // what this phone sent in the last day, kept only on the phone
+  const dupKey = (d, b, l) => [d, b, l].map((x) => String(x || '').toLowerCase().replace(/[^a-z0-9]+/g, '')).join('|');
+  function sentBefore() {
+    try { const list = JSON.parse(localStorage.getItem(DUP_KEY) || '[]'); return Array.isArray(list) ? list.filter((x) => x && x.t > Date.now() - 86400000) : []; }
+    catch (e) { return []; }
+  }
+  function rememberSent(r) {
+    try { const list = sentBefore(); list.push({ k: dupKey(r.description, r.building, r.location), t: Date.now() }); localStorage.setItem(DUP_KEY, JSON.stringify(list.slice(-30))); } catch (e) { /* storage blocked */ }
+  }
+  (function guardForm() {
+    const form = document.getElementById('hazardForm');
+    if (!form) return;
+    // while the student is typing again, the "not a real report" note steps aside until they move on or press Next
+    form.addEventListener('input', (e) => { if (GUARD_FIELDS.includes(e.target.id)) { guardTouched.delete(e.target.id); guardPaint(e.target.id); } });
+    form.addEventListener('change', (e) => { if (GUARD_FIELDS.includes(e.target.id)) { guardTouched.add(e.target.id); guardPaint(e.target.id); } });
+    // places can be filled in without typing (map, QR code, voice): look again just before Next or Submit
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('#stepNext, #submitBtn, #steps button')) return;
+      guardAll();
+      const at = document.getElementById('reportCard').getAttribute('data-at');
+      GUARD_FIELDS.forEach((id) => { const el = document.getElementById(id); if (el && (e.target.closest('#submitBtn') || (at === '2' && id === 'description'))) { guardTouched.add(id); guardPaint(id); } });
+    }, true);
+    form.addEventListener('reset', () => setTimeout(() => { guardTouched.clear(); guardAll(); }, 0));
+    const anon = document.getElementById('anonToggle');
+    if (anon) anon.addEventListener('change', () => setTimeout(guardAll, 0));
+    new MutationObserver(guardAll).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    guardAll();
+  })();
+
+  // MARK AS FAKE: the report leaves the public list, the counts and the maps, but is kept (with the private contact) for staff.
+  window.setReportHidden = async function (reportId, hide) {
+    if (!isAdmin) { alert('Unauthorized action.'); return; }
+    const report = reports.find((r) => r.id === reportId);
+    if (!report) return;
+    if (hide && !confirm('Mark this report as fake? Students will no longer see it. You can restore it later.')) return;
+    if (!db || !navigator.onLine) { showToast('You are offline. Nothing was changed.'); return; }
+    try {
+      await updateDoc(doc(db, 'hazardReports', reportId), { hidden: !!hide });
+      report.hidden = !!hide;
+      saveState(); renderFeed(); renderSimilarReports();
+      showToast(hide ? 'Marked as fake. Students no longer see it.' : 'Restored. Students can see it again.');
+    } catch (err) {
+      console.warn('Could not mark the report:', err);
+      showToast(err && err.code === 'permission-denied' ? 'Could not save. Publish the newest database rules first.' : 'Could not save. Try again.');
+    }
+  };
+  const shownReports = () => reports.filter((r) => r && !r.hidden); // what counts: everything not marked as fake
+
   // FORM SUBMIT HANDLER
   const hazardForm = document.getElementById('hazardForm');
   if (hazardForm) {
@@ -3367,8 +3581,14 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
         showToast('We could not send this report. Please reload the page and try again, or tell a teacher.');
         return;
       }
+      const unfit = guardAll(); // bad words or junk text (normally already caught by the form's own check)
+      if (unfit) { GUARD_FIELDS.forEach((id) => guardTouched.add(id)); guardAll(); showToast(unfit); return; }
       const blocked = spamBlockMessage();
       if (blocked) { showToast(blocked); return; } // the form stays filled in
+      if (!isAdmin) {
+        const k = dupKey(descInput.value, buildingInput.value, locationInput.value);
+        if (sentBefore().some((x) => x.k === k)) { showToast('You already sent this same report today. Check it with your tracking code.'); return; }
+      }
 
       const now = new Date();
       const currentTimestamp = Date.now(); // FIX 6: FIXED ANCHOR TIMESTAMP
@@ -3420,6 +3640,7 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
       }
 
       recordSent();
+      rememberSent(newReport);
 
       if (newReport.email || newReport.severity === "High") {
         sendEmailConfirmation(newReport);
@@ -3901,7 +4122,7 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
     if (!isAdmin) { card.hidden = true; closeMonthly(); return; }
     card.hidden = false;
 
-    const ins = computeInsights(reports, Date.now(), OVERDUE_DAYS);
+    const ins = computeInsights(shownReports(), Date.now(), OVERDUE_DAYS);
     const setText = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
     setText('insightsSub', `Based on the latest ${ins.total} report${ins.total === 1 ? '' : 's'} loaded on this page.`);
     setText('insOverdue', ins.overdue);
@@ -3977,6 +4198,7 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
           snap.docs.forEach(d => {
             if (!SAFE_ID.test(String(d.id))) return;
             const data = d.data();
+            if (data.hidden) return; // marked as fake: not part of the monthly summary
             if (data.clientId) { if (seen.has(data.clientId)) return; seen.add(data.clientId); }
             list.push(slimForSummary(d.id, data));
           });
@@ -3997,7 +4219,7 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
         console.warn('Monthly summary: could not read the database, using the reports on this device:', err);
       }
     }
-    const mine = reports.filter(r => r && r.id).map(r => slimForSummary(r.id, r));
+    const mine = shownReports().filter(r => r.id).map(r => slimForSummary(r.id, r));
     return {
       received: mine, resolvedIn: mine, unresolved: mine,
       warning: `The database could not be reached, so this summary uses only the ${mine.length} report${mine.length === 1 ? '' : 's'} stored on this device. Some reports may be missing. Connect to the internet and create it again for the full picture.`
@@ -4228,12 +4450,13 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
     const mProgressCard = document.getElementById('mProgressCard');
     const mProgressIndicator = document.getElementById('mProgressIndicator');
 
-    const inProgressCount = reports.filter(r => r.status === 'In Progress').length;
+    const counted = shownReports();
+    const inProgressCount = counted.filter(r => r.status === 'In Progress').length;
 
-    if (mTotal) mTotal.textContent = reports.length;
-    if (mOpen) mOpen.textContent = reports.filter(r => r.status === 'Open').length;
+    if (mTotal) mTotal.textContent = counted.length;
+    if (mOpen) mOpen.textContent = counted.filter(r => r.status === 'Open').length;
     if (mProgress) mProgress.textContent = inProgressCount;
-    if (mResolved) mResolved.textContent = reports.filter(r => r.status === 'Resolved').length;
+    if (mResolved) mResolved.textContent = counted.filter(r => r.status === 'Resolved').length;
 
     if (mProgressCard && mProgressIndicator) {
       if (inProgressCount > 0) {
@@ -4262,7 +4485,7 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
     const container = document.getElementById('reportsList');
     if (!container) return;
 
-    let filtered = reports.filter(r => {
+    let filtered = (isAdmin ? reports : shownReports()).filter(r => {
       const matchFilter = (activeFilter === 'All')
         || (activeFilter === 'Past target' ? (isAdmin && r.status !== 'Resolved' && !!(targetInfo(r, Date.now()) || {}).late) : r.status === activeFilter);
       const matchQuery = !searchQuery || 
@@ -4334,7 +4557,8 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
           </div>` : '';
 
       return `
-        <div class="report-card sev-${safeSeverity} ${isInProgress ? 'status-in-progress' : ''}">
+        <div class="report-card sev-${safeSeverity} ${isInProgress ? 'status-in-progress' : ''} ${r.hidden ? 'is-fake' : ''}">
+          ${r.hidden ? '<span class="fake-tag" data-no-i18n>Marked as fake. Students cannot see this.</span>' : ''}
           <div class="report-top">
             <div class="report-title">
               <span data-ci="${safeCategory}">${safeCategory}</span> — <span>${safeLocation} (${safeBuilding})</span>
@@ -4362,6 +4586,7 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
                 <option value="In Progress" ${r.status === 'In Progress' ? 'selected' : ''}>In Progress</option>
                 <option value="Resolved" ${r.status === 'Resolved' ? 'selected' : ''}>Resolved</option>
               </select>
+              ${String(r.id).startsWith('loc_') ? '' : `<button type="button" class="btn-fake-report" onclick="setReportHidden('${r.id}', ${!r.hidden})">${r.hidden ? '↩ Restore' : '🚫 Mark as fake'}</button>`}
               <button type="button" class="btn-delete-report" onclick="deleteReport('${r.id}')">🗑 Delete</button>
             </div>
             <div class="admin-actions admin-actions-more">
@@ -4387,7 +4612,7 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
     const counts = {};
     categories.forEach(c => counts[c] = 0);
 
-    reports.forEach(r => {
+    shownReports().forEach(r => {
       if (counts[r.category] !== undefined) {
         counts[r.category]++;
       } else {
@@ -4429,7 +4654,7 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
     const info = document.getElementById('feedMoreInfo');
     const atCap = feedLimit >= FEED_MAX;
     wrap.hidden = !(db && feedHasMore);
-    const n = reports.filter(r => !String(r.id).startsWith('loc_')).length;
+    const n = (isAdmin ? reports : shownReports()).filter(r => !String(r.id).startsWith('loc_')).length;
     if (info) {
       info.textContent = `Showing the newest ${n} reports. Search and filters only look at these.` +
         (atCap && isAdmin ? ' Use Export CSV or the Monthly summary to see every report.' : '');
@@ -4528,6 +4753,19 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
   // LANGUAGE: English / Filipino. Covers what students see; staff tools (admin window, insights, monthly summary) stay in English.
   // Every phrase is looked up by its exact English text, so the English text in the page is the only source of truth.
   const FIL = {
+ "Speak in:": "Magsalita sa:",
+ "[aria-label] Voice language": "[aria-label] Wika sa pagsasalita",
+ "Listening in Tagalog. Speak now. Tap Stop when you are done.": "Nakikinig sa Tagalog. Magsalita ka na. Pindutin ang Tigil kapag tapos ka na.",
+ "Listening in English. Speak now. Tap Stop when you are done.": "Nakikinig sa English. Magsalita ka na. Pindutin ang Tigil kapag tapos ka na.",
+ "On iPhone, Tagalog voice typing may not work. If the words come out wrong, type instead.": "Sa iPhone, baka hindi gumana ang boses sa Tagalog. Kapag mali ang lumabas, mag-type na lang.",
+ "This phone cannot type Tagalog by voice. Type it, or choose English.": "Hindi kaya ng phone na ito ang boses sa Tagalog. I-type mo na lang, o piliin ang English.",
+ "This phone cannot type English by voice. Type it instead.": "Hindi kaya ng phone na ito ang boses sa English. I-type mo na lang.",
+ "Please remove the bad words, then send again.": "Pakitanggal ang masasamang salita, saka ipadala ulit.",
+ "Please write your name without bad words.": "Pakisulat ang pangalan mo nang walang masamang salita.",
+ "That does not look like a real report. Say what is wrong, in a few words.": "Parang hindi ito totoong report. Sabihin sa ilang salita kung ano ang problema.",
+ "You already sent this same report today. Check it with your tracking code.": "Naipadala mo na ang report na ito ngayong araw. Tingnan mo gamit ang tracking code mo.",
+ "Real hazards only. Bad words and joke reports are blocked, and staff can remove fake reports.": "Totoong panganib lang. Bawal ang masasamang salita at birong report, at puwedeng alisin ng staff ang peke.",
+ "The school removed this report. If you think this is a mistake, tell a teacher.": "Inalis ng paaralan ang report na ito. Kung sa tingin mo ay mali ito, sabihin sa guro.",
  "🚨 Campus Emergency Alert": "🚨 Emergency sa Campus",
  "DepEd Advisory": "Paalala ng DepEd",
  "Melchora Aquino High School SafeCampus Active — Keep campus pathways clear.": "Gumagana na ang SafeCampus ng Melchora Aquino High School. Huwag harangan ang mga daanan sa campus.",
@@ -5164,7 +5402,7 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
       const spots = {};
       let off = 0, total = 0;
       reports.forEach((r) => {
-        if (!r || (r.status !== 'Open' && r.status !== 'In Progress')) return; // fixed reports do not glow
+        if (!r || r.hidden || (r.status !== 'Open' && r.status !== 'In Progress')) return; // fixed and fake reports do not glow
         total++;
         const id = window.SCMap.matchSpot(r.building, r.location);
         if (!id) { off++; return; }
@@ -5541,7 +5779,20 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
     const voiceBtn = $('btnVoice'), voiceMsg = $('voiceMsg'), voiceNote = $('voiceNote');
     const MAX = 1000;
     const calmMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('calm');
-    let rec = null, listening = false, base = '', heard = false, failed = false;
+    let rec = null, listening = false, base = '', heard = false, failed = false, switching = false;
+    // The language a student SPEAKS is its own choice (many read the page in English and talk in Tagalog). Tagalog unless changed.
+    const VOICE_KEY = 'sc-voice';
+    const voiceBox = $('voiceLangs');
+    let voiceLang = 'fil';
+    try { if (localStorage.getItem(VOICE_KEY) === 'en') voiceLang = 'en'; } catch (e) { /* storage blocked: Tagalog */ }
+    const isApple = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const APPLE_NOTE = 'On iPhone, Tagalog voice typing may not work. If the words come out wrong, type instead.';
+    const listenText = () => voiceLang === 'fil' ? 'Listening in Tagalog. Speak now. Tap Stop when you are done.' : 'Listening in English. Speak now. Tap Stop when you are done.';
+    function paintLang() {
+      if (!voiceBox) return;
+      voiceBox.querySelectorAll('[data-vlang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.vlang === voiceLang)));
+      if (isApple && !listening) say(voiceLang === 'fil' ? APPLE_NOTE : '');
+    }
 
     function setText(el, text) { if (el.textContent !== text) el.textContent = text; }
     function hasPhoto() { try { return !!currentPhotoBase64; } catch (e) { return false; } }
@@ -5607,9 +5858,9 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
       let r;
       try { r = new SR(); } catch (e) { say('Voice typing did not work this time. You can type instead.', true); return; }
       rec = r; base = desc.value; heard = false; failed = false;
-      r.lang = lang === 'fil' ? 'fil-PH' : 'en-PH';
+      r.lang = voiceLang === 'fil' ? 'fil-PH' : 'en-PH';
       r.interimResults = true; r.continuous = false; r.maxAlternatives = 1;
-      r.onstart = () => { listening = true; say('Listening. Speak now. Tap Stop when you are done.'); paintVoice(); };
+      r.onstart = () => { listening = true; say(listenText()); paintVoice(); };
       r.onresult = (ev) => {
         let said = '';
         for (let i = 0; i < ev.results.length; i++) { const x = ev.results[i]; if (x && x[0]) said += x[0].transcript + ' '; }
@@ -5623,19 +5874,32 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
           : (c === 'not-allowed' || c === 'service-not-allowed') ? 'The microphone is blocked. Allow it in your browser settings, or type instead.'
           : c === 'network' ? 'Voice typing needs a signal. You can type instead.'
           : c === 'audio-capture' ? 'No microphone was found. You can type instead.'
+          : c === 'language-not-supported' ? (voiceLang === 'fil' ? 'This phone cannot type Tagalog by voice. Type it, or choose English.' : 'This phone cannot type English by voice. Type it instead.')
           : 'Voice typing did not work this time. You can type instead.', true);
       };
       r.onend = () => {
         listening = false;
         if (rec === r) rec = null;
-        if (!failed) { if (heard) say('Added. Tap Speak to add more, or fix the words by typing.'); else say('I did not hear anything. Tap Speak and try again.', true); }
+        if (switching) { switching = false; say(isApple && voiceLang === 'fil' ? APPLE_NOTE : ''); }
+        else if (!failed) { if (heard) say('Added. Tap Speak to add more, or fix the words by typing.'); else say(isApple && voiceLang === 'fil' ? APPLE_NOTE : 'I did not hear anything. Tap Speak and try again.', true); }
         paintVoice();
       };
-      try { r.start(); listening = true; say('Listening. Speak now. Tap Stop when you are done.'); paintVoice(); }
+      try { r.start(); listening = true; say(listenText()); paintVoice(); }
       catch (e) { rec = null; listening = false; say('Voice typing did not work this time. You can type instead.', true); paintVoice(); }
     }
     if (SR) {
       voiceBtn.hidden = false; voiceNote.hidden = false;
+      if (voiceBox) {
+        voiceBox.hidden = false; paintLang();
+        voiceBox.addEventListener('click', (e) => {
+          const b = e.target.closest('[data-vlang]');
+          if (!b || b.dataset.vlang === voiceLang) return;
+          voiceLang = b.dataset.vlang === 'en' ? 'en' : 'fil';
+          try { localStorage.setItem(VOICE_KEY, voiceLang); } catch (err) { /* it just is not remembered */ }
+          if (listening) { switching = true; stopVoice(true); }
+          say(''); paintLang();
+        });
+      }
       voiceBtn.addEventListener('click', startVoice);
       qk.say.addEventListener('click', () => {
         startVoice(); // first, while the tap still counts as the student's own action
