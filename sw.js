@@ -1,7 +1,7 @@
 // Bump this number whenever you want to force every device to drop its old cache.
-const CACHE_NAME = 'safecampus-cache-v10';
+const CACHE_NAME = 'safecampus-cache-v11';
 // Relative paths so it works from a sub-folder like zarcheus.github.io/safecampus/
-const ASSETS_TO_CACHE = ['./', './index.html', './manifest.json', './logo.png', './icon-192.png', './icon-maskable-192.png'];
+const ASSETS_TO_CACHE = ['./', './index.html', './manifest.json', './logo.png', './icon-192.png', './icon-maskable-192.png', './badge.png'];
 const PAGE_TIMEOUT_MS = 4000; // on slow signal, fall back to the saved page after 4s
 
 self.addEventListener('install', (event) => {
@@ -83,4 +83,35 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(cacheFirst(req));
   }
   // Everything else (Firestore live data, etc.) goes straight to the network untouched.
+});
+
+// ---------- phone alerts (sent by the school's notification helper) ----------
+self.addEventListener('push', (event) => {
+  let payload = {};
+  try { payload = event.data ? event.data.json() : {}; } catch (e) { /* not ours */ }
+  const d = (payload && payload.data) || (payload && payload.notification) || {};
+  const drill = d.kind === 'drill';
+  event.waitUntil(self.registration.showNotification(String(d.title || 'SafeCampus').slice(0, 80), {
+    body: String(d.body || '').slice(0, 200),
+    icon: './icon-192.png',
+    badge: './badge.png',
+    tag: String(d.tag || 'safecampus').slice(0, 80),
+    renotify: drill,
+    requireInteraction: drill,
+    vibrate: drill ? [500, 200, 500, 200, 500] : [200, 100, 200],
+    data: { url: String(d.url || './') },
+  }));
+});
+
+// tapping an alert opens SafeCampus at the right tab
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const scope = self.registration.scope;
+  let url = new URL((event.notification.data && event.notification.data.url) || './', scope);
+  if (!url.href.startsWith(scope)) url = new URL('./', scope); // only ever this site
+  event.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((list) => {
+    const open = list.find((c) => c.url.startsWith(scope));
+    if (open) { open.postMessage({ scOpen: url.hash }); return open.focus(); }
+    return self.clients.openWindow(url.href);
+  }));
 });

@@ -1244,6 +1244,27 @@
   html.app #appHome > *, html.app[data-tab] main .grid-layout > * { animation:appIn .2s ease-out backwards; }
   html.app.calm #appHome > *, html.app.calm[data-tab] main .grid-layout > * { animation:none; }
   @media (prefers-reduced-motion: reduce) { html.app #appHome > *, html.app[data-tab] main .grid-layout > * { animation:none; } }
+
+  /* ALERTS */
+  #alertCard { display:none; }
+  html[data-tab="home"] #alertCard:not([hidden]) { display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; width:calc(100% - 24px); max-width:680px; margin:14px auto 0; padding:14px 16px; border:1px solid var(--line); border-radius:18px; background:var(--paper); }
+  html.app[data-tab="home"] #appHome #alertCard:not([hidden]) { width:100%; margin-top:14px; border-radius:22px; }
+  #alertCard .al-text { flex:1 1 190px; min-width:0; }
+  #alertCard b { display:block; font-size:.95rem; }
+  #alertCard small { display:block; color:var(--text-muted); font-size:.8rem; line-height:1.4; }
+  #alertCard .btn { min-height:44px; justify-content:center; }
+  #alertCard .btn[hidden], #alertCard .al-opt[hidden], #alertCard .al-off[hidden] { display:none; }
+  #alertCard .al-opt { display:flex; flex-basis:100%; align-items:center; gap:10px; min-height:44px; margin:0; font-size:.86rem; font-weight:600; }
+  #alertCard .al-opt input { width:20px; height:20px; flex:0 0 auto; }
+  #alertCard .al-off { flex-basis:100%; min-height:44px; padding:0; border:0; background:none; color:var(--text-muted); font:inherit; font-size:.82rem; text-align:left; text-decoration:underline; cursor:pointer; }
+  .push-staff { border:1px solid var(--line); border-radius:var(--radius-lg); padding:18px !important; margin-bottom:24px !important; }
+  .push-staff h4 { margin:0; }
+  .push-staff .form-group { margin:10px 0; }
+  .push-staff input[type="url"], .push-staff input[type="text"] { width:100%; padding:14px 16px; border:1.5px solid var(--line); border-radius:16px; font:inherit; font-size:.95rem; background:var(--paper); color:var(--ink); }
+  .push-staff input:focus { border-color:var(--accent); }
+  .push-staff .al-opt { display:flex; align-items:center; gap:10px; min-height:44px; font-size:.9rem; }
+  .push-staff .al-opt input { width:20px; height:20px; flex:0 0 auto; }
+  .push-staff .btn { min-height:44px; }
 </style>
 </head>
 <body>
@@ -1340,6 +1361,12 @@
     <div><b>Get SafeCampus as an app</b><small>Opens full screen from your home screen, with My reports and quick buttons.</small></div>
     <button type="button" class="btn btn-primary" id="getAppBtn">Install</button>
     <p id="getAppSteps" hidden>On iPhone: open this page in Safari, tap the Share button, then Add to Home Screen.</p>
+  </div>
+  <div id="alertCard" data-view="home" hidden>
+    <div class="al-text"><b id="alTitle">Alerts</b><small id="alSub">Your phone buzzes for drills and new hazard reports.</small></div>
+    <button type="button" class="btn btn-primary" id="alBtn">Turn on alerts</button>
+    <label class="al-opt" id="alOpt" hidden><input type="checkbox" id="alReports" checked /> <span>Also tell me about new hazard reports</span></label>
+    <button type="button" class="al-off" id="alOff" hidden>Turn off alerts</button>
   </div>
   <div class="hero" data-view="home">
     <div class="hero-panel">
@@ -1580,6 +1607,14 @@
         </div>
         <p class="insights-sub">Private: only signed-in staff see these. Delete a request once the student has been helped.</p>
         <div class="clinic-list" id="clinicList"></div>
+      </div>
+      <div class="analytics-card push-staff" data-view="staff" id="pushStaffCard" hidden>
+        <h4>&#128227; Phone alerts</h4>
+        <p class="insights-sub" id="pushState">Alerts reach phones while SafeCampus is open. To reach closed apps too, paste the two values from the setup steps.</p>
+        <div class="form-group"><label for="pushKey">Web push key</label><input type="text" id="pushKey" autocomplete="off" spellcheck="false" /></div>
+        <div class="form-group"><label for="pushUrl">Helper address</label><input type="url" id="pushUrl" autocomplete="off" spellcheck="false" placeholder="https://script.google.com/macros/s/.../exec" /></div>
+        <label class="al-opt"><input type="checkbox" id="pushReports" checked /> <span>Tell everyone when a new report comes in</span></label>
+        <button type="button" class="btn btn-primary" id="btnPushSave">Save alert settings</button>
       </div>
       <div class="analytics-card drill-staff" data-view="staff" id="drillStaffCard" hidden>
         <h4>&#128680; Evacuation drill <span class="drill-live" id="drillLivePill" hidden>LIVE</span></h4>
@@ -2774,7 +2809,7 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
     } finally {
       isSyncing = false;
     }
-    if (syncedCount > 0) showToast('🔄 Offline reports synchronized with server!');
+    if (syncedCount > 0) { showToast('🔄 Offline reports synchronized with server!'); pokeHelper(); }
   }
 
   // NETWORK STATUS TRACKER
@@ -2838,11 +2873,13 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
       startContactsListener();
       startClinicListener();
       try { if (typeof window.__dr === 'function') window.__dr(true); } catch (e) { /* the drill card is optional */ }
+      pushStaff(true);
     } else {
       isAdmin = false;
       stopContacts();
       stopClinicListener();
       try { if (typeof window.__dr === 'function') window.__dr(false); } catch (e) { /* the drill card is optional */ }
+      pushStaff(false);
     }
     updateAdminBtnUI();
     renderFeed();
@@ -3706,10 +3743,12 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
       let firestoreSaved = false;
       if (db && navigator.onLine) {
         try {
+          (ownCodes = ownCodes || new Set()).add(newReport.trackingCode);
           newReport.id = await saveReportWithContact(newReport);
           markDevice(newReport.id, 'reported');
           renderFeed(); // the feed may already have drawn this report while it was saving
           firestoreSaved = true;
+          pokeHelper();
         } catch (error) {
           console.warn('Firestore submission failed, falling back to local state:', error);
         }
@@ -5194,7 +5233,21 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
  "Get SafeCampus as an app": "Gawing app ang SafeCampus",
  "Opens full screen from your home screen, with My reports and quick buttons.": "Bubukas nang buo mula sa home screen, may Mga report ko at mabilisang mga button.",
  "How to install": "Paano i-install",
- "On iPhone: open this page in Safari, tap the Share button, then Add to Home Screen.": "Sa iPhone: buksan ito sa Safari, i-tap ang Share, tapos Add to Home Screen."
+ "On iPhone: open this page in Safari, tap the Share button, then Add to Home Screen.": "Sa iPhone: buksan ito sa Safari, i-tap ang Share, tapos Add to Home Screen.",
+ "Alerts": "Mga alert",
+ "Your phone buzzes for drills and new hazard reports.": "Magva-vibrate ang phone mo kapag may drill o bagong report.",
+ "Turn on alerts": "Buksan ang mga alert",
+ "Also tell me about new hazard reports": "Sabihan din ako kapag may bagong report",
+ "Turn off alerts": "Patayin ang mga alert",
+ "Alerts are on": "Bukas ang mga alert",
+ "Alerts are blocked": "Naka-block ang mga alert",
+ "Notifications are turned off for this site. Allow them in your phone settings, then come back.": "Naka-off ang notification para sa site na ito. Payagan sa settings ng phone, tapos bumalik.",
+ "They arrive even when the app is closed.": "Darating ang mga ito kahit sarado ang app.",
+ "They arrive while the app is open.": "Darating ang mga ito habang bukas ang app.",
+ "For now they arrive while the app is open. Alerts for a closed app could not be set up yet.": "Sa ngayon, habang bukas lang ang app darating. Hindi pa na-set up ang alert para sa saradong app.",
+ "Setting up alerts for when the app is closed...": "Sine-set up ang alert para sa saradong app...",
+ "Try again": "Subukan ulit",
+ "On iPhone, first add SafeCampus to your Home Screen (Share, then Add to Home Screen), then turn on alerts in the app.": "Sa iPhone, idagdag muna ang SafeCampus sa Home Screen (Share, tapos Add to Home Screen), saka buksan ang alert sa app."
 };
   const FIL_STATUS = {"Open": "Hindi pa naaayos", "In Progress": "Inaayos na", "Resolved": "Naayos na"};
   const FIL_PATTERNS = [
@@ -5826,6 +5879,7 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
       startedHere = id; // the person who pressed Start does not need a pop-up about it
       try {
         await setDoc(drillRef, { active: true, id, kind, startedAt: serverTimestamp(), expected });
+        if (window.__poke) window.__poke();
         note('');
       } catch (err) { console.warn('Could not start the drill:', err); note('Could not start the drill. Try again.', true); }
       $('btnDrillStart').disabled = false;
@@ -5838,6 +5892,7 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
       $('btnDrillEnd').disabled = true;
       try {
         await updateDoc(drillRef, { active: false, endedAt: serverTimestamp(), total: sum(by), byGrade: by, durationSec: Math.max(0, Math.round((Date.now() - startMs()) / 1000)) });
+        if (window.__poke) window.__poke();
         note('');
       } catch (err) { console.warn('Could not end the drill:', err); note('Could not end the drill. Try again.', true); }
       $('btnDrillEnd').disabled = false;
@@ -6327,6 +6382,205 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u);}},{
       try { history.replaceState(history.state, '', location.pathname + rest + location.hash); } catch (e) { /* the address stays */ }
       const opener = document.querySelector('#appHome [data-clinic-open]'); if (opener) opener.click();
     }
+  })();
+
+  // ================= ALERTS =================
+  // While SafeCampus is open, this code watches for new reports and drills and shows a notification itself.
+  // When it is closed, the school's notification helper (a free Google Apps Script) sends the same alerts.
+  var alertKnown = null, pokeWaiting = false, ownCodes = null, alertsConnected = false; // "var": the hooks above may run before this line does
+  var pushCfg = null;
+  const ALERT_KEY = 'sc-alerts';
+  const FIREBASE_BASE = 'https://www.gstatic.com/firebasejs/12.19.0/';
+  function alertPrefs() {
+    let p = {};
+    try { p = JSON.parse(localStorage.getItem(ALERT_KEY) || '{}') || {}; } catch (e) { p = {}; }
+    return { on: p.on === true, reports: p.reports !== false, fid: typeof p.fid === 'string' ? p.fid : '', full: p.full === true };
+  }
+  function saveAlertPrefs(p) { try { localStorage.setItem(ALERT_KEY, JSON.stringify(p)); } catch (e) { /* this visit only */ } }
+  const canNotify = () => 'Notification' in window && 'serviceWorker' in navigator;
+  const alertsOn = () => canNotify() && Notification.permission === 'granted' && alertPrefs().on;
+  const helperReady = () => !!(pushCfg && /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(pushCfg.url || '') && /^[A-Za-z0-9_-]{60,120}$/.test(pushCfg.vapidKey || ''));
+
+  // "something new happened, look now": the helper reads the database itself, so nothing is sent but the nudge
+  function pokeHelper() {
+    if (!helperReady()) { pokeWaiting = true; return; }
+    pokeWaiting = false;
+    fetch(pushCfg.url, { method: 'POST', mode: 'no-cors', body: JSON.stringify({ action: 'check' }) }).catch(() => {});
+  }
+  window.__poke = pokeHelper;
+
+  async function helperSubscribe(fid, drills, reportsWanted) {
+    const answer = await fetch(pushCfg.url, { method: 'POST', body: JSON.stringify({ action: 'subscribe', fid, drills, reports: reportsWanted }) });
+    const json = await answer.json();
+    return !!(json && json.ok === true);
+  }
+  let messagingPromise = null;
+  async function pushRegister() { // true once the helper knows this phone
+    if (!helperReady() || !('PushManager' in window)) return false;
+    const m = await import(FIREBASE_BASE + 'firebase-messaging.js');
+    if (!(await m.isSupported())) return false;
+    const registration = await navigator.serviceWorker.ready;
+    if (!messagingPromise) messagingPromise = Promise.resolve(m.getMessaging(app));
+    const messaging = await messagingPromise;
+    const fid = await new Promise((resolve, reject) => {
+      const timer = setTimeout(() => { const old = alertPrefs().fid; if (old) resolve(old); else reject(new Error('no registration id')); }, 15000);
+      m.onRegistered(messaging, (id) => { clearTimeout(timer); resolve(id); });
+      m.register(messaging, { vapidKey: pushCfg.vapidKey, serviceWorkerRegistration: registration }).catch((e) => { clearTimeout(timer); reject(e); });
+    });
+    const p = alertPrefs();
+    const ok = await helperSubscribe(fid, true, p.reports);
+    saveAlertPrefs({ ...p, fid, full: ok });
+    return ok;
+  }
+
+  async function showAlert(title, body, tag, url, urgent) {
+    if (!alertsOn()) return;
+    try {
+      const registration = await navigator.serviceWorker.ready;
+      await registration.showNotification(title, { body, tag, icon: 'icon-192.png', badge: 'badge.png', data: { url }, renotify: !!urgent, requireInteraction: !!urgent, vibrate: urgent ? [500, 200, 500, 200, 500] : [200, 100, 200] });
+    } catch (e) { console.warn('Could not show the alert:', e); }
+  }
+  function shake(pattern) { if (navigator.vibrate) { try { navigator.vibrate(pattern); } catch (e) { /* not allowed yet */ } } }
+
+  // new reports, noticed by the open app
+  function checkNewReports() {
+    if (!window.__feedSeen) return;
+    const first = alertKnown === null;
+    if (first) alertKnown = new Set();
+    const fresh = [];
+    reports.forEach((r) => {
+      if (!r || !r.id || String(r.id).startsWith('loc_') || alertKnown.has(r.id)) return;
+      alertKnown.add(r.id);
+      const when = (r.createdAt && typeof r.createdAt.toMillis === 'function') ? r.createdAt.toMillis() : Number(r.createdAt) || 0;
+      if (!first && !r.hidden && when > Date.now() - 10 * 60 * 1000 && !(ownCodes && ownCodes.has(r.trackingCode)) && !readMine().some((x) => x.c === r.trackingCode)) fresh.push(r);
+    });
+    if (!fresh.length || !alertsOn() || !alertPrefs().reports || (pushCfg && pushCfg.reports === false)) return;
+    const fil = document.documentElement.lang === 'fil';
+    const r = fresh[0];
+    const place = hasBadWords(r.building || '') ? '' : String(r.building || '').slice(0, 40);
+    const title = fresh.length > 1 ? (fil ? `${fresh.length} bagong report ng delikado` : `${fresh.length} new hazard reports`) : (fil ? 'Bagong report ng delikado' : 'New hazard report');
+    const body = fresh.length > 1 ? (fil ? 'Buksan ang SafeCampus para makita.' : 'Open SafeCampus to see them.') : [tr(String(r.category || '')), place].filter(Boolean).join(' · ');
+    showAlert(title, body, 'sc-new-report', './#reports', false);
+    if (!document.hidden) { showToast(`${title}: ${body}`); shake([200, 100, 200]); }
+  }
+
+  // drills, noticed by the open app
+  let drillKnown = null;
+  function checkDrill(snap) {
+    const d = snap.exists() ? snap.data() : null;
+    const key = d && typeof d.id === 'string' ? d.id + ':' + (d.active === true) : '';
+    const before = drillKnown;
+    drillKnown = key;
+    if (before === null || key === before || !d || !key) return; // already running when the app opened: the drill screen shows it
+    if (!alertsOn()) return;
+    const fil = document.documentElement.lang === 'fil';
+    if (d.active === true) {
+      const kind = d.kind === 'Fire' ? (fil ? 'DRILL sa sunog' : 'DRILL: Fire') : d.kind === 'Earthquake' ? (fil ? 'DRILL sa lindol' : 'DRILL: Earthquake') : (fil ? 'DRILL sa paglikas' : 'DRILL: Evacuation');
+      showAlert(kind, fil ? 'Pagsasanay ito. Sumunod sa guro papunta sa evacuation area.' : 'This is a practice. Follow your teacher to the evacuation area.', 'sc-drill-' + d.id, './#home', true);
+      if (!inApp()) shake([500, 200, 500, 200, 500]); // the app already buzzes for its drill screen
+    } else if (before === d.id + ':true') {
+      showAlert(fil ? 'Tapos na ang drill' : 'Drill ended', fil ? 'Tapos na ang pagsasanay. Salamat.' : 'The practice is over. Thank you.', 'sc-drill-' + d.id + '-end', './#home', false);
+    }
+  }
+
+  // ---------- the "alerts" card ----------
+  const iPhoneBrowser = () => /iphone|ipad|ipod/i.test(navigator.userAgent || '') && !inApp();
+  let alertBusy = false;
+  function paintAlerts() {
+    const card = byId('alertCard');
+    if (!card) return;
+    const set = (title, sub, button, opts) => {
+      byId('alTitle').textContent = title; byId('alSub').textContent = sub;
+      byId('alBtn').hidden = !button; if (button) byId('alBtn').textContent = button;
+      byId('alOpt').hidden = !opts; byId('alOff').hidden = !opts;
+    };
+    if (iPhoneBrowser()) { card.hidden = false; set('Alerts', 'On iPhone, first add SafeCampus to your Home Screen (Share, then Add to Home Screen), then turn on alerts in the app.', '', false); return; }
+    if (!canNotify()) { card.hidden = true; return; }
+    card.hidden = false;
+    const p = alertPrefs();
+    byId('alReports').checked = p.reports;
+    if (Notification.permission === 'denied') set('Alerts are blocked', 'Notifications are turned off for this site. Allow them in your phone settings, then come back.', '', false);
+    else if (!alertsOn()) set('Alerts', 'Your phone buzzes for drills and new hazard reports.', 'Turn on alerts', false);
+    else if (alertBusy) set('Alerts are on', 'Setting up alerts for when the app is closed...', '', true);
+    else if (p.full && helperReady()) set('Alerts are on', 'They arrive even when the app is closed.', '', true);
+    else if (helperReady()) set('Alerts are on', 'For now they arrive while the app is open. Alerts for a closed app could not be set up yet.', 'Try again', true);
+    else set('Alerts are on', 'They arrive while the app is open.', '', true);
+  }
+  async function connectAlerts() {
+    if (!alertsOn() || alertBusy) return;
+    alertBusy = true; alertsConnected = true; paintAlerts();
+    try { if (!(await pushRegister())) saveAlertPrefs({ ...alertPrefs(), full: false }); }
+    catch (e) { console.warn('Closed-app alerts were not set up:', e); saveAlertPrefs({ ...alertPrefs(), full: false }); }
+    alertBusy = false; paintAlerts();
+  }
+  async function turnAlertsOn() {
+    if (!canNotify()) return;
+    let permission = Notification.permission;
+    if (permission === 'default') { try { permission = await Notification.requestPermission(); } catch (e) { permission = 'denied'; } }
+    if (permission !== 'granted') { paintAlerts(); return; }
+    const was = alertPrefs().on;
+    saveAlertPrefs({ ...alertPrefs(), on: true });
+    paintAlerts();
+    if (!was) { shake(150); showAlert(tr('Alerts are on'), tr('Your phone buzzes for drills and new hazard reports.'), 'sc-welcome', './#home', false); }
+    await connectAlerts();
+  }
+  async function turnAlertsOff() {
+    const p = alertPrefs();
+    saveAlertPrefs({ ...p, on: false, full: false });
+    paintAlerts();
+    if (p.fid && helperReady()) { try { await helperSubscribe(p.fid, false, false); } catch (e) { console.warn('Could not tell the helper:', e); } }
+  }
+
+  // ---------- staff: connect the helper ----------
+  function pushStaff(on) {
+    const card = document.getElementById('pushStaffCard');
+    if (card) card.hidden = !on;
+  }
+  function paintPushStaff() {
+    const state = byId('pushState');
+    if (!state) return;
+    if (document.activeElement !== byId('pushKey')) byId('pushKey').value = (pushCfg && pushCfg.vapidKey) || '';
+    if (document.activeElement !== byId('pushUrl')) byId('pushUrl').value = (pushCfg && pushCfg.url) || '';
+    byId('pushReports').checked = !pushCfg || pushCfg.reports !== false;
+    state.textContent = helperReady() ? 'Set up: alerts also reach phones when SafeCampus is closed.'
+      : 'Alerts reach phones while SafeCampus is open. To reach closed apps too, paste the two values from the setup steps.';
+  }
+
+  (function alertsStart() {
+    if (!byId('alertCard')) return;
+    if (inApp() && byId('appHome')) byId('appHome').insertBefore(byId('alertCard'), byId('appHome').querySelector('.ah-card'));
+    paintAlerts();
+    byId('alBtn').addEventListener('click', turnAlertsOn);
+    byId('alOff').addEventListener('click', turnAlertsOff);
+    byId('alReports').addEventListener('change', () => { saveAlertPrefs({ ...alertPrefs(), reports: byId('alReports').checked }); connectAlerts(); });
+    byId('btnPushSave').addEventListener('click', async () => {
+      if (!isAdmin || !db) return;
+      const vapidKey = byId('pushKey').value.trim(), url = byId('pushUrl').value.trim();
+      if (vapidKey && !/^[A-Za-z0-9_-]{60,120}$/.test(vapidKey)) { showToast('That web push key does not look right. Copy the whole key.'); return; }
+      if (url && !/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url)) { showToast('The helper address should start with https://script.google.com/ and end with /exec.'); return; }
+      try {
+        await setDoc(doc(db, 'settings', 'push'), { vapidKey, url, reports: byId('pushReports').checked });
+        showToast('Alert settings saved.');
+      } catch (e) { console.warn('Could not save alert settings:', e); showToast('Could not save. Check that you are signed in as staff.'); }
+    });
+    if ('serviceWorker' in navigator && navigator.serviceWorker.addEventListener) {
+      navigator.serviceWorker.addEventListener('message', (event) => { // a tapped notification
+        const tab = String((event.data && event.data.scOpen) || '').slice(1);
+        if (['home', 'report', 'map', 'reports'].includes(tab)) window.__go(tab);
+      });
+    }
+    if (!db) return;
+    new MutationObserver(() => checkNewReports()).observe(byId('reportsList'), { childList: true });
+    checkNewReports();
+    onSnapshot(doc(db, 'settings', 'drill'), checkDrill, (e) => console.warn('Drill alerts unavailable:', e));
+    onSnapshot(doc(db, 'settings', 'push'), (snap) => {
+      pushCfg = snap.exists() ? snap.data() : null;
+      paintPushStaff(); paintAlerts();
+      if (pokeWaiting && helperReady()) pokeHelper();
+      if (!alertsConnected && helperReady() && alertsOn()) connectAlerts(); // once per visit keeps this phone's registration fresh
+    }, (e) => console.warn('Alert settings unavailable:', e));
+    new MutationObserver(() => { paintAlerts(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) paintAlerts(); });
   })();
 </script>
 
